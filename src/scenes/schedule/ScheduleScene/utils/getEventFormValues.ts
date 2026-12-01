@@ -63,6 +63,7 @@ export function getEventFormValues(event: ScheduleEvent): EventFormInput {
 					intensityCategory: event.workout.intensityCategory,
 					fragments: event.workout.fragments.map((fragment) => ({
 						rate: fragment.rate ?? undefined,
+						isOpen: fragment.isOpen,
 						elapsedTime: fragment.elapsedTime ?? undefined,
 						distance: fragment.distance ?? undefined,
 						relativeTo: fragment.relativeTo as "2K" | "6K",

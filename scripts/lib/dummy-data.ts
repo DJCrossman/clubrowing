@@ -284,6 +284,7 @@ const WORKOUTS: {
 	zoneMinutes: { intensityCategory: IntensityCategory; minutes: number }[];
 	fragments: {
 		rate?: number;
+		isOpen?: boolean;
 		elapsedTime?: number;
 		distance?: number;
 		relativeTo: "2K" | "6K";
@@ -369,6 +370,7 @@ const WORKOUTS: {
 				relativeSplitMs: 3 * 1000,
 			},
 			{
+				isOpen: true,
 				distance: 2000,
 				relativeTo: "6K",
 				relativeSplitMs: -2 * 1000,

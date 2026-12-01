@@ -1,8 +1,10 @@
 import { formatCompactDuration, formatMeters } from "@/lib/formatters";
+import { getPrescribedRate } from "../../utils/getPrescribedRate";
 
 interface FragmentSplitDisplayProps {
 	fragment: {
 		rate?: number | null;
+		isOpen?: boolean;
 		elapsedTime?: number | null;
 		distance?: number | null;
 		relativeTo: string;
@@ -33,12 +35,13 @@ interface FragmentDetailsProps {
 }
 
 const FragmentDetails = ({ fragment }: FragmentDetailsProps) => {
-	const rate = fragment.rate == null ? "Open" : `R${fragment.rate}`;
+	const rate = getPrescribedRate(fragment);
 
 	if (fragment.distance) {
 		return (
 			<div className="text-sm text-muted-foreground">
-				{rate} • {formatMeters(fragment.distance)}
+				{rate && `${rate} • `}
+				{formatMeters(fragment.distance)}
 			</div>
 		);
 	}
@@ -46,10 +49,13 @@ const FragmentDetails = ({ fragment }: FragmentDetailsProps) => {
 	if (fragment.elapsedTime) {
 		return (
 			<div className="text-sm text-muted-foreground">
-				{rate} • {formatCompactDuration(fragment.elapsedTime)}
+				{rate && `${rate} • `}
+				{formatCompactDuration(fragment.elapsedTime)}
 			</div>
 		);
 	}
+
+	if (!rate) return null;
 
 	return <div className="text-sm text-muted-foreground">{rate}</div>;
 };

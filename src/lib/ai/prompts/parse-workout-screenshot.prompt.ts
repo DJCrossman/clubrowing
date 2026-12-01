@@ -24,6 +24,7 @@ Return a JSON object with a "workouts" array. Each workout has:
 - activityType (string): "erg" or "water". Use "water" when the description mentions on-water rowing (e.g. "OTW", "on water", "single", "double", "quad", "eight", "boat"); use "erg" otherwise (default).
 - fragments (array, optional): Include only when workout has specific rate or split details. Each fragment has:
   - rate (number, optional): Strokes per minute (e.g., "R20" = 20, "@ R24" = 24). Omit if rate is open/free
+  - isOpen (boolean, optional): true when the rate is open or free (e.g., "1' open" = true). Omit if the rate is set or no rate is mentioned
   - elapsedTime (number, optional): Duration of this fragment in milliseconds. Use for time-based workouts. Should sum to workout elapsedTime
   - distance (number, optional): Distance of this fragment in meters. Use for distance-based workouts. Should sum to workout distance
   - relativeTo (string): "2K" or "6K" - reference pace

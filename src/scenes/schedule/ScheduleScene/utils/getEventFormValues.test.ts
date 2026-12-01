@@ -75,6 +75,41 @@ describe("getEventFormValues", () => {
 		});
 	});
 
+	it("keeps an open rate and a blank rate apart", () => {
+		const values = getEventFormValues({
+			...event,
+			workout: event.workout && {
+				...event.workout,
+				fragments: [
+					{
+						id: "frag_1",
+						workoutId: "work_1",
+						rate: null,
+						isOpen: true,
+						elapsedTime: 60_000,
+						distance: null,
+						relativeTo: "2K",
+						relativeSplitMs: 0,
+					},
+					{
+						id: "frag_2",
+						workoutId: "work_1",
+						rate: null,
+						isOpen: false,
+						elapsedTime: 60_000,
+						distance: null,
+						relativeTo: "2K",
+						relativeSplitMs: 0,
+					},
+				],
+			},
+		});
+		expect(values.workout.fragments).toMatchObject([
+			{ isOpen: true, rate: undefined },
+			{ isOpen: false, rate: undefined },
+		]);
+	});
+
 	it("starts a workout for an event that does not have one", () => {
 		const values = getEventFormValues({
 			...event,

@@ -11,6 +11,7 @@ import {
 	FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { Switch } from "@/components/ui/switch";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import type { EventFormInput } from "@/schemas";
 
@@ -41,6 +42,10 @@ export const FragmentEditor = ({
 				"workout.workoutType",
 			],
 		});
+	const isOpen = useWatch({
+		control,
+		name: `workout.fragments.${index}.isOpen`,
+	});
 	const isTimed =
 		typeof elapsedTime === "number" ||
 		(typeof distance !== "number" && workoutType === "time");
@@ -174,6 +179,31 @@ export const FragmentEditor = ({
 				)}
 				<FormField
 					control={control}
+					name={`workout.fragments.${index}.isOpen`}
+					render={({ field }) => (
+						<FormItem>
+							<FormLabel>Open rate</FormLabel>
+							<div className="flex h-9 items-center">
+								<FormControl>
+									<Switch
+										aria-label="Open rate"
+										checked={field.value ?? false}
+										onCheckedChange={(checked) => {
+											field.onChange(checked);
+											if (checked)
+												setValue(`workout.fragments.${index}.rate`, null, {
+													shouldDirty: true,
+												});
+											onEdit();
+										}}
+									/>
+								</FormControl>
+							</div>
+						</FormItem>
+					)}
+				/>
+				<FormField
+					control={control}
 					name={`workout.fragments.${index}.rate`}
 					render={({ field }) => (
 						<FormItem>
@@ -183,7 +213,8 @@ export const FragmentEditor = ({
 									type="number"
 									min={0}
 									step={1}
-									placeholder="Open"
+									placeholder={isOpen ? "Open" : "None"}
+									disabled={isOpen}
 									value={field.value ?? ""}
 									onChange={(event) => {
 										field.onChange(

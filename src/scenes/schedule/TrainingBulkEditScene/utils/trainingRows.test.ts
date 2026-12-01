@@ -276,6 +276,46 @@ describe("computeTrainingDiff", () => {
 		);
 	});
 
+	it("detects an interval switched to an open rate as an update", () => {
+		const { workout } = event();
+		const baseline = [
+			event({
+				workout: workout && {
+					...workout,
+					fragments: [
+						{
+							id: "work_frag_1",
+							workoutId: "work_1",
+							rate: 28,
+							isOpen: false,
+							elapsedTime: 60_000,
+							distance: null,
+							relativeTo: "2K",
+							relativeSplitMs: 0,
+						},
+					],
+				},
+			}),
+		];
+		const rows: TrainingRow[] = [
+			{
+				...toTrainingRow(baseline[0], weekStart),
+				fragments: [
+					{
+						rate: 28,
+						isOpen: true,
+						elapsedTime: 60_000,
+						relativeTo: "2K",
+						relativeSplitMs: 0,
+					},
+				],
+			},
+		];
+		expect(computeTrainingDiff(baseline, rows, weekStart).updates).toHaveLength(
+			1,
+		);
+	});
+
 	it("marks sessions missing from the grid as deletes", () => {
 		const baseline = [event(), event({ id: "evt_2" })];
 		const rows = [toTrainingRow(baseline[0], weekStart)];

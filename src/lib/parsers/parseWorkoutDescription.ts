@@ -244,7 +244,7 @@ function getPacedSets(
 		usedRates.add(rate);
 		piecesAmount += piece.amount;
 		fragments.push({
-			...(rateMatch && { rate: Number(rate) }),
+			...(rateMatch ? { rate: Number(rate) } : { isOpen: true }),
 			elapsedTime: piece.amount,
 			...target,
 		});

@@ -28,6 +28,7 @@ export const mapToWorkoutDto = (workout: WorkoutRow) => ({
 		id: f.id,
 		workoutId: f.workoutId,
 		rate: f.rate,
+		isOpen: f.isOpen,
 		elapsedTime: f.elapsedTime,
 		distance: f.distance,
 		relativeTo: f.relativeTo,

@@ -110,6 +110,72 @@ test(
 );
 
 test(
+	"a coach clears one interval's rate and opens another's",
+	{ tag: "@phone" },
+	async ({ page }) => {
+		await signInAs(page, "admin");
+		await page.goto("/schedule?action=create");
+		const drawer = page.getByRole("dialog");
+		const title = `Open rate ${Date.now()}`;
+		await drawer.getByRole("button", { name: "Training" }).click();
+		await drawer.getByRole("textbox", { name: "Title" }).fill(title);
+		await drawer.getByRole("button", { name: "Next" }).click();
+
+		const workout = drawer.getByRole("textbox", { name: "Workout" });
+		await workout.fill(
+			"90', 4x8' w/5' active recovery, 4'@R24, 3'@R28, 1' open (R24@2k+10, R28@2k+8, open@2k+6)",
+		);
+		await workout.blur();
+		await expect(drawer.getByText("Read from the description")).toBeVisible();
+		const intervals = drawer.getByRole("list", { name: "Intervals" });
+		await expect(intervals.getByRole("listitem")).toHaveCount(3);
+
+		await intervals
+			.getByRole("listitem")
+			.nth(1)
+			.getByRole("button")
+			.first()
+			.click();
+		await drawer
+			.getByRole("spinbutton", { name: "Rate (spm)", exact: true })
+			.fill("");
+		await drawer.getByRole("button", { name: "Done" }).click();
+		await expect(intervals.getByText(/^03:00/)).toBeVisible();
+
+		await intervals
+			.getByRole("listitem")
+			.nth(0)
+			.getByRole("button")
+			.first()
+			.click();
+		await drawer.getByRole("switch", { name: "Open rate" }).click();
+		await expect(
+			drawer.getByRole("spinbutton", { name: "Rate (spm)", exact: true }),
+		).toBeDisabled();
+		await expect(
+			drawer.getByRole("spinbutton", { name: "Rate (spm)", exact: true }),
+		).toHaveValue("");
+		await drawer.getByRole("button", { name: "Done" }).click();
+		await expect(intervals.getByText(/^Open • /)).toHaveCount(2);
+		await expect(intervals.getByText(/^R24 • /)).toBeHidden();
+
+		await drawer.getByRole("button", { name: "Intensity C3" }).click();
+		await drawer.getByRole("button", { name: "Save" }).click();
+		await expect(drawer).toBeHidden();
+		await page.goto(
+			(await page
+				.getByRole("link", { name: title, exact: true, includeHidden: true })
+				.getAttribute("href")) ?? "",
+		);
+		const details = page.getByRole("dialog");
+		await expect(details.getByRole("heading", { name: title })).toBeVisible();
+		const detailIntervals = details.getByRole("list", { name: "Intervals" });
+		await expect(detailIntervals.getByText(/^Open • /)).toHaveCount(2);
+		await expect(detailIntervals.getByText(/^03:00/)).toBeVisible();
+	},
+);
+
+test(
 	"a coach creates a social with no workout, and a member finds it under Socials and replies",
 	{ tag: "@phone" },
 	async ({ page }) => {

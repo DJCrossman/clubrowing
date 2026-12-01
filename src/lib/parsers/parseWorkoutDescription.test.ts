@@ -154,7 +154,12 @@ describe("parseWorkoutDescription", () => {
 						relativeTo: "2K",
 						relativeSplitMs: 8_000,
 					},
-					{ elapsedTime: 60_000, relativeTo: "2K", relativeSplitMs: 6_000 },
+					{
+						isOpen: true,
+						elapsedTime: 60_000,
+						relativeTo: "2K",
+						relativeSplitMs: 6_000,
+					},
 				],
 			},
 		],

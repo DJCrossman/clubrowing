@@ -176,6 +176,7 @@ model workout_fragment {
   id              String  @id @default(dbgenerated("generate_id('work_frag_'::text)"))
   workoutId       String
   rate            Int?
+  isOpen          Boolean @default(false)
   elapsedTime     Int?
   distance        Int?
   relativeTo      String

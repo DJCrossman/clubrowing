@@ -143,6 +143,7 @@ export function toTrainingRow(
 		...zoneMinutesToRow(workout?.zoneMinutes),
 		fragments: workout?.fragments.map((fragment) => ({
 			rate: fragment.rate ?? undefined,
+			isOpen: fragment.isOpen,
 			elapsedTime: fragment.elapsedTime ?? undefined,
 			distance: fragment.distance ?? undefined,
 			relativeTo: fragment.relativeTo as "2K" | "6K",
@@ -287,6 +288,7 @@ export function rowToScheduleEvent(
 							id: original.workout?.fragments[index]?.id ?? `pending-${index}`,
 							workoutId: original.workout?.id ?? "",
 							rate: fragment.rate ?? null,
+							isOpen: fragment.isOpen ?? false,
 							elapsedTime: fragment.elapsedTime ?? null,
 							distance: fragment.distance ?? null,
 							relativeTo: fragment.relativeTo,
@@ -472,6 +474,7 @@ function hasFragmentsChanged(
 ) {
 	const normalize = (fragment: {
 		rate?: number | null;
+		isOpen?: boolean;
 		elapsedTime?: number | null;
 		distance?: number | null;
 		relativeTo: string;
@@ -479,6 +482,7 @@ function hasFragmentsChanged(
 	}) =>
 		[
 			fragment.rate ?? null,
+			fragment.isOpen ?? false,
 			fragment.elapsedTime ?? null,
 			fragment.distance ?? null,
 			fragment.relativeTo,

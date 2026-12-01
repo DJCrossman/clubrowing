@@ -12,6 +12,7 @@ import { calculateTargetSplit } from "@/lib/formatters/calculateTargetSplit";
 import { routes } from "@/lib/routes";
 import type { AnalyticMetrics, WorkoutFragment } from "@/lib/trpc/types";
 import { cn } from "@/lib/utils";
+import { getPrescribedRate } from "../../utils/getPrescribedRate";
 
 interface FragmentListProps {
 	fragments: WorkoutFragment[];
@@ -67,7 +68,7 @@ export const FragmentList = ({ fragments, analytics }: FragmentListProps) => {
 							)}
 							<span className="min-w-0 flex-1 font-medium">
 								{[
-									fragment.rate == null ? "Open" : `R${fragment.rate}`,
+									getPrescribedRate(fragment),
 									fragment.distance
 										? formatMeters(fragment.distance)
 										: fragment.elapsedTime &&

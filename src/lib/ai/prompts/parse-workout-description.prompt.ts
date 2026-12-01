@@ -22,6 +22,7 @@ FIELD RULES:
 - intervalCount: total intervals. "3x3km" = 3, "2x2km + 4x500m" = 6, steady state = 1.
 - fragments (optional): include ONLY when specific rate/split details are present. Each fragment:
   - rate (number, optional): strokes per minute. "@ R20" = 20, "R24" = 24. Omit if rate is open/free.
+  - isOpen (boolean, optional): true when the rate is open or free. "1' open" = { "isOpen": true }. Omit if the rate is set or no rate is mentioned.
   - elapsedTime (number, optional): duration in ms. Use for time-based workouts. Should sum to workout elapsedTime.
   - distance (number, optional): meters. Use for distance-based workouts. Should sum to workout distance.
   - relativeTo: "2K" or "6K" — reference pace (default "2K" if just "+20\\"").
