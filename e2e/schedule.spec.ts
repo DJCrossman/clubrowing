@@ -503,6 +503,16 @@ test(
 		await expect(intervals.getByRole("listitem")).toHaveCount(3);
 		await expect(intervals.getByText(/^R20 • /)).toHaveCount(0);
 
+		await intervals
+			.getByRole("listitem")
+			.first()
+			.getByRole("button")
+			.first()
+			.click();
+		await drawer.getByRole("button", { name: "Duplicate" }).click();
+		await expect(intervals.getByRole("listitem")).toHaveCount(4);
+		await expect(intervals.getByText(/^R22 • /)).toHaveCount(2);
+
 		await drawer.getByRole("button", { name: "Re-read" }).click();
 		await expect(drawer.getByText("Read from the description")).toBeVisible();
 		await expect(intervals.getByRole("listitem")).toHaveCount(3);

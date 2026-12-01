@@ -227,6 +227,45 @@ describe("parseWorkoutDescription", () => {
 			"3x20' w/10 stroke burst at the 15' and 5' marks",
 			{ workoutType: "time", elapsedTime: 3_600_000, intervalCount: 3 },
 		],
+		[
+			"4 x 10’ @ 2k+12” w/5’ active rest",
+			{
+				workoutType: "time",
+				elapsedTime: 2_400_000,
+				intervalCount: 4,
+				fragments: Array.from({ length: 4 }, () => ({
+					elapsedTime: 600_000,
+					relativeTo: "2K",
+					relativeSplitMs: 12_000,
+				})),
+			},
+		],
+		[
+			'2x2000m @ 2k+15"',
+			{
+				workoutType: "distance",
+				distance: 4000,
+				intervalCount: 2,
+				fragments: Array.from({ length: 2 }, () => ({
+					distance: 2000,
+					relativeTo: "2K",
+					relativeSplitMs: 15_000,
+				})),
+			},
+		],
+		[
+			"90', 2x30' @ 6k+20\"",
+			{
+				workoutType: "time",
+				elapsedTime: 5_400_000,
+				intervalCount: 2,
+				fragments: Array.from({ length: 2 }, () => ({
+					elapsedTime: 1_800_000,
+					relativeTo: "6K",
+					relativeSplitMs: 20_000,
+				})),
+			},
+		],
 	])("parses %j without the AI", (description, expected) => {
 		expect(parseWorkoutDescription(description)).toStrictEqual(expected);
 	});
@@ -236,9 +275,7 @@ describe("parseWorkoutDescription", () => {
 		"steady state",
 		"2x20' + 2000m",
 		"60' with 10 power strokes every 5'",
-		'2x2000m @ 2k+15"',
 		'90\'\n2x30@6k+20" w/4" rest',
-		"90', 2x30' @ 6k+20\"",
 		"80', 5x10' w/2' rest, 4'@R20, 3'@R22, 3'@R24",
 		"90', 4x8' w/5' active recovery, 4'@R24, 3'@R28, 1' open",
 		"3 x 20' / 4' rest @ SR 18-20.",
@@ -258,6 +295,7 @@ describe("parseWorkoutDescription", () => {
 		"3x20 w/10 stroke burst",
 		"3x20 w/10 stroke burst at the 25' mark",
 		"80', 3x12'@R24 w/5' active recovery (Target 6k/20' split)",
+		"90', 2x30' @ 6k+20\", 10'",
 	])("leaves %j to the AI", (description) => {
 		expect(parseWorkoutDescription(description)).toBeUndefined();
 	});

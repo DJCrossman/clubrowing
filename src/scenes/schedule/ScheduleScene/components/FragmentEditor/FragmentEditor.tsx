@@ -17,17 +17,17 @@ import type { EventFormInput } from "@/schemas";
 
 interface FragmentEditorProps {
 	index: number;
-	count: number;
 	onEdit: () => void;
 	onRemove: () => void;
+	onDuplicate: () => void;
 	onDone: () => void;
 }
 
 export const FragmentEditor = ({
 	index,
-	count,
 	onEdit,
 	onRemove,
+	onDuplicate,
 	onDone,
 }: FragmentEditorProps) => {
 	const { control, setValue } = useFormContext<EventFormInput>();
@@ -313,7 +313,7 @@ export const FragmentEditor = ({
 					</div>
 				</div>
 			)}
-			<div className="flex flex-wrap items-center gap-2">
+			<div className="flex items-center gap-2">
 				<Button
 					type="button"
 					variant="ghost"
@@ -323,28 +323,9 @@ export const FragmentEditor = ({
 				>
 					Remove
 				</Button>
-				{count > 1 && (
-					<Button
-						type="button"
-						variant="outline"
-						size="sm"
-						onClick={() => {
-							for (let piece = 0; piece < count; piece++) {
-								setValue(`workout.fragments.${piece}.relativeTo`, relativeTo, {
-									shouldDirty: true,
-								});
-								setValue(
-									`workout.fragments.${piece}.relativeSplitMs`,
-									relativeSplitMs,
-									{ shouldDirty: true },
-								);
-							}
-							onEdit();
-						}}
-					>
-						Same split for all
-					</Button>
-				)}
+				<Button type="button" variant="outline" size="sm" onClick={onDuplicate}>
+					Duplicate
+				</Button>
 				<Button type="button" size="sm" className="ml-auto" onClick={onDone}>
 					Done
 				</Button>

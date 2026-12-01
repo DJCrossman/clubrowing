@@ -20,10 +20,11 @@ interface PaceTarget {
 const FILLER_WORDS =
 	/(?:@\s*)?\bmax rate\b|\b(?:steady state|ss|easy|row|erg|time trial|tt|ut2|ut1|warm[ -]?up)\b/g;
 const MEASURE = String.raw`(\d+(?:\.\d+)?)\s*(minutes?|mins?|km|k|m|')`;
-const REST = String.raw`(?:w\/|\/|r)\s*\d+(?:\.\d+)?\s*(?:'|minutes?|mins?)(?:\s*(?:rest|r))?`;
+const PACE = String.raw`@\s*(2k|6k)\s*([+-])\s*(\d+)\s*(?:''|")?`;
+const REST = String.raw`(?:w\/|\/|r)\s*\d+(?:\.\d+)?\s*(?:'|minutes?|mins?)(?:\s*(?:(?:active\s+)?(?:rest|recovery)|r))?`;
 const MEASURE_ONLY = new RegExp(`^${MEASURE}$`);
 const REPEATS = new RegExp(
-	String.raw`^(?:(\d+)\s*x\s*)?${MEASURE}(\s*${REST})?$`,
+	String.raw`^(?:(\d+)\s*x\s*)?${MEASURE}(?:\s*${PACE})?(\s*${REST})?$`,
 );
 const RATE_PIECE = new RegExp(String.raw`^${MEASURE}\s*@\s*r\s*(\d+)$`);
 const OPEN_PIECE = new RegExp(String.raw`^${MEASURE}\s+open$`);
@@ -43,6 +44,7 @@ export function parseWorkoutDescription(
 	const normalized = description
 		.toLowerCase()
 		.replace(/[’′]/g, "'")
+		.replace(/[”″]/g, '"')
 		.replace(/×/g, "x");
 	const bracket = normalized.match(TRAILING_BRACKET);
 	const targets = bracket ? getPaceTargets(bracket[1]) : undefined;
@@ -90,12 +92,15 @@ export function parseWorkoutDescription(
 function getRepeatedPieces(expression: string): Workout | undefined {
 	let measure: Measure | undefined;
 	let intervalCount = 0;
-	for (const part of expression.split("+")) {
+	let isPaced = false;
+	const fragments: CreateWorkoutFragment[] = [];
+	// The "+" of a pace target ("@ 2k+12") joins no sets.
+	for (const part of expression.split(/(?<!@\s*[26]k\s*)\+/)) {
 		const match = part.trim().match(REPEATS);
 		if (!match) {
 			return undefined;
 		}
-		const [, count = "1", value, unit, rest] = match;
+		const [, count = "1", value, unit, benchmark, sign, seconds, rest] = match;
 		const piece = measurePiece(value, unit);
 		// Rest only means something between repeats.
 		if (!piece || Number(count) === 0 || (rest && Number(count) < 2)) {
@@ -110,8 +115,18 @@ function getRepeatedPieces(expression: string): Workout | undefined {
 			amount: (measure?.amount ?? 0) + Number(count) * piece.amount,
 		};
 		intervalCount += Number(count);
+		isPaced ||= benchmark !== undefined;
+		for (let repeat = 0; repeat < Number(count); repeat++) {
+			fragments.push({
+				...(piece.kind === "time"
+					? { elapsedTime: piece.amount }
+					: { distance: piece.amount }),
+				relativeTo: benchmark === "6k" ? "6K" : "2K",
+				relativeSplitMs: benchmark ? Number(`${sign}${seconds}`) * 1000 : null,
+			});
+		}
 	}
-	return measure && { measure, intervalCount };
+	return measure && { measure, intervalCount, ...(isPaced && { fragments }) };
 }
 
 function measurePiece(value: string, unit: string): Measure | undefined {
@@ -138,7 +153,7 @@ function getSessionPieces(
 	if (!total) {
 		return undefined;
 	}
-	if (pieceSegments.some((segment) => segment.includes("@"))) {
+	if (pieceSegments.some((segment) => RATE_PIECE.test(segment))) {
 		return getRateBreakdown(total, pieceSegments);
 	}
 	// Only a time opens a session total; "10k, 2x5k" could equally be a
@@ -149,6 +164,7 @@ function getSessionPieces(
 
 	let intervalCount = 0;
 	let piecesAmount = 0;
+	const fragments: CreateWorkoutFragment[] = [];
 	for (const segment of pieceSegments) {
 		const set = getRepeatedPieces(segment);
 		if (!set || set.measure.kind !== "time") {
@@ -156,12 +172,21 @@ function getSessionPieces(
 		}
 		intervalCount += set.intervalCount;
 		piecesAmount += set.measure.amount;
+		fragments.push(...(set.fragments ?? []));
 	}
 	// Pieces that outlast the opening number mean it is not a session total.
 	if (piecesAmount > total.amount) {
 		return undefined;
 	}
-	return { measure: total, intervalCount };
+	// A pace on only some of the sets leaves the others' goals unknown.
+	if (fragments.length > 0 && fragments.length !== intervalCount) {
+		return undefined;
+	}
+	return {
+		measure: total,
+		intervalCount,
+		...(fragments.length > 0 && { fragments }),
+	};
 }
 
 function getRateBreakdown(

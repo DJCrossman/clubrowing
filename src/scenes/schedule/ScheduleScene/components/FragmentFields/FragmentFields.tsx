@@ -25,7 +25,7 @@ export const FragmentFields = ({
 	const labelId = useId();
 	const [openIndex, setOpenIndex] = useState<number | null>(null);
 	const { control } = useFormContext<EventFormInput>();
-	const { fields, append, remove } = useFieldArray({
+	const { fields, append, insert, remove } = useFieldArray({
 		control,
 		name: "workout.fragments",
 	});
@@ -122,11 +122,15 @@ export const FragmentFields = ({
 							{openIndex === index && (
 								<FragmentEditor
 									index={index}
-									count={fields.length}
 									onEdit={onEdit}
 									onRemove={() => {
 										remove(index);
 										setOpenIndex(null);
+										onEdit();
+									}}
+									onDuplicate={() => {
+										insert(index + 1, { ...pieces[index] });
+										setOpenIndex(index + 1);
 										onEdit();
 									}}
 									onDone={() => setOpenIndex(null)}
