@@ -291,8 +291,8 @@ export function rowToScheduleEvent(
 							isOpen: fragment.isOpen ?? false,
 							elapsedTime: fragment.elapsedTime ?? null,
 							distance: fragment.distance ?? null,
-							relativeTo: fragment.relativeTo,
-							relativeSplitMs: fragment.relativeSplitMs,
+							relativeTo: fragment.relativeTo ?? null,
+							relativeSplitMs: fragment.relativeSplitMs ?? null,
 						})),
 					}
 				: original.workout,
@@ -477,8 +477,8 @@ function hasFragmentsChanged(
 		isOpen?: boolean;
 		elapsedTime?: number | null;
 		distance?: number | null;
-		relativeTo: string;
-		relativeSplitMs: number;
+		relativeTo?: string | null;
+		relativeSplitMs?: number | null;
 	}) =>
 		[
 			fragment.rate ?? null,

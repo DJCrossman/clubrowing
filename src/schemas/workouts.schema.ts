@@ -37,14 +37,20 @@ export const zoneMinutesSchema = z.object({
 
 export type ZoneMinutes = z.infer<typeof zoneMinutesSchema>;
 
-export const createWorkoutFragmentSchema = z.object({
-	rate: z.number().nullish(),
-	isOpen: z.boolean().optional(),
-	elapsedTime: z.number().nullish(),
-	distance: z.number().nullish(),
-	relativeTo: z.enum(["2K", "6K"]),
-	relativeSplitMs: z.number(),
-});
+export const createWorkoutFragmentSchema = z
+	.object({
+		rate: z.number().nullish(),
+		isOpen: z.boolean().optional(),
+		elapsedTime: z.number().nullish(),
+		distance: z.number().nullish(),
+		relativeTo: z.enum(["2K", "6K"]).nullish(),
+		relativeSplitMs: z.number().nullish(),
+	})
+	.refine(
+		(fragment) =>
+			(fragment.relativeTo == null) === (fragment.relativeSplitMs == null),
+		{ message: "Set an interval's test and split together, or neither" },
+	);
 
 export type CreateWorkoutFragment = z.infer<typeof createWorkoutFragmentSchema>;
 
@@ -63,10 +69,11 @@ export const workoutCoreSchema = z.object({
 
 export type CreateWorkout = z.infer<typeof workoutCoreSchema>;
 
-export const updateWorkoutFragmentSchema = createWorkoutFragmentSchema.extend({
-	id: z.string().optional(),
-	workoutId: z.string().optional(),
-});
+export const updateWorkoutFragmentSchema =
+	createWorkoutFragmentSchema.safeExtend({
+		id: z.string().optional(),
+		workoutId: z.string().optional(),
+	});
 
 export const updateWorkoutSchema = workoutCoreSchema.extend({
 	id: z.string(),

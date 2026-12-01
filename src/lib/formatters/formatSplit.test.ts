@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatSplit } from "./formatSplit";
+import { formatCompactSplit, formatSplit } from "./formatSplit";
 
 describe("formatSplit", () => {
 	it("should format split for 2000m in 7 minutes", () => {
@@ -49,5 +49,15 @@ describe("formatSplit", () => {
 		const distanceMeters = 100;
 		// Split per 500m = (50,000 / 100) * 500 = 250,000ms = 250s = 4:10.000
 		expect(formatSplit(durationMs, distanceMeters)).toBe("04:10.000/500m");
+	});
+});
+
+describe("formatCompactSplit", () => {
+	it("formats a split per 500m", () => {
+		expect(formatCompactSplit(420000, 2000)).toBe("1:45.0");
+	});
+
+	it("gives no split when there is no duration", () => {
+		expect(formatCompactSplit(null, 500)).toBeNull();
 	});
 });

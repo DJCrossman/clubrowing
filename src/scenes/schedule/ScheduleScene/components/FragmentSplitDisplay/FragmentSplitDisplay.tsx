@@ -7,24 +7,26 @@ interface FragmentSplitDisplayProps {
 		isOpen?: boolean;
 		elapsedTime?: number | null;
 		distance?: number | null;
-		relativeTo: string;
-		relativeSplitMs: number;
+		relativeTo?: string | null;
+		relativeSplitMs?: number | null;
 	};
 }
 
 export const FragmentSplitDisplay = ({
 	fragment,
 }: FragmentSplitDisplayProps) => {
-	const relativeSplitSeconds = fragment.relativeSplitMs / 1000;
-	const sign =
-		relativeSplitSeconds >= 0 ? "+" : relativeSplitSeconds < 0 ? "−" : "";
-	const relativeNotation = `${fragment.relativeTo}${sign}${Math.abs(relativeSplitSeconds)}"`;
-
 	return (
 		<div className="space-y-1">
 			<FragmentDetails fragment={fragment} />
 			<div className="flex items-center justify-between gap-2 font-mono text-sm">
-				<span className="whitespace-nowrap">{relativeNotation}</span>
+				{fragment.relativeSplitMs != null && (
+					<span className="whitespace-nowrap">
+						{`${fragment.relativeTo}${fragment.relativeSplitMs < 0 ? "−" : "+"}${Math.abs(fragment.relativeSplitMs) / 1000}"`}
+					</span>
+				)}
+				{fragment.relativeSplitMs == null && (
+					<span className="font-sans text-muted-foreground">No split</span>
+				)}
 			</div>
 		</div>
 	);

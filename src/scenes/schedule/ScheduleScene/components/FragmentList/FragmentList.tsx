@@ -1,8 +1,14 @@
 "use client";
 
+import { IconSparkles } from "@tabler/icons-react";
 import Link from "next/link";
 import { useId, useState } from "react";
 import { Button } from "@/components/ui/button";
+import {
+	Tooltip,
+	TooltipContent,
+	TooltipTrigger,
+} from "@/components/ui/tooltip";
 import {
 	formatCompactDuration,
 	formatCompactSplit,
@@ -12,24 +18,56 @@ import { calculateTargetSplit } from "@/lib/formatters/calculateTargetSplit";
 import { routes } from "@/lib/routes";
 import type { AnalyticMetrics, WorkoutFragment } from "@/lib/trpc/types";
 import { cn } from "@/lib/utils";
+import type { IntensityCategory } from "@/schemas";
 import { getPrescribedRate } from "../../utils/getPrescribedRate";
+
+type Recommendation = { relativeTo: "2K" | "6K"; relativeSplitMs: number };
+
+const RECOMMENDED_SPLITS: Record<IntensityCategory, Recommendation> = {
+	// Not from the coach: C1 never appears in her emails, so as the hardest category it sits 5 s under 2K pace.
+	C1: { relativeTo: "2K", relativeSplitMs: -5_000 },
+	// The coach's Week 5 email: "2x1k @2k target".
+	C2: { relativeTo: "2K", relativeSplitMs: 0 },
+	// The coach's notes from last season: "Free rate and 6k/20' -5" pace".
+	C3: { relativeTo: "6K", relativeSplitMs: -5_000 },
+	// The coach's Week 5 email: "4x5'@ 6k pace".
+	C4: { relativeTo: "6K", relativeSplitMs: 0 },
+	// The coach's steady state is 2k + 20–25 s (Week 3 email); her notes start C6 sessions at 2k+25 and C5 at 2k+20.
+	C5: { relativeTo: "2K", relativeSplitMs: 20_000 },
+	C6: { relativeTo: "2K", relativeSplitMs: 25_000 },
+};
 
 interface FragmentListProps {
 	fragments: WorkoutFragment[];
+	intensityCategory: IntensityCategory;
 	analytics: Pick<AnalyticMetrics, "lastTwoKm" | "lastSixKm"> | null;
 }
 
-export const FragmentList = ({ fragments, analytics }: FragmentListProps) => {
+export const FragmentList = ({
+	fragments,
+	intensityCategory,
+	analytics,
+}: FragmentListProps) => {
 	const headingId = useId();
 	const [isShowingAll, setIsShowingAll] = useState(false);
+	const recommendation = fragments.some(
+		(fragment) => fragment.relativeSplitMs === null,
+	)
+		? RECOMMENDED_SPLITS[intensityCategory]
+		: undefined;
 	const tests = [
 		{ name: "2K", distance: 2000, duration: analytics?.lastTwoKm?.duration },
 		{ name: "6K", distance: 6000, duration: analytics?.lastSixKm?.duration },
-	].filter(({ name }) =>
-		fragments.some((fragment) => fragment.relativeTo === name),
+	].filter(
+		({ name }) =>
+			name === recommendation?.relativeTo ||
+			fragments.some((fragment) => fragment.relativeTo === name),
 	);
 	const missingTests = tests.filter(({ duration }) => !duration);
 	const hasSplits = missingTests.length < tests.length;
+	const recommendationNote =
+		recommendation &&
+		`Recommended for ${intensityCategory}: ${paceAgainstTest(recommendation)}.`;
 
 	return (
 		<div className="space-y-2">
@@ -44,17 +82,17 @@ export const FragmentList = ({ fragments, analytics }: FragmentListProps) => {
 					? fragments.slice(0, 4)
 					: fragments
 				).map((fragment, index) => {
-					const test = tests.find(({ name }) => name === fragment.relativeTo);
-					const split = test?.duration
-						? formatCompactSplit(
-								calculateTargetSplit(
-									test.duration,
-									test.distance,
-									fragment.relativeSplitMs,
-								),
-								500,
-							)
-						: null;
+					const target =
+						fragment.relativeSplitMs === null ? recommendation : fragment;
+					const test = tests.find(({ name }) => name === target?.relativeTo);
+					const split = formatCompactSplit(
+						calculateTargetSplit(
+							test?.duration,
+							test?.distance,
+							target?.relativeSplitMs,
+						),
+						500,
+					);
 
 					return (
 						<li
@@ -77,22 +115,48 @@ export const FragmentList = ({ fragments, analytics }: FragmentListProps) => {
 									.filter(Boolean)
 									.join(" • ")}
 							</span>
-							<span
-								className={cn(
-									"font-mono",
-									hasSplits ? "text-muted-foreground" : "font-semibold",
-								)}
-							>
-								{`${fragment.relativeTo}${fragment.relativeSplitMs < 0 ? "−" : "+"}${Math.abs(fragment.relativeSplitMs) / 1000}"`}
-							</span>
-							{split && (
-								<span className="w-14 text-right font-mono font-semibold">
-									{split}
+							<span className="flex flex-col items-end">
+								<span className="flex items-center gap-2">
+									{target?.relativeSplitMs != null && (
+										<span
+											className={cn(
+												"font-mono",
+												hasSplits ? "text-muted-foreground" : "font-semibold",
+											)}
+										>
+											{`${target.relativeTo}${target.relativeSplitMs < 0 ? "−" : "+"}${Math.abs(target.relativeSplitMs) / 1000}"`}
+										</span>
+									)}
+									{split && (
+										<span
+											className={cn(
+												"w-14 text-right font-mono",
+												fragment.relativeSplitMs === null
+													? "text-muted-foreground"
+													: "font-semibold",
+											)}
+										>
+											{split}
+										</span>
+									)}
+									{hasSplits && !split && (
+										<span className="w-14 text-right text-muted-foreground">
+											–
+										</span>
+									)}
 								</span>
-							)}
-							{hasSplits && !split && (
-								<span className="w-14 text-right text-muted-foreground">–</span>
-							)}
+								{fragment.relativeSplitMs === null && (
+									<Tooltip>
+										<TooltipTrigger className="flex cursor-help items-center gap-0.5 whitespace-nowrap text-[10px] text-muted-foreground">
+											<IconSparkles aria-hidden className="size-2.5" />
+											No split set
+										</TooltipTrigger>
+										<TooltipContent>
+											No split set by the coach. {recommendationNote}
+										</TooltipContent>
+									</Tooltip>
+								)}
+							</span>
 						</li>
 					);
 				})}
@@ -121,7 +185,7 @@ export const FragmentList = ({ fragments, analytics }: FragmentListProps) => {
 								: [],
 						)
 						.join(" and ")}
-					.
+					.{recommendationNote && ` ${recommendationNote}`}
 				</p>
 			)}
 			{analytics && missingTests.length > 0 && (
@@ -139,3 +203,13 @@ export const FragmentList = ({ fragments, analytics }: FragmentListProps) => {
 		</div>
 	);
 };
+
+function paceAgainstTest({ relativeTo, relativeSplitMs }: Recommendation) {
+	if (relativeSplitMs === 0) {
+		return `your ${relativeTo} split`;
+	}
+	if (relativeSplitMs < 0) {
+		return `${-relativeSplitMs / 1000}" faster than your ${relativeTo} split`;
+	}
+	return `${relativeSplitMs / 1000}" slower than your ${relativeTo} split`;
+}

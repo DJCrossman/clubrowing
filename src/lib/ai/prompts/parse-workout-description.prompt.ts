@@ -25,8 +25,9 @@ FIELD RULES:
   - isOpen (boolean, optional): true when the rate is open or free. "1' open" = { "isOpen": true }. Omit if the rate is set or no rate is mentioned.
   - elapsedTime (number, optional): duration in ms. Use for time-based workouts. Should sum to workout elapsedTime.
   - distance (number, optional): meters. Use for distance-based workouts. Should sum to workout distance.
-  - relativeTo: "2K" or "6K" — reference pace (default "2K" if just "+20\\"").
+  - relativeTo: "2K" or "6K" — reference pace ("2K" if the split is just "+20\\"").
   - relativeSplitMs: split offset in milliseconds. "2k+20\\"" = 20000, "6k+15\\"" = 15000.
+  - Give relativeTo and relativeSplitMs only when the description states a split for the piece, such as "2k+20\\"". Otherwise set both to null: a piece with only a rate ("1000m @ R20") has no split, so never default it to "2K" and 0.
 - DO NOT output description, startDate, or intensityCategory — the caller supplies those.
 
 EXAMPLES:
@@ -79,9 +80,9 @@ Output:
   "distance": 5000,
   "intervalCount": 3,
   "fragments": [
-    { "rate": 20, "distance": 1000, "relativeTo": "2K", "relativeSplitMs": 0 },
-    { "rate": 22, "distance": 2000, "relativeTo": "2K", "relativeSplitMs": 0 },
-    { "rate": 24, "distance": 2000, "relativeTo": "2K", "relativeSplitMs": 0 }
+    { "rate": 20, "distance": 1000, "relativeTo": null, "relativeSplitMs": null },
+    { "rate": 22, "distance": 2000, "relativeTo": null, "relativeSplitMs": null },
+    { "rate": 24, "distance": 2000, "relativeTo": null, "relativeSplitMs": null }
   ]
 }
 \`\`\`

@@ -244,67 +244,75 @@ export const FragmentEditor = ({
 							<ToggleGroup
 								variant="outline"
 								aria-label="Split against"
-								value={[field.value]}
+								value={[field.value ?? "none"]}
 								onValueChange={(values) => {
 									const value = values[0];
 									if (!value) return;
-									field.onChange(value);
+									field.onChange(value === "none" ? null : value);
+									setValue(
+										`workout.fragments.${index}.relativeSplitMs`,
+										value === "none" ? null : (relativeSplitMs ?? 0),
+										{ shouldDirty: true },
+									);
 									onEdit();
 								}}
 								className="w-full"
 							>
 								<ToggleGroupItem value="2K">2K</ToggleGroupItem>
 								<ToggleGroupItem value="6K">6K</ToggleGroupItem>
+								<ToggleGroupItem value="none">No split</ToggleGroupItem>
 							</ToggleGroup>
 						</FormControl>
 						<FormMessage />
 					</FormItem>
 				)}
 			/>
-			<div className="grid gap-2">
-				<p className="text-sm font-medium">Split per 500 m</p>
-				<div className="flex items-center gap-3">
-					<Button
-						type="button"
-						variant="outline"
-						size="icon-sm"
-						aria-label="One second faster"
-						onClick={() => {
-							setValue(
-								`workout.fragments.${index}.relativeSplitMs`,
-								relativeSplitMs - 1000,
-								{ shouldDirty: true },
-							);
-							onEdit();
-						}}
-					>
-						<IconMinus />
-					</Button>
-					<span aria-live="polite" className="flex-1 text-center text-sm">
-						{relativeSplitMs === 0 && `${relativeTo} pace`}
-						{relativeSplitMs > 0 &&
-							`${relativeSplitMs / 1000}" slower than ${relativeTo} pace`}
-						{relativeSplitMs < 0 &&
-							`${-relativeSplitMs / 1000}" faster than ${relativeTo} pace`}
-					</span>
-					<Button
-						type="button"
-						variant="outline"
-						size="icon-sm"
-						aria-label="One second slower"
-						onClick={() => {
-							setValue(
-								`workout.fragments.${index}.relativeSplitMs`,
-								relativeSplitMs + 1000,
-								{ shouldDirty: true },
-							);
-							onEdit();
-						}}
-					>
-						<IconPlus />
-					</Button>
+			{relativeSplitMs != null && (
+				<div className="grid gap-2">
+					<p className="text-sm font-medium">Split per 500 m</p>
+					<div className="flex items-center gap-3">
+						<Button
+							type="button"
+							variant="outline"
+							size="icon-sm"
+							aria-label="One second faster"
+							onClick={() => {
+								setValue(
+									`workout.fragments.${index}.relativeSplitMs`,
+									relativeSplitMs - 1000,
+									{ shouldDirty: true },
+								);
+								onEdit();
+							}}
+						>
+							<IconMinus />
+						</Button>
+						<span aria-live="polite" className="flex-1 text-center text-sm">
+							{relativeSplitMs === 0 && `${relativeTo} pace`}
+							{relativeSplitMs > 0 &&
+								`${relativeSplitMs / 1000}" slower than ${relativeTo} pace`}
+							{relativeSplitMs < 0 &&
+								`${-relativeSplitMs / 1000}" faster than ${relativeTo} pace`}
+						</span>
+						<Button
+							type="button"
+							variant="outline"
+							size="icon-sm"
+							aria-label="One second slower"
+							onClick={() => {
+								setValue(
+									`workout.fragments.${index}.relativeSplitMs`,
+									relativeSplitMs + 1000,
+									{ shouldDirty: true },
+								);
+								onEdit();
+							}}
+						>
+							<IconPlus />
+						</Button>
+					</div>
 				</div>
-			</div>
+			)}
 			<div className="flex flex-wrap items-center gap-2">
 				<Button
 					type="button"

@@ -142,7 +142,7 @@ export const FragmentFields = ({
 				size="sm"
 				onClick={() => {
 					append({
-						...(pieces.at(-1) ?? { relativeTo: "2K", relativeSplitMs: 0 }),
+						...(pieces.at(-1) ?? { relativeTo: null, relativeSplitMs: null }),
 					});
 					setOpenIndex(fields.length);
 					onEdit();

@@ -12,12 +12,18 @@
  * // Returns: 115000 (1:55.0 per 500m)
  */
 export function calculateTargetSplit(
-	baselineDurationMs: number,
-	baselineDistanceMeters: number,
-	relativeSplitMs: number,
-): number {
-	if (baselineDistanceMeters <= 0 || baselineDurationMs <= 0) {
-		return NaN;
+	baselineDurationMs: number | null | undefined,
+	baselineDistanceMeters: number | null | undefined,
+	relativeSplitMs: number | null | undefined,
+): number | null {
+	if (
+		baselineDurationMs == null ||
+		baselineDistanceMeters == null ||
+		relativeSplitMs == null ||
+		baselineDistanceMeters <= 0 ||
+		baselineDurationMs <= 0
+	) {
+		return null;
 	}
 
 	const baselineSplitPer500m =

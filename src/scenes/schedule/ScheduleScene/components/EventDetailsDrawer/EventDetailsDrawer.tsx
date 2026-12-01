@@ -307,6 +307,7 @@ export const EventDetailsDrawer = ({
 									{workout.fragments.length > 0 && (
 										<FragmentList
 											fragments={workout.fragments}
+											intensityCategory={workout.intensityCategory}
 											analytics={analytics}
 										/>
 									)}

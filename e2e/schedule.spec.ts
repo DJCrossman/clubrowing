@@ -82,10 +82,10 @@ test(
 		await workout.blur();
 		await expect(drawer.getByText("Edited by hand")).toBeVisible();
 		await expect(intervals.getByRole("listitem")).toHaveCount(3);
-		await expect(intervals.getByText(/^[26]K[+−]\d+"$/)).toHaveText([
-			'2K+0"',
+		await expect(intervals.getByText(/^[26]K[+−]\d+"$|^No split$/)).toHaveText([
+			"No split",
 			'6K+3"',
-			'2K+0"',
+			"No split",
 		]);
 		await expect(intervals.getByText(/^R24 • /)).toBeVisible();
 
@@ -99,11 +99,9 @@ test(
 		);
 		const details = page.getByRole("dialog");
 		await expect(details.getByRole("heading", { name: title })).toBeVisible();
-		await expect(details.getByText(/^[26]K[+−]\d+"$/)).toHaveText([
-			'2K+0"',
-			'6K+3"',
-			'2K+0"',
-		]);
+		await expect(
+			details.getByText(/^[26]K[+−]\d+"$|^No split set$/),
+		).toHaveText(['6K−5"', "No split set", '6K+3"', '6K−5"', "No split set"]);
 		await expect(details.getByText(/^R20 • /)).toBeVisible();
 		await expect(details.getByText(/^R24 • /)).toBeVisible();
 	},
@@ -172,6 +170,232 @@ test(
 		const detailIntervals = details.getByRole("list", { name: "Intervals" });
 		await expect(detailIntervals.getByText(/^Open • /)).toHaveCount(2);
 		await expect(detailIntervals.getByText(/^03:00/)).toBeVisible();
+	},
+);
+
+test(
+	"a member sees that a C6 session's intervals have no split, with a recommended split from their 2K test",
+	{ tag: "@desktop" },
+	async ({ page }) => {
+		await signInAs(page, "admin");
+		const title = `Steady C6 ${Date.now()}`;
+		const created = await page.request.post(
+			"/api/v1/trpc/schedule.createEvent",
+			{
+				data: {
+					type: "training",
+					title,
+					// Weeks out, so it gets none of today's logged activities and stays out of this week's bulk-edit grid.
+					startAt: DateTime.now()
+						.setZone("America/Regina")
+						.plus({ weeks: 3 })
+						.startOf("day")
+						.plus({ hours: 6 })
+						.toISO(),
+					workout: {
+						description: "5000m; 1000m @ R20, 2000m @ R22, 2000m @ R24",
+						activityType: "erg",
+						workoutType: "distance",
+						distance: 5000,
+						intensityCategory: "C6",
+						fragments: [
+							{
+								distance: 1000,
+								rate: 20,
+								relativeTo: null,
+								relativeSplitMs: null,
+							},
+							{
+								distance: 2000,
+								rate: 22,
+								relativeTo: null,
+								relativeSplitMs: null,
+							},
+							{
+								distance: 2000,
+								rate: 24,
+								relativeTo: null,
+								relativeSplitMs: null,
+							},
+						],
+					},
+				},
+			},
+		);
+		expect(created.ok()).toBe(true);
+
+		await signInAs(page, "member");
+		await page.goto(
+			`/schedule?eventId=${(await created.json()).result.data.id}`,
+		);
+		const details = page.getByRole("dialog");
+		await expect(details.getByRole("heading", { name: title })).toBeVisible();
+		const intervals = details.getByRole("list", { name: "Intervals" });
+		await expect(intervals.getByText('2K+25"', { exact: true })).toHaveCount(3);
+		await expect(
+			intervals.getByText("No split set", { exact: true }),
+		).toHaveCount(3);
+		await expect(intervals.getByText(/^\d:\d\d\.\d$/)).toHaveCount(3);
+		await expect(
+			details.getByText(/^From your 2K test .*Recommended for C6/),
+		).toBeVisible();
+		await intervals.getByText("No split set", { exact: true }).first().hover();
+		await expect(page.getByText("No split set by the coach")).toContainText(
+			'Recommended for C6: 25" slower than your 2K split',
+		);
+	},
+);
+
+test(
+	"a member sees that a C3 session's intervals have no split, with a recommended split from their 6K test",
+	{ tag: "@desktop" },
+	async ({ page }) => {
+		await signInAs(page, "admin");
+		const title = `Steady C3 ${Date.now()}`;
+		const created = await page.request.post(
+			"/api/v1/trpc/schedule.createEvent",
+			{
+				data: {
+					type: "training",
+					title,
+					// Weeks out, so it gets none of today's logged activities and stays out of this week's bulk-edit grid.
+					startAt: DateTime.now()
+						.setZone("America/Regina")
+						.plus({ weeks: 3 })
+						.startOf("day")
+						.plus({ hours: 6 })
+						.toISO(),
+					workout: {
+						description: "5000m; 1000m @ R20, 2000m @ R22, 2000m @ R24",
+						activityType: "erg",
+						workoutType: "distance",
+						distance: 5000,
+						intensityCategory: "C3",
+						fragments: [
+							{
+								distance: 1000,
+								rate: 20,
+								relativeTo: null,
+								relativeSplitMs: null,
+							},
+							{
+								distance: 2000,
+								rate: 22,
+								relativeTo: null,
+								relativeSplitMs: null,
+							},
+							{
+								distance: 2000,
+								rate: 24,
+								relativeTo: null,
+								relativeSplitMs: null,
+							},
+						],
+					},
+				},
+			},
+		);
+		expect(created.ok()).toBe(true);
+
+		await signInAs(page, "member");
+		await page.goto(
+			`/schedule?eventId=${(await created.json()).result.data.id}`,
+		);
+		const details = page.getByRole("dialog");
+		await expect(details.getByRole("heading", { name: title })).toBeVisible();
+		const intervals = details.getByRole("list", { name: "Intervals" });
+		await expect(intervals.getByText('6K−5"', { exact: true })).toHaveCount(3);
+		await expect(
+			intervals.getByText("No split set", { exact: true }),
+		).toHaveCount(3);
+		await expect(intervals.getByText(/^\d:\d\d\.\d$/)).toHaveCount(3);
+		await expect(
+			details.getByText(
+				/^From your 6K test .*Recommended for C3: 5" faster than your 6K split/,
+			),
+		).toBeVisible();
+	},
+);
+
+test(
+	"a coach takes the split off an interval, and the saved session shows it has none",
+	{ tag: "@desktop" },
+	async ({ page }) => {
+		await signInAs(page, "admin");
+		const title = `Split cleared ${Date.now()}`;
+		const created = await page.request.post(
+			"/api/v1/trpc/schedule.createEvent",
+			{
+				data: {
+					type: "training",
+					title,
+					// Weeks out, so it gets none of today's logged activities and stays out of this week's bulk-edit grid.
+					startAt: DateTime.now()
+						.setZone("America/Regina")
+						.plus({ weeks: 3 })
+						.startOf("day")
+						.plus({ hours: 6 })
+						.toISO(),
+					workout: {
+						description: "2000m; 1000m @ R20, 1000m @ R22",
+						activityType: "erg",
+						workoutType: "distance",
+						distance: 2000,
+						intensityCategory: "C3",
+						fragments: [
+							{
+								distance: 1000,
+								rate: 20,
+								relativeTo: "2K",
+								relativeSplitMs: 5000,
+							},
+							{
+								distance: 1000,
+								rate: 22,
+								relativeTo: "2K",
+								relativeSplitMs: 3000,
+							},
+						],
+					},
+				},
+			},
+		);
+		expect(created.ok()).toBe(true);
+
+		await page.goto(
+			`/schedule?eventId=${(await created.json()).result.data.id}`,
+		);
+		const details = page.getByRole("dialog");
+		await expect(details.getByRole("heading", { name: title })).toBeVisible();
+		await details
+			.locator("section")
+			.filter({ has: page.getByRole("heading", { name: "Workout" }) })
+			.getByRole("button", { name: "Edit" })
+			.click();
+		const intervals = details.getByRole("list", { name: "Intervals" });
+		await intervals
+			.getByRole("listitem")
+			.first()
+			.getByRole("button")
+			.first()
+			.click();
+		await details
+			.getByRole("group", { name: "Split against" })
+			.getByRole("button", { name: "No split" })
+			.click();
+		await expect(details.getByText("Split per 500 m")).toBeHidden();
+		await details.getByRole("button", { name: "Done" }).click();
+		await expect(intervals.getByText(/^2K[+−]\d+"$|^No split$/)).toHaveText([
+			"No split",
+			'2K+3"',
+		]);
+		await details.getByRole("button", { name: "Save" }).click();
+		await expect(details.getByRole("button", { name: "Save" })).toHaveCount(0);
+
+		await page.reload();
+		await expect(intervals.getByText(/^2K[+−]\d+"$|^No split set$/)).toHaveText(
+			["No split set", '2K+3"'],
+		);
 	},
 );
 

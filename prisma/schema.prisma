@@ -179,8 +179,8 @@ model workout_fragment {
   isOpen          Boolean @default(false)
   elapsedTime     Int?
   distance        Int?
-  relativeTo      String
-  relativeSplitMs Float   @map("relativeSplit")
+  relativeTo      String?
+  relativeSplitMs Float?  @map("relativeSplit")
   position        Int     @default(0)
   workout         workout @relation(fields: [workoutId], references: [id], onDelete: Cascade)
 }

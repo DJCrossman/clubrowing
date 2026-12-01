@@ -137,6 +137,34 @@ describe("POST /api/v1/workouts/parse-description", () => {
 	});
 
 	it.each([
+		{ rate: 30 },
+		{ rate: 30, relativeTo: null, relativeSplitMs: null },
+	])("keeps a piece the model gives no split: %j", async (fragment) => {
+		const workout = await parseDescription("easy 45 min, bursts @ R30", {
+			workoutType: "time",
+			elapsedTime: 2_700_000,
+			intervalCount: 1,
+			fragments: [fragment],
+		});
+		expect(workout.fragments).toHaveLength(1);
+	});
+
+	it.each([
+		{ rate: 30, relativeTo: "2K" },
+		{ rate: 30, relativeSplitMs: 15_000 },
+	])("refuses a piece with half a split: %j", async (fragment) => {
+		const workout = await parseDescription("easy 45 min, bursts @ R30", {
+			workoutType: "time",
+			elapsedTime: 2_700_000,
+			intervalCount: 1,
+			fragments: [fragment],
+		});
+		expect(workout).toEqual({
+			error: expect.stringContaining("AI generation failed"),
+		});
+	});
+
+	it.each([
 		[
 			"2x1k @2k target w/ 9'55'' active rest",
 			{

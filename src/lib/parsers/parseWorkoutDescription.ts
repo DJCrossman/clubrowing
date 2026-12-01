@@ -182,8 +182,8 @@ function getRateBreakdown(
 			...(piece.kind === "time"
 				? { elapsedTime: piece.amount }
 				: { distance: piece.amount }),
-			relativeTo: "2K",
-			relativeSplitMs: 0,
+			relativeTo: null,
+			relativeSplitMs: null,
 		});
 	}
 	if (piecesAmount !== total.amount) {
