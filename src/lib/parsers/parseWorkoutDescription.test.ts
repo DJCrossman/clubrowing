@@ -266,6 +266,136 @@ describe("parseWorkoutDescription", () => {
 				})),
 			},
 		],
+		[
+			"C5\n-20’ warm-up\n-3x20’ @2k+17” w/4’ rest",
+			{
+				workoutType: "time",
+				elapsedTime: 3_600_000,
+				intervalCount: 3,
+				fragments: Array.from({ length: 3 }, () => ({
+					elapsedTime: 1_200_000,
+					relativeTo: "2K",
+					relativeSplitMs: 17_000,
+				})),
+			},
+		],
+		[
+			"20’ warm-up, 3x20’ @2k+17” w/4’ rest",
+			{
+				workoutType: "time",
+				elapsedTime: 3_600_000,
+				intervalCount: 3,
+				fragments: Array.from({ length: 3 }, () => ({
+					elapsedTime: 1_200_000,
+					relativeTo: "2K",
+					relativeSplitMs: 17_000,
+				})),
+			},
+		],
+		[
+			"-3x20’ @2k+17” w/4’ rest",
+			{
+				workoutType: "time",
+				elapsedTime: 3_600_000,
+				intervalCount: 3,
+				fragments: Array.from({ length: 3 }, () => ({
+					elapsedTime: 1_200_000,
+					relativeTo: "2K",
+					relativeSplitMs: 17_000,
+				})),
+			},
+		],
+		[
+			"C4\n-30’ warm-up\n-4x10’ @ 2k+10” w/5’ active rest",
+			{
+				workoutType: "time",
+				elapsedTime: 2_400_000,
+				intervalCount: 4,
+				fragments: Array.from({ length: 4 }, () => ({
+					elapsedTime: 600_000,
+					relativeTo: "2K",
+					relativeSplitMs: 10_000,
+				})),
+			},
+		],
+		[
+			"C3\n-40’ warm-up\n-4x5’ @ 2k+4” w/5’ active rest",
+			{
+				workoutType: "time",
+				elapsedTime: 1_200_000,
+				intervalCount: 4,
+				fragments: Array.from({ length: 4 }, () => ({
+					elapsedTime: 300_000,
+					relativeTo: "2K",
+					relativeSplitMs: 4_000,
+				})),
+			},
+		],
+		[
+			"25’, 25’, 20’ w/2’ rest",
+			{
+				workoutType: "time",
+				elapsedTime: 4_200_000,
+				intervalCount: 3,
+				fragments: [
+					{ elapsedTime: 1_500_000, relativeTo: null, relativeSplitMs: null },
+					{ elapsedTime: 1_500_000, relativeTo: null, relativeSplitMs: null },
+					{ elapsedTime: 1_200_000, relativeTo: null, relativeSplitMs: null },
+				],
+			},
+		],
+		[
+			"C6\n-25’, 25’, 20’ w/2’ rest",
+			{
+				workoutType: "time",
+				elapsedTime: 4_200_000,
+				intervalCount: 3,
+				fragments: [
+					{ elapsedTime: 1_500_000, relativeTo: null, relativeSplitMs: null },
+					{ elapsedTime: 1_500_000, relativeTo: null, relativeSplitMs: null },
+					{ elapsedTime: 1_200_000, relativeTo: null, relativeSplitMs: null },
+				],
+			},
+		],
+		[
+			"C5\r\n\t-20’ warm-up\r\n\t-3x20’\u00a0@2k+17” w/4’ rest",
+			{
+				workoutType: "time",
+				elapsedTime: 3_600_000,
+				intervalCount: 3,
+				fragments: Array.from({ length: 3 }, () => ({
+					elapsedTime: 1_200_000,
+					relativeTo: "2K",
+					relativeSplitMs: 17_000,
+				})),
+			},
+		],
+		[
+			"C4\n• 30‘ warm-up\n– 4x10‘ @ 2k+10“ w/5‘ active rest",
+			{
+				workoutType: "time",
+				elapsedTime: 2_400_000,
+				intervalCount: 4,
+				fragments: Array.from({ length: 4 }, () => ({
+					elapsedTime: 600_000,
+					relativeTo: "2K",
+					relativeSplitMs: 10_000,
+				})),
+			},
+		],
+		[
+			"4x10’\u200b @ 2k−10”",
+			{
+				workoutType: "time",
+				elapsedTime: 2_400_000,
+				intervalCount: 4,
+				fragments: Array.from({ length: 4 }, () => ({
+					elapsedTime: 600_000,
+					relativeTo: "2K",
+					relativeSplitMs: -10_000,
+				})),
+			},
+		],
 	])("parses %j without the AI", (description, expected) => {
 		expect(parseWorkoutDescription(description)).toStrictEqual(expected);
 	});
@@ -296,6 +426,8 @@ describe("parseWorkoutDescription", () => {
 		"3x20 w/10 stroke burst at the 25' mark",
 		"80', 3x12'@R24 w/5' active recovery (Target 6k/20' split)",
 		"90', 2x30' @ 6k+20\", 10'",
+		"20’ warm-up, stretching and core",
+		"25’, 25’ w/2’ rest, 20’",
 	])("leaves %j to the AI", (description) => {
 		expect(parseWorkoutDescription(description)).toBeUndefined();
 	});

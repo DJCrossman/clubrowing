@@ -37,15 +37,34 @@ const TRAILING_BRACKET = /\s*\(([^()]*)\)\s*$/;
 const BURST_NOTE =
 	/\s*w\/\s*\d+\s*stroke bursts?\s+at the\s+(\d+\s*'(?:\s*(?:,|,?\s*and)\s*\d+\s*')*)\s*marks?\b/;
 const UNITLESS_REPEATS = /^(\d+)\s*x\s*(\d+)$/;
+const INTENSITY_LINE = /^\s*c[1-6]\s*$/gm;
+const BULLET = /^\s*[-•]/gm;
+const LEADING_WARM_UP = new RegExp(
+	String.raw`^\s*${MEASURE}\s*warm[ -]?up\s*[,;\n]`,
+);
+const LISTED_INTERVAL = new RegExp(String.raw`^${MEASURE}(\s*${REST})?$`);
 
 export function parseWorkoutDescription(
 	description: string,
 ): ParseDescriptionResult | undefined {
 	const normalized = description
 		.toLowerCase()
-		.replace(/[’′]/g, "'")
-		.replace(/[”″]/g, '"')
-		.replace(/×/g, "x");
+		.replace(/\r\n?|[\u2028\u2029]/g, "\n")
+		.replace(/[\u200b-\u200d\ufeff]/g, "")
+		.replace(/[‘’′]/g, "'")
+		.replace(/[“”″]/g, '"')
+		.replace(/[‐‑‒–—−]/g, "-")
+		.replace(/×/g, "x")
+		.replace(INTENSITY_LINE, "")
+		.replace(BULLET, "");
+	// A warm-up before the work is not an interval of it; one further on stays
+	// ambiguous (see below).
+	const warmUp = normalized.match(LEADING_WARM_UP);
+	const work =
+		warmUp && parseWorkoutDescription(normalized.slice(warmUp[0].length));
+	if (work) {
+		return work;
+	}
 	const bracket = normalized.match(TRAILING_BRACKET);
 	const targets = bracket ? getPaceTargets(bracket[1]) : undefined;
 	// A trailing bracket without numbers is coaching prose, not part of the
@@ -160,6 +179,13 @@ function getSessionPieces(
 	// warm-up followed by the work.
 	if (total.kind !== "time") {
 		return undefined;
+	}
+	const intervalList = getIntervalList({
+		first: total,
+		laterSegments: pieceSegments,
+	});
+	if (intervalList) {
+		return intervalList;
 	}
 
 	let intervalCount = 0;
@@ -304,5 +330,47 @@ function getBurstMarkedRepeats(
 	return {
 		measure: { kind: "time", amount: Number(count) * piece.amount },
 		intervalCount: Number(count),
+	};
+}
+
+function getIntervalList({
+	first,
+	laterSegments,
+}: {
+	first: Measure;
+	laterSegments: string[];
+}): Workout | undefined {
+	const fragments: CreateWorkoutFragment[] = [
+		{ elapsedTime: first.amount, relativeTo: null, relativeSplitMs: null },
+	];
+	let laterAmount = 0;
+	for (const [index, segment] of laterSegments.entries()) {
+		const match = segment.match(LISTED_INTERVAL);
+		const interval = match && measurePiece(match[1], match[2]);
+		// One rest, after the last interval, is the rest between them all.
+		if (
+			!match ||
+			!interval ||
+			interval.kind !== "time" ||
+			(match[3] && index < laterSegments.length - 1)
+		) {
+			return undefined;
+		}
+		laterAmount += interval.amount;
+		fragments.push({
+			elapsedTime: interval.amount,
+			relativeTo: null,
+			relativeSplitMs: null,
+		});
+	}
+	// Times that outlast the first mean it is not a session total but the first
+	// of the intervals: "25', 25', 20' w/2' rest".
+	if (laterAmount <= first.amount) {
+		return undefined;
+	}
+	return {
+		measure: { kind: "time", amount: first.amount + laterAmount },
+		intervalCount: fragments.length,
+		fragments,
 	};
 }
