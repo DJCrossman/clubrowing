@@ -27,7 +27,7 @@ function SheetOverlay({ className, ...props }: SheetPrimitive.Backdrop.Props) {
     <SheetPrimitive.Backdrop
       data-slot="sheet-overlay"
       className={cn(
-        'transition-opacity data-starting-style:opacity-0 data-ending-style:opacity-0 fixed inset-0 z-50 bg-black/50',
+        'transition-opacity data-starting-style:opacity-0 data-ending-style:opacity-0 fixed inset-0 z-50 bg-overlay',
         className,
       )}
       {...props}
@@ -49,15 +49,15 @@ function SheetContent({
       <SheetPrimitive.Popup
         data-slot="sheet-content"
         className={cn(
-          'bg-background fixed z-50 flex flex-col gap-4 shadow-lg transition ease-in-out data-closed:duration-300 data-open:duration-500',
+          'bg-popover fixed z-50 flex flex-col gap-4 shadow-lg transition ease-in-out data-closed:duration-300 data-open:duration-500',
           side === 'right' &&
-            'data-starting-style:translate-x-full data-ending-style:translate-x-full inset-y-0 right-0 h-full w-3/4 border-l sm:max-w-sm',
+            'data-starting-style:translate-x-full data-ending-style:translate-x-full inset-y-0 right-0 h-full w-3/4 border-l shadow-[-12px_0_40px_rgb(0_0_0/0.35)] sm:max-w-(--panel-width)',
           side === 'left' &&
-            'data-starting-style:-translate-x-full data-ending-style:-translate-x-full inset-y-0 left-0 h-full w-3/4 border-r sm:max-w-sm',
+            'data-starting-style:-translate-x-full data-ending-style:-translate-x-full inset-y-0 left-0 h-full w-3/4 border-r shadow-[12px_0_40px_rgb(0_0_0/0.35)] sm:max-w-(--panel-width)',
           side === 'top' &&
             'data-starting-style:-translate-y-full data-ending-style:-translate-y-full inset-x-0 top-0 h-auto border-b',
           side === 'bottom' &&
-            'data-starting-style:translate-y-full data-ending-style:translate-y-full inset-x-0 bottom-0 h-auto border-t',
+            'data-starting-style:translate-y-full data-ending-style:translate-y-full inset-x-0 bottom-0 h-auto border-t shadow-[0_-8px_30px_rgb(0_0_0/0.35)]',
           className,
         )}
         {...props}
