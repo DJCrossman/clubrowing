@@ -7,6 +7,7 @@ import {
 	BreadcrumbItem,
 	BreadcrumbLink,
 	BreadcrumbList,
+	BreadcrumbPage,
 	BreadcrumbSeparator,
 } from "./ui/breadcrumb";
 
@@ -26,27 +27,37 @@ export function SiteHeader({ breadcrumbs, className }: SiteHeaderProps) {
 				className,
 			)}
 		>
-			<div className="flex w-full items-center gap-1 px-4 lg:gap-2 lg:px-6">
-				<SidebarTrigger className="-ml-1" />
+			<div className="flex w-full items-center gap-1 px-5 lg:gap-2">
+				<SidebarTrigger className="-ml-1 text-subtle-foreground" />
 				<Separator
 					orientation="vertical"
-					className="mx-2 data-[orientation=vertical]:h-4"
+					className="mx-2 bg-input data-[orientation=vertical]:h-4"
 				/>
-				<h1 className="text-base font-medium">
+				<h1>
 					<Breadcrumb>
-						<BreadcrumbList>
+						<BreadcrumbList className="text-[13px] sm:gap-2">
 							<BreadcrumbItem>
-								<BreadcrumbLink href="/">Dashboard</BreadcrumbLink>
+								{breadcrumbs.length > 0 && (
+									<BreadcrumbLink href="/">Dashboard</BreadcrumbLink>
+								)}
+								{breadcrumbs.length === 0 && (
+									<BreadcrumbPage>Dashboard</BreadcrumbPage>
+								)}
 							</BreadcrumbItem>
 							{breadcrumbs.map((breadcrumb, index) => {
 								return (
 									// biome-ignore lint/suspicious/noArrayIndexKey: breadcrumbs are static
 									<Fragment key={index}>
-										<BreadcrumbSeparator />
+										<BreadcrumbSeparator className="text-faint-foreground" />
 										<BreadcrumbItem>
-											<BreadcrumbLink href={(breadcrumb.href ?? "#") as string}>
-												{breadcrumb.label}
-											</BreadcrumbLink>
+											{index < breadcrumbs.length - 1 && (
+												<BreadcrumbLink href={breadcrumb.href ?? "#"}>
+													{breadcrumb.label}
+												</BreadcrumbLink>
+											)}
+											{index === breadcrumbs.length - 1 && (
+												<BreadcrumbPage>{breadcrumb.label}</BreadcrumbPage>
+											)}
 										</BreadcrumbItem>
 									</Fragment>
 								);

@@ -22,7 +22,6 @@ import {
 	SidebarMenu,
 	SidebarMenuButton,
 	SidebarMenuItem,
-	useSidebar,
 } from "@/components/ui/sidebar";
 import { routes } from "@/lib/routes";
 
@@ -35,7 +34,6 @@ export function NavUser({
 		avatar: string;
 	};
 }) {
-	const { isMobile } = useSidebar();
 	const avatarFallbackInitials = user.name
 		.split(" ")
 		.map((n) => n.charAt(0).toUpperCase())
@@ -70,7 +68,7 @@ export function NavUser({
 					/>
 					<DropdownMenuContent
 						className="w-(--anchor-width) min-w-56 rounded-lg"
-						side={isMobile ? "bottom" : "right"}
+						side="top"
 						align="end"
 						sideOffset={4}
 					>
@@ -106,7 +104,10 @@ export function NavUser({
 							</DropdownMenuItem>
 						</DropdownMenuGroup>
 						<DropdownMenuSeparator />
-						<DropdownMenuItem render={<Link href="/logout" prefetch={false} />}>
+						<DropdownMenuItem
+							variant="destructive"
+							render={<Link href="/logout" prefetch={false} />}
+						>
 							<IconLogout />
 							Log out
 						</DropdownMenuItem>

@@ -190,12 +190,11 @@ export const TrainingBulkEditScene = ({ week }: TrainingBulkEditSceneProps) => {
 			defaultOpen={false}
 			style={
 				{
-					"--sidebar-width": "calc(var(--spacing) * 72)",
 					"--header-height": "calc(var(--spacing) * 12)",
 				} as React.CSSProperties
 			}
 		>
-			<AppSidebar variant="inset" />
+			<AppSidebar />
 			{/* The inset variant adds a 0.5rem margin all round, so the pinned height
 			    has to give that back or the page gains a stray scrollbar. */}
 			<SidebarInset className="xl:h-[calc(100svh-1rem)] xl:overflow-hidden">

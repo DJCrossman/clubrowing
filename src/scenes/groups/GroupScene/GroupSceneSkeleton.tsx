@@ -10,12 +10,11 @@ export const GroupSceneSkeleton = () => (
 	<SidebarProvider
 		style={
 			{
-				"--sidebar-width": "calc(var(--spacing) * 72)",
 				"--header-height": "calc(var(--spacing) * 12)",
 			} as React.CSSProperties
 		}
 	>
-		<AppSidebar variant="inset" />
+		<AppSidebar />
 		<SidebarInset>
 			<SiteHeader breadcrumbs={[{ label: "Groups" }]} />
 			<div className="flex h-14 shrink-0 items-center gap-4 border-b px-4 lg:px-6">

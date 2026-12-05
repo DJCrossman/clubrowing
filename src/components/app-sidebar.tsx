@@ -38,7 +38,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 					<SidebarMenu>
 						<SidebarMenuItem>
 							<SidebarMenuButton
-								className="data-[slot=sidebar-menu-button]:p-1.5!"
+								className="text-sidebar-foreground data-[slot=sidebar-menu-button]:p-1.5!"
 								render={
 									<Link
 										href={envVars.NEXT_PUBLIC_HOME_URL}

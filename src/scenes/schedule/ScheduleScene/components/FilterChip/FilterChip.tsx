@@ -15,9 +15,12 @@ export const FilterChip = ({
 	<Button
 		type="button"
 		size="sm"
-		variant={isActive ? "secondary" : "outline"}
+		variant={isActive ? "default" : "outline"}
 		aria-pressed={isActive}
-		className={cn("h-7 rounded-full px-3 text-xs", className)}
+		className={cn(
+			"h-9 rounded-full px-2.5 text-xs font-semibold md:h-[34px] md:px-3.5 md:text-[13px]",
+			className,
+		)}
 		{...props}
 	/>
 );

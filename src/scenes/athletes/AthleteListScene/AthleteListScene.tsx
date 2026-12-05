@@ -112,12 +112,11 @@ export const AthleteListScene = ({
 		<SidebarProvider
 			style={
 				{
-					"--sidebar-width": "calc(var(--spacing) * 72)",
 					"--header-height": "calc(var(--spacing) * 12)",
 				} as CSSProperties
 			}
 		>
-			<AppSidebar variant="inset" />
+			<AppSidebar />
 			<SidebarInset>
 				<SiteHeader breadcrumbs={[{ label: "Members" }]} />
 				<div className="flex flex-1 flex-col">
