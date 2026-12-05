@@ -43,7 +43,7 @@ export const GroupMembersCard = ({ group, isAdmin }: GroupMembersCardProps) => {
 								initials={member.initials}
 								name={member.name}
 								size="xs"
-								className="size-6 text-[10px]"
+								className="size-6 rounded-full text-[10px]"
 							/>
 						</li>
 					))}

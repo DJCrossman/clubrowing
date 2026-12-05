@@ -62,7 +62,7 @@ const SEAT_CHIP_LABELS: Record<(typeof SeatTypes)[number], string> = {
 const columns: ColumnDef<Boat>[] = [
 	{
 		accessorKey: "name",
-		header: () => <div className="lg:w-100">Name</div>,
+		header: () => <div className="lg:w-72">Name</div>,
 		cell: ({ row }) => (
 			<Link href={routes.boats.view(row.original.id)}>{row.original.name}</Link>
 		),
@@ -73,7 +73,7 @@ const columns: ColumnDef<Boat>[] = [
 		accessorKey: "manufacturer",
 		header: "Manufacturer",
 		cell: ({ row }) => (
-			<div className="w-16">
+			<div className="w-44">
 				<Badge variant="outline" className="text-muted-foreground px-1.5">
 					{formatManufacturer(row.original.manufacturer)}
 				</Badge>

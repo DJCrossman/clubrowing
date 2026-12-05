@@ -52,9 +52,9 @@ export function NavUser({
 								size="lg"
 								className="data-popup-open:bg-sidebar-accent data-popup-open:text-sidebar-accent-foreground"
 							>
-								<Avatar className="h-8 w-8 rounded-lg grayscale">
+								<Avatar className="size-9 grayscale">
 									<AvatarImage src={user.avatar} alt={user.name} />
-									<AvatarFallback className="rounded-lg">
+									<AvatarFallback className="font-bold">
 										{avatarFallbackInitials}
 									</AvatarFallback>
 								</Avatar>
@@ -77,9 +77,9 @@ export function NavUser({
 						<DropdownMenuGroup>
 							<DropdownMenuLabel className="p-0 font-normal">
 								<div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-									<Avatar className="h-8 w-8 rounded-lg">
+									<Avatar className="size-8">
 										<AvatarImage src={user.avatar} alt={user.name} />
-										<AvatarFallback className="rounded-lg">
+										<AvatarFallback className="font-bold">
 											{avatarFallbackInitials}
 										</AvatarFallback>
 									</Avatar>

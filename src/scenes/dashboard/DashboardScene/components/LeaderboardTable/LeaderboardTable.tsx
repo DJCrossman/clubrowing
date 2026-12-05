@@ -276,7 +276,7 @@ export function LeaderboardTable({
 				</ol>
 				<div className="overflow-hidden rounded-lg border max-md:hidden">
 					<Table>
-						<TableHeader className="bg-muted sticky top-0 z-10">
+						<TableHeader className="bg-muted sticky top-0 z-10 **:data-[slot=table-head]:px-2">
 							{table.getHeaderGroups().map((headerGroup) => (
 								<TableRow key={headerGroup.id}>
 									{headerGroup.headers.map((header) => {
@@ -304,7 +304,7 @@ export function LeaderboardTable({
 								</TableRow>
 							))}
 						</TableHeader>
-						<TableBody className="**:data-[slot=table-cell]:first:w-8">
+						<TableBody className="**:data-[slot=table-cell]:h-auto **:data-[slot=table-cell]:px-2 **:data-[slot=table-cell]:first:w-8">
 							{table.getRowModel().rows?.length ? (
 								table.getRowModel().rows.map((row) => (
 									<TableRow key={row.id}>

@@ -2,9 +2,9 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
 
 const SIZES = {
-	xs: "size-5 rounded-[5px] text-[9px] font-semibold",
-	sm: "size-8 rounded-lg text-xs font-medium",
-	md: "size-9 rounded-lg text-[13px] font-medium",
+	xs: "size-5 rounded-[5px] text-[9px] font-bold",
+	sm: "size-8 rounded-[8px] text-xs font-bold",
+	md: "size-9 rounded-[8px] text-[13px] font-bold",
 };
 
 interface InitialsAvatarProps {

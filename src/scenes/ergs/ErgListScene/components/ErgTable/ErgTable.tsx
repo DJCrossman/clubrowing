@@ -29,7 +29,7 @@ import type { Ergs, ErgsResult } from "@/lib/trpc/types";
 const columns: ColumnDef<Ergs[number]>[] = [
 	{
 		accessorKey: "name",
-		header: () => <div className="lg:w-100">Name</div>,
+		header: () => <div className="lg:w-72">Name</div>,
 		cell: ({ row }) => (
 			<div className="flex items-center gap-2">
 				<Link
