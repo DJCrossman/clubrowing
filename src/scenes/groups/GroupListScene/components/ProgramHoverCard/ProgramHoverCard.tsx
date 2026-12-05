@@ -25,7 +25,7 @@ const STATUS_BADGE: Record<
 	},
 	upcoming: {
 		label: "Upcoming",
-		className: "border-sky-500/40 text-sky-600 dark:text-sky-400",
+		className: "border-secondary bg-secondary text-subtle-foreground",
 	},
 	ended: { label: "Ended", className: "text-muted-foreground" },
 };

@@ -27,7 +27,7 @@ const TILE_TINTS = [
 	"bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400",
 	"bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400",
 	"bg-violet-500/10 text-violet-600 dark:bg-violet-500/20 dark:text-violet-400",
-	"bg-blue-500/10 text-blue-600 dark:bg-blue-500/20 dark:text-blue-400",
+	"bg-muted text-foreground",
 	"bg-muted text-foreground/80",
 ];
 

@@ -65,7 +65,7 @@ export const MoreScene = () => {
 						href={routes.settings.account()}
 						className="flex items-center gap-3.5 rounded-xl border bg-card p-3.5 text-card-foreground hover:bg-muted"
 					>
-						<span className="flex size-13 shrink-0 items-center justify-center rounded-full bg-blue-500/10 text-lg font-bold text-blue-600 dark:bg-blue-500/20 dark:text-blue-400">
+						<span className="flex size-13 shrink-0 items-center justify-center rounded-full bg-input text-lg font-bold text-foreground">
 							{initials}
 						</span>
 						<span className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -82,11 +82,15 @@ export const MoreScene = () => {
 						<MoreRow
 							href={routes.boats.list()}
 							icon={IconSailboat2}
-							tint="blue"
+							tint="neutral"
 						>
 							Boats
 						</MoreRow>
-						<MoreRow href={routes.ergs.list()} icon={IconTreadmill} tint="blue">
+						<MoreRow
+							href={routes.ergs.list()}
+							icon={IconTreadmill}
+							tint="neutral"
+						>
 							ERGs
 						</MoreRow>
 						{isAdmin && (
@@ -160,7 +164,6 @@ const MoreGroup = ({
 
 const TINTS = {
 	neutral: "bg-muted text-foreground/80",
-	blue: "bg-blue-500/10 text-blue-600 dark:bg-blue-500/20 dark:text-blue-400",
 	green:
 		"bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400",
 	purple:

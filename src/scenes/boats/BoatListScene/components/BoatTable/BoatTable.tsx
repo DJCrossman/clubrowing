@@ -231,7 +231,7 @@ export function BoatTable({
 								href={routes.boats.view(boat.id)}
 								className="flex items-center gap-3.5 rounded-xl border bg-card p-3.5 text-card-foreground hover:bg-muted"
 							>
-								<span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-base font-bold text-blue-600 dark:bg-blue-500/20 dark:text-blue-400">
+								<span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-muted text-base font-bold text-foreground">
 									{formatSeatCode(boat)}
 								</span>
 								<span className="flex min-w-0 flex-1 flex-col gap-0.5">

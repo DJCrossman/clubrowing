@@ -88,7 +88,7 @@ export const ChatListScene = () => {
 					actions={
 						<Button
 							size="icon-lg"
-							className="rounded-xl bg-blue-600 text-white hover:bg-blue-700"
+							className="rounded-xl"
 							aria-label="New message"
 							onClick={() => setIsNewMessageOpen(true)}
 						>
@@ -182,7 +182,7 @@ const ChannelRow = ({ channel }: { channel: ChatChannel }) => {
 					className="size-11 rounded-full text-[15px] font-semibold"
 				/>
 			) : (
-				<span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-blue-600 dark:bg-blue-500/20 dark:text-blue-400">
+				<span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-muted text-foreground">
 					<ChannelIcon channel={channel} className="size-5" />
 				</span>
 			)}

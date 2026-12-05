@@ -136,7 +136,7 @@ export const ActivityDetailsDrawer = ({
 								variant="secondary"
 								className={
 									activity.type === "water"
-										? "bg-blue-500/10 text-blue-600 dark:bg-blue-500/20 dark:text-blue-400"
+										? "bg-secondary text-secondary-foreground"
 										: "bg-violet-500/10 text-violet-600 dark:bg-violet-500/20 dark:text-violet-400"
 								}
 							>

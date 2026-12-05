@@ -72,7 +72,7 @@ export const BoatDetailsDrawer = ({
 			<DrawerContent>
 				<DrawerHeader className="flex flex-row items-center justify-between gap-3 border-b">
 					<div className="flex min-w-0 items-center gap-3">
-						<span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-base font-bold text-blue-600 dark:bg-blue-500/20 dark:text-blue-400">
+						<span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-muted text-base font-bold text-foreground">
 							{formatSeatSetup(boat)}
 						</span>
 						<div className="min-w-0">

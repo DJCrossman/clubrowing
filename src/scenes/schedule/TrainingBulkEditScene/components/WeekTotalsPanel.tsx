@@ -227,7 +227,7 @@ function formatHours(minutes: number) {
 const COMPOSITION_ZONES = [...IntensityCategories].reverse();
 
 const modeBarColor = {
-	water: "bg-sky-500",
+	water: "bg-primary",
 	erg: "bg-violet-500",
 	crossTrain: "bg-teal-500",
 	strength: "bg-amber-500",

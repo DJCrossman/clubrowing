@@ -126,8 +126,7 @@ function InviteMemberForm({
 												key={option.value}
 												className={cn(
 													"flex cursor-pointer items-center gap-3 rounded-xl border p-3.5 transition-colors hover:bg-muted has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50",
-													isSelected &&
-														"border-blue-600 bg-blue-500/10 dark:border-blue-400 dark:bg-blue-500/20",
+													isSelected && "border-primary bg-accent",
 												)}
 											>
 												<input
@@ -143,12 +142,12 @@ function InviteMemberForm({
 													className={cn(
 														"flex size-5 shrink-0 items-center justify-center rounded-full border",
 														isSelected
-															? "border-blue-600 dark:border-blue-400"
+															? "border-foreground"
 															: "border-muted-foreground/50",
 													)}
 												>
 													{isSelected && (
-														<span className="size-2.5 rounded-full bg-blue-600 dark:bg-blue-400" />
+														<span className="size-2.5 rounded-full bg-foreground" />
 													)}
 												</span>
 												<span className="flex min-w-0 flex-col gap-0.5">

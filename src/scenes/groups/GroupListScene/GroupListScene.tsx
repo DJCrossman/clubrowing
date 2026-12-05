@@ -97,7 +97,7 @@ export const GroupListScene = ({
 								isAdmin && (
 									<Button
 										size="icon-lg"
-										className="rounded-xl bg-blue-600 text-white hover:bg-blue-700"
+										className="rounded-xl"
 										aria-label="New group"
 										render={<Link href={routes.groups.create()} />}
 									>

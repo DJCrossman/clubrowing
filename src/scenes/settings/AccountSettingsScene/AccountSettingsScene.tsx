@@ -52,7 +52,7 @@ export const AccountSettingsScene = () => {
 	return (
 		<>
 			<div className="mb-4 flex items-center gap-4 md:hidden">
-				<span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-blue-500/10 text-2xl font-bold text-blue-600 dark:bg-blue-500/20 dark:text-blue-400">
+				<span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-input text-2xl font-bold text-foreground">
 					{initials}
 				</span>
 				<div className="min-w-0">

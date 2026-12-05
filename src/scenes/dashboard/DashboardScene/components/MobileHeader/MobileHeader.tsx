@@ -35,7 +35,7 @@ export const MobileHeader = ({
 					type="button"
 					aria-label="My profile"
 					onClick={onOpenProfile}
-					className="flex size-11 shrink-0 items-center justify-center rounded-full bg-blue-500/10 text-[15px] font-bold text-blue-600 dark:bg-blue-500/20 dark:text-blue-400"
+					className="flex size-11 shrink-0 items-center justify-center rounded-full bg-input text-[15px] font-bold text-foreground"
 				>
 					{initials}
 				</button>
@@ -44,7 +44,7 @@ export const MobileHeader = ({
 				<Link
 					href={routes.settings.account()}
 					aria-label="My account"
-					className="flex size-11 shrink-0 items-center justify-center rounded-full bg-blue-500/10 text-[15px] font-bold text-blue-600 dark:bg-blue-500/20 dark:text-blue-400"
+					className="flex size-11 shrink-0 items-center justify-center rounded-full bg-input text-[15px] font-bold text-foreground"
 				>
 					{initials}
 				</Link>

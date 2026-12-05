@@ -120,7 +120,7 @@ const columns: ColumnDef<Leaderboard[number]>[] = [
 		cell: ({ row }) => {
 			if (row.original.streak === 0) {
 				return (
-					<span className="text-blue-600 dark:text-blue-400">
+					<span className="text-muted-foreground">
 						0 <SnowflakeIcon className="inline" size={14} />
 					</span>
 				);
@@ -263,7 +263,7 @@ export function LeaderboardTable({
 										<FlameIcon className="inline" size={12} />
 									</span>
 								) : (
-									<span className="text-blue-600 dark:text-blue-400">
+									<span className="text-muted-foreground">
 										0 <SnowflakeIcon className="inline" size={12} />
 									</span>
 								)}

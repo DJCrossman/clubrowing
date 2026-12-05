@@ -24,7 +24,7 @@ export function ThreadSummary({ message, onOpen }: ThreadSummaryProps) {
 					</span>
 				))}
 			</span>
-			<span className="font-semibold text-blue-400">
+			<span className="font-semibold text-foreground">
 				{message.replyCount} {message.replyCount === 1 ? "reply" : "replies"}
 			</span>
 			{message.lastReplyAt && (

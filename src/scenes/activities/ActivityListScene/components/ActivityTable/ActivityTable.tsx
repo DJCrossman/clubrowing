@@ -173,7 +173,7 @@ export function ActivityTable({
 													className={cn(
 														"flex size-10 shrink-0 items-center justify-center rounded-xl text-xs font-bold md:size-8 md:rounded-lg md:text-[10px]",
 														activity.type === "water"
-															? "bg-blue-500/10 text-blue-600 dark:bg-blue-500/20 dark:text-blue-400"
+															? "bg-muted text-foreground"
 															: "bg-violet-500/10 text-violet-600 dark:bg-violet-500/20 dark:text-violet-400",
 													)}
 												>

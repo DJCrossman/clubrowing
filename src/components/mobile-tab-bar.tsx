@@ -68,13 +68,13 @@ export function MobileTabBar() {
 						aria-label={badge ? `${title}, ${badge} unread` : undefined}
 						className={cn(
 							"flex min-h-13 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-muted-foreground",
-							isActive && "text-blue-600 dark:text-blue-400",
+							isActive && "text-foreground",
 						)}
 					>
 						<span
 							className={cn(
 								"relative flex h-[30px] w-[52px] items-center justify-center rounded-full",
-								isActive && "bg-blue-500/10 dark:bg-blue-500/20",
+								isActive && "bg-accent",
 							)}
 						>
 							<Icon className="size-[22px]" stroke={1.8} />

@@ -30,7 +30,7 @@ export function MobilePageHeader({
 					{backHref ? (
 						<Link
 							href={backHref}
-							className="-ml-1.5 flex items-center gap-0.5 text-[17px] font-medium text-blue-600 dark:text-blue-400"
+							className="-ml-1.5 flex items-center gap-0.5 text-[17px] font-medium text-foreground"
 						>
 							<IconChevronLeft className="size-5" />
 							{backLabel}

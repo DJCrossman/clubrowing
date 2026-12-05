@@ -31,7 +31,7 @@ export function ReactionChips({ reactions, onToggle }: ReactionChipsProps) {
 								className={cn(
 									"inline-flex h-6 items-center gap-1 rounded-full border px-2 text-xs font-medium transition-colors",
 									reaction.reactedByMe
-										? "border-sidebar-primary/80 bg-sidebar-primary/25"
+										? "border-faint-foreground bg-secondary text-secondary-foreground"
 										: "bg-card hover:bg-muted",
 								)}
 							/>

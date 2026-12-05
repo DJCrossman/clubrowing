@@ -16,7 +16,7 @@ export function LinkifiedText({ text }: { text: string }) {
 				href={part.value}
 				target={isInternal ? undefined : "_blank"}
 				rel={isInternal ? undefined : "noreferrer"}
-				className="break-all text-blue-400 underline-offset-2 hover:underline"
+				className="break-all text-foreground underline underline-offset-2"
 			>
 				{part.value}
 			</a>

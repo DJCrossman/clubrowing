@@ -82,7 +82,7 @@ function PeoplePicker({
 									current.filter((item) => item.id !== person.id),
 								)
 							}
-							className="flex items-center gap-1.5 rounded-full bg-blue-500/10 py-1 pr-2 pl-3 text-[13px] font-medium text-blue-600 hover:bg-blue-500/20 dark:bg-blue-500/20 dark:text-blue-400 dark:hover:bg-blue-500/30"
+							className="flex items-center gap-1.5 rounded-full bg-accent py-1 pr-2 pl-3 text-[13px] font-medium text-foreground hover:bg-accent/80"
 						>
 							{person.name}
 							<IconX className="size-3.5" />
@@ -120,7 +120,7 @@ function PeoplePicker({
 									className={cn(
 										"flex size-7 shrink-0 items-center justify-center rounded-full border",
 										isSelected
-											? "border-blue-600 bg-blue-600 text-white"
+											? "border-primary bg-primary text-primary-foreground"
 											: "border-muted-foreground/40 text-muted-foreground/60",
 									)}
 								>
@@ -140,7 +140,7 @@ function PeoplePicker({
 				</span>
 				<Button
 					size="sm"
-					className="max-sm:h-11 max-sm:rounded-xl max-sm:bg-blue-600 max-sm:text-[15px] max-sm:text-white max-sm:hover:bg-blue-700"
+					className="max-sm:h-11 max-sm:rounded-xl max-sm:text-[15px]"
 					disabled={selected.length === 0 || isSubmitting}
 					onClick={() => {
 						setIsSubmitting(true);

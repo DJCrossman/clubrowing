@@ -133,7 +133,7 @@ export const AthleteDetailsDrawer = ({
 					) : (
 						<>
 							<div className="flex flex-col items-center gap-3 text-center">
-								<span className="flex size-18 items-center justify-center rounded-full bg-blue-500/10 text-2xl font-bold text-blue-600 dark:bg-blue-500/20 dark:text-blue-400">
+								<span className="flex size-18 items-center justify-center rounded-full bg-muted text-2xl font-bold text-foreground">
 									{[athlete.firstName, athlete.lastName]
 										.map((part) => part.charAt(0).toUpperCase())
 										.join("")}
@@ -209,7 +209,7 @@ export const AthleteDetailsDrawer = ({
 								<DetailRow label="Phone">
 									<a
 										href={`tel:${athlete.phone}`}
-										className="text-blue-600 hover:underline dark:text-blue-400"
+										className="text-foreground underline underline-offset-2"
 									>
 										{athlete.phone}
 									</a>

@@ -22,7 +22,7 @@ export function MessageText({
 				className={cn(
 					"rounded px-1 py-px font-medium",
 					part.mention.isMe
-						? "bg-sidebar-primary text-sidebar-primary-foreground"
+						? "bg-secondary text-secondary-foreground"
 						: "bg-white/10 text-foreground",
 				)}
 			>

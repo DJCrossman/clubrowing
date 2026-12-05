@@ -69,7 +69,7 @@ export function ChatHeader({
 				</Link>
 				{channel ? (
 					<div className="flex min-w-0 items-center gap-2 text-base font-semibold max-md:gap-3">
-						<span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-blue-600 md:hidden dark:bg-blue-500/20 dark:text-blue-400">
+						<span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted text-foreground md:hidden">
 							<ChannelIcon channel={channel} className="size-5" />
 						</span>
 						<ChannelIcon
