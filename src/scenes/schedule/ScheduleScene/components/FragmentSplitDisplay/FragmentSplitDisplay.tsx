@@ -16,19 +16,16 @@ export const FragmentSplitDisplay = ({
 	fragment,
 }: FragmentSplitDisplayProps) => {
 	return (
-		<div className="space-y-1">
-			<FragmentDetails fragment={fragment} />
-			<div className="flex items-center justify-between gap-2 font-mono text-sm">
-				{fragment.relativeSplitMs != null && (
-					<span className="whitespace-nowrap">
-						{`${fragment.relativeTo}${fragment.relativeSplitMs < 0 ? "−" : "+"}${Math.abs(fragment.relativeSplitMs) / 1000}"`}
-					</span>
-				)}
-				{fragment.relativeSplitMs == null && (
-					<span className="font-sans text-muted-foreground">No split</span>
-				)}
-			</div>
-		</div>
+		<>
+			<span className="min-w-0 flex-1 truncate text-[15px] font-semibold md:text-sm">
+				<FragmentDetails fragment={fragment} />
+			</span>
+			<span className="shrink-0 text-[13px] tabular-nums text-muted-foreground">
+				{fragment.relativeSplitMs != null &&
+					`${fragment.relativeTo}${fragment.relativeSplitMs < 0 ? "−" : "+"}${Math.abs(fragment.relativeSplitMs) / 1000}"`}
+				{fragment.relativeSplitMs == null && "No split"}
+			</span>
+		</>
 	);
 };
 
@@ -41,23 +38,21 @@ const FragmentDetails = ({ fragment }: FragmentDetailsProps) => {
 
 	if (fragment.distance) {
 		return (
-			<div className="text-sm text-muted-foreground">
+			<>
 				{rate && `${rate} • `}
 				{formatMeters(fragment.distance)}
-			</div>
+			</>
 		);
 	}
 
 	if (fragment.elapsedTime) {
 		return (
-			<div className="text-sm text-muted-foreground">
+			<>
 				{rate && `${rate} • `}
 				{formatCompactDuration(fragment.elapsedTime)}
-			</div>
+			</>
 		);
 	}
 
-	if (!rate) return null;
-
-	return <div className="text-sm text-muted-foreground">{rate}</div>;
+	return rate;
 };

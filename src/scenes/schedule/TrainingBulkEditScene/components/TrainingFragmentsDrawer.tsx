@@ -8,6 +8,7 @@ import {
 	DrawerCloseButton,
 	DrawerContent,
 	DrawerDescription,
+	DrawerFooter,
 	DrawerHeader,
 	DrawerTitle,
 } from "@/components/ui/drawer";
@@ -53,7 +54,7 @@ export const TrainingFragmentsDrawer = ({
 
 	return (
 		<Drawer open onOpenChange={(open) => !open && onClose()} direction="right">
-			<DrawerContent className="data-[vaul-drawer-direction=right]:sm:max-w-md">
+			<DrawerContent>
 				<DrawerHeader className="flex flex-row items-center justify-between border-b">
 					<div>
 						<DrawerTitle>Edit intervals</DrawerTitle>
@@ -66,38 +67,50 @@ export const TrainingFragmentsDrawer = ({
 						onSubmit={form.handleSubmit((values) =>
 							onSave(values.workout.fragments),
 						)}
-						className="flex-1 space-y-6 overflow-y-auto p-6"
+						className="flex min-h-0 flex-1 flex-col"
 					>
-						{description && (
-							<div className="space-y-2">
-								<p className="text-sm whitespace-pre-line">{description}</p>
-								{status === "untouched" && (
-									<Button
-										type="button"
-										variant="outline"
-										size="sm"
-										disabled={isReadingWorkoutDescription}
-										onClick={() => readDescription(description)}
-									>
-										Read intervals from the description
-									</Button>
-								)}
-							</div>
-						)}
-						<FragmentFields
-							status={status}
-							isReading={isReadingWorkoutDescription}
-							onEdit={() => setStatus("edited")}
-							onReread={() => readDescription(description)}
-						/>
-						<div className="flex items-center justify-between gap-4">
-							<Button type="button" variant="outline" onClick={onClose}>
+						<div className="flex flex-1 flex-col gap-4 overflow-y-auto px-5 pt-4 pb-5 md:px-6 md:pt-5 md:pb-6">
+							{description && (
+								<div className="space-y-2.5">
+									<p className="text-[15px] leading-[21px] whitespace-pre-line md:text-sm md:leading-5">
+										{description}
+									</p>
+									{status === "untouched" && (
+										<Button
+											type="button"
+											variant="outline"
+											disabled={isReadingWorkoutDescription}
+											onClick={() => readDescription(description)}
+										>
+											Read intervals from the description
+										</Button>
+									)}
+								</div>
+							)}
+							<FragmentFields
+								status={status}
+								isReading={isReadingWorkoutDescription}
+								onEdit={() => setStatus("edited")}
+								onReread={() => readDescription(description)}
+							/>
+						</div>
+						<DrawerFooter className="flex-row border-t px-5 md:justify-end md:px-6">
+							<Button
+								type="button"
+								variant="outline"
+								className="flex-1 md:flex-none"
+								onClick={onClose}
+							>
 								Cancel
 							</Button>
-							<Button type="submit" disabled={isReadingWorkoutDescription}>
+							<Button
+								type="submit"
+								className="flex-[2] md:flex-none"
+								disabled={isReadingWorkoutDescription}
+							>
 								Save
 							</Button>
-						</div>
+						</DrawerFooter>
 					</form>
 				</Form>
 			</DrawerContent>

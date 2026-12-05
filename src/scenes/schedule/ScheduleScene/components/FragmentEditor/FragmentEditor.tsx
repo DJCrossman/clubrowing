@@ -52,9 +52,11 @@ export const FragmentEditor = ({
 	const measuredBy = isTimed ? "time" : "distance";
 
 	return (
-		<div className="space-y-4 border-t bg-muted/30 p-3">
-			<div className="grid gap-2">
-				<p className="text-sm font-medium">Measured by</p>
+		<div className="flex flex-col gap-3 px-3.5 pt-1 pb-3.5">
+			<div className="grid gap-1.5">
+				<p className="text-xs font-semibold text-subtle-foreground">
+					Measured by
+				</p>
 				<ToggleGroup
 					variant="outline"
 					aria-label="Measured by"
@@ -80,14 +82,14 @@ export const FragmentEditor = ({
 					<ToggleGroupItem value="time">Time</ToggleGroupItem>
 				</ToggleGroup>
 			</div>
-			<div className="grid grid-cols-2 gap-3">
+			<div className="grid grid-cols-2 gap-2.5">
 				{measuredBy === "distance" && (
 					<FormField
 						control={control}
 						name={`workout.fragments.${index}.distance`}
 						render={({ field }) => (
 							<FormItem>
-								<FormLabel>Distance (m)</FormLabel>
+								<FormLabel className="text-xs">Distance (m)</FormLabel>
 								<FormControl>
 									<Input
 										type="number"
@@ -116,7 +118,7 @@ export const FragmentEditor = ({
 							name={`workout.fragments.${index}.elapsedTime`}
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Minutes</FormLabel>
+									<FormLabel className="text-xs">Minutes</FormLabel>
 									<FormControl>
 										<Input
 											type="number"
@@ -147,7 +149,7 @@ export const FragmentEditor = ({
 							name={`workout.fragments.${index}.elapsedTime`}
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Seconds</FormLabel>
+									<FormLabel className="text-xs">Seconds</FormLabel>
 									<FormControl>
 										<Input
 											type="number"
@@ -182,8 +184,8 @@ export const FragmentEditor = ({
 					name={`workout.fragments.${index}.isOpen`}
 					render={({ field }) => (
 						<FormItem>
-							<FormLabel>Open rate</FormLabel>
-							<div className="flex h-9 items-center">
+							<FormLabel className="text-xs">Open rate</FormLabel>
+							<div className="flex h-control items-center">
 								<FormControl>
 									<Switch
 										aria-label="Open rate"
@@ -207,7 +209,7 @@ export const FragmentEditor = ({
 					name={`workout.fragments.${index}.rate`}
 					render={({ field }) => (
 						<FormItem>
-							<FormLabel>Rate (spm)</FormLabel>
+							<FormLabel className="text-xs">Rate (spm)</FormLabel>
 							<FormControl>
 								<Input
 									type="number"
@@ -239,7 +241,7 @@ export const FragmentEditor = ({
 				name={`workout.fragments.${index}.relativeTo`}
 				render={({ field }) => (
 					<FormItem>
-						<FormLabel>Split against</FormLabel>
+						<FormLabel className="text-xs">Split against</FormLabel>
 						<FormControl>
 							<ToggleGroup
 								variant="outline"
@@ -268,13 +270,15 @@ export const FragmentEditor = ({
 				)}
 			/>
 			{relativeSplitMs != null && (
-				<div className="grid gap-2">
-					<p className="text-sm font-medium">Split per 500 m</p>
-					<div className="flex items-center gap-3">
+				<div className="grid gap-1.5">
+					<p className="text-xs font-semibold text-subtle-foreground">
+						Split per 500 m
+					</p>
+					<div className="flex items-center gap-2">
 						<Button
 							type="button"
 							variant="outline"
-							size="icon-sm"
+							size="icon"
 							aria-label="One second faster"
 							onClick={() => {
 								setValue(
@@ -287,17 +291,13 @@ export const FragmentEditor = ({
 						>
 							<IconMinus />
 						</Button>
-						<span aria-live="polite" className="flex-1 text-center text-sm">
-							{relativeSplitMs === 0 && `${relativeTo} pace`}
-							{relativeSplitMs > 0 &&
-								`${relativeSplitMs / 1000}" slower than ${relativeTo} pace`}
-							{relativeSplitMs < 0 &&
-								`${-relativeSplitMs / 1000}" faster than ${relativeTo} pace`}
+						<span className="flex h-control flex-1 items-center justify-center rounded-lg border border-input bg-background text-base font-semibold tabular-nums md:w-24 md:flex-none md:text-[15px]">
+							{`${relativeTo}${relativeSplitMs < 0 ? "−" : "+"}${Math.abs(relativeSplitMs) / 1000}"`}
 						</span>
 						<Button
 							type="button"
 							variant="outline"
-							size="icon-sm"
+							size="icon"
 							aria-label="One second slower"
 							onClick={() => {
 								setValue(
@@ -311,22 +311,33 @@ export const FragmentEditor = ({
 							<IconPlus />
 						</Button>
 					</div>
+					<span aria-live="polite" className="text-xs text-muted-foreground">
+						{relativeSplitMs === 0 && `${relativeTo} pace`}
+						{relativeSplitMs > 0 &&
+							`${relativeSplitMs / 1000}" slower than ${relativeTo} pace`}
+						{relativeSplitMs < 0 &&
+							`${-relativeSplitMs / 1000}" faster than ${relativeTo} pace`}
+					</span>
 				</div>
 			)}
 			<div className="flex items-center gap-2">
 				<Button
 					type="button"
 					variant="ghost"
-					size="sm"
 					className="text-destructive"
 					onClick={onRemove}
 				>
 					Remove
 				</Button>
-				<Button type="button" variant="outline" size="sm" onClick={onDuplicate}>
+				<Button type="button" variant="outline" onClick={onDuplicate}>
 					Duplicate
 				</Button>
-				<Button type="button" size="sm" className="ml-auto" onClick={onDone}>
+				<Button
+					type="button"
+					variant="outline"
+					className="ml-auto"
+					onClick={onDone}
+				>
 					Done
 				</Button>
 			</div>

@@ -60,7 +60,7 @@ export const TrainingWeekToolbar = ({
 				</Button>
 			</div>
 		</div>
-		<div className="flex items-center gap-2">
+		<div className="flex flex-wrap items-center gap-2">
 			{invalidRowCount > 0 ? (
 				<span className="text-sm text-destructive">
 					{invalidRowCount} incomplete {invalidRowCount === 1 ? "row" : "rows"}
