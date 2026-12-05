@@ -111,7 +111,9 @@ export const EventDetailsFields = () => {
 								onCheckedChange={(checked) => field.onChange(checked === true)}
 							/>
 						</FormControl>
-						<FormLabel className="font-normal">All day</FormLabel>
+						<FormLabel className="text-sm font-normal text-foreground">
+							All day
+						</FormLabel>
 					</FormItem>
 				)}
 			/>

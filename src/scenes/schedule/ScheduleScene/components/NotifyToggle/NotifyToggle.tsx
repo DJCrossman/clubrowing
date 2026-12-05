@@ -23,7 +23,7 @@ export const NotifyToggle = ({
 				checked={checked}
 				onCheckedChange={(value) => onCheckedChange(value === true)}
 			/>
-			<FieldLabel htmlFor={id} className="font-normal">
+			<FieldLabel htmlFor={id} className="text-sm font-normal text-foreground">
 				{label}
 			</FieldLabel>
 		</Field>

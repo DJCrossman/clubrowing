@@ -74,7 +74,7 @@ export function Combobox(props: ComboBoxProps<string>) {
         <Command>
           <CommandInput
             placeholder={searchPlaceholder || 'Search items...'}
-            className="h-9"
+            className="h-control"
           />
           <CommandList>
             <CommandEmpty>{emptyText || 'No items found.'}</CommandEmpty>
