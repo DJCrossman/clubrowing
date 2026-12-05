@@ -13,9 +13,16 @@ interface GroupTabsProps {
 	groupId: string;
 	channelId: string;
 	active: GroupTab;
+	size?: "default" | "page";
 }
 
-export function GroupTabs({ groupId, channelId, active }: GroupTabsProps) {
+export function GroupTabs({
+	groupId,
+	channelId,
+	active,
+	size = "default",
+}: GroupTabsProps) {
+	const isPage = size === "page";
 	const tabs = [
 		{
 			tab: "overview",
@@ -50,11 +57,15 @@ export function GroupTabs({ groupId, channelId, active }: GroupTabsProps) {
 					title={label}
 					className={cn(
 						"flex h-[26px] items-center gap-1.5 rounded-md px-2.5 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground",
+						isPage && "h-[30px] rounded-[8px] px-3 font-semibold",
 						tab === active && "bg-background text-foreground shadow-xs",
+						tab === active && isPage && "bg-input shadow-none",
 					)}
 				>
-					<Icon className="size-3.5" />
-					<span className="hidden sm:inline">{label}</span>
+					<Icon className={cn("size-3.5", isPage && "size-4")} />
+					<span className={cn("hidden sm:inline", isPage && "inline")}>
+						{label}
+					</span>
 				</Link>
 			))}
 		</nav>

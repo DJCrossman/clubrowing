@@ -4,7 +4,6 @@ import { IconPencil, IconTrash } from "@tabler/icons-react";
 import Link from "next/link";
 import type React from "react";
 import { useState } from "react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
 	Drawer,
@@ -19,7 +18,8 @@ import { routes } from "@/lib/routes";
 import type { Group, Programs } from "@/lib/trpc/types";
 import type { UpdateGroup } from "@/schemas";
 import { GroupForm } from "../GroupForm/GroupForm";
-import { ProgramHoverCard } from "../ProgramHoverCard/ProgramHoverCard";
+import { GroupTile } from "../GroupTile/GroupTile";
+import { ProgramPopover } from "../ProgramHoverCard/ProgramPopover";
 import { GroupMemberList } from "./GroupMemberList";
 
 interface GroupDetailsDrawerProps {
@@ -64,11 +64,14 @@ export const GroupDetailsDrawer = ({
 			}}
 			direction="right"
 		>
-			<DrawerContent className="data-[vaul-drawer-direction=right]:sm:max-w-md">
-				<DrawerHeader className="flex flex-row items-center justify-between gap-3 border-b">
-					<div className="min-w-0">
-						<DrawerTitle className="truncate">{group.name}</DrawerTitle>
-						<DrawerDescription>
+			<DrawerContent>
+				<DrawerHeader className="flex flex-row items-center justify-between gap-3 border-b pl-6 md:gap-3">
+					<GroupTile name={group.name} className="rounded-[13px]" />
+					<div className="min-w-0 flex-1">
+						<DrawerTitle className="truncate text-[22px] font-bold tracking-[-0.3px]">
+							{group.name}
+						</DrawerTitle>
+						<DrawerDescription className="text-[13px]">
 							{group.memberCount}{" "}
 							{group.memberCount === 1 ? "member" : "members"} ·{" "}
 							<Link
@@ -117,9 +120,15 @@ export const GroupDetailsDrawer = ({
 									{includedPrograms.length ? (
 										<div className="flex flex-wrap gap-2 pt-1">
 											{includedPrograms.map((program) => (
-												<ProgramHoverCard key={program.id} program={program}>
-													<Badge variant="outline">{program.name}</Badge>
-												</ProgramHoverCard>
+												<ProgramPopover key={program.id} program={program}>
+													<Button
+														type="button"
+														variant="outline"
+														className="rounded-lg border-input px-3 md:h-[26px] md:rounded-md md:px-2 md:text-xs"
+													>
+														{program.name}
+													</Button>
+												</ProgramPopover>
 											))}
 										</div>
 									) : (

@@ -30,11 +30,13 @@ export const GroupCreateDrawer = ({
 		onOpenChange={(open) => !open && onClose()}
 		direction="right"
 	>
-		<DrawerContent className="data-[vaul-drawer-direction=right]:sm:max-w-md">
-			<DrawerHeader className="flex flex-row items-center justify-between border-b">
+		<DrawerContent>
+			<DrawerHeader className="flex flex-row items-center justify-between border-b pl-6">
 				<div>
-					<DrawerTitle>New group</DrawerTitle>
-					<DrawerDescription>
+					<DrawerTitle className="text-[22px] font-bold tracking-[-0.3px]">
+						New group
+					</DrawerTitle>
+					<DrawerDescription className="text-[13px]">
 						Groups fill automatically from RCA memberships
 					</DrawerDescription>
 				</div>

@@ -118,7 +118,6 @@ export const GroupListScene = ({
 								<div className="flex items-center gap-2">
 									<Button
 										variant="outline"
-										size="sm"
 										disabled={syncRca.isPending}
 										onClick={() => syncRca.mutate()}
 									>
@@ -129,10 +128,7 @@ export const GroupListScene = ({
 										)}
 										Sync from RCA
 									</Button>
-									<Button
-										size="sm"
-										render={<Link href={routes.groups.create()} />}
-									>
+									<Button render={<Link href={routes.groups.create()} />}>
 										<IconPlus />
 										New group
 									</Button>

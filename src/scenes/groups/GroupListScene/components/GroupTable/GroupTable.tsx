@@ -21,15 +21,7 @@ import {
 } from "@/components/ui/table";
 import { routes } from "@/lib/routes";
 import type { Groups } from "@/lib/trpc/types";
-import { cn } from "@/lib/utils";
-
-const TILE_TINTS = [
-	"bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400",
-	"bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400",
-	"bg-violet-500/10 text-violet-600 dark:bg-violet-500/20 dark:text-violet-400",
-	"bg-muted text-foreground",
-	"bg-muted text-foreground/80",
-];
+import { GroupTile } from "../GroupTile/GroupTile";
 
 const getColumns = (
 	getGroupHref: (id: string) => string,
@@ -38,7 +30,16 @@ const getColumns = (
 		accessorKey: "name",
 		header: () => <div className="lg:w-60">Group</div>,
 		cell: ({ row }) => (
-			<Link href={getGroupHref(row.original.id)}>{row.original.name}</Link>
+			<Link
+				href={getGroupHref(row.original.id)}
+				className="flex max-w-80 items-center gap-3"
+			>
+				<GroupTile
+					name={row.original.name}
+					className="size-8 rounded-[9px] text-xs"
+				/>
+				<span className="truncate font-semibold">{row.original.name}</span>
+			</Link>
 		),
 	},
 	{
@@ -63,7 +64,12 @@ const getColumns = (
 	},
 	{
 		accessorKey: "memberCount",
-		header: "Members",
+		header: () => <div className="text-right tabular-nums">Members</div>,
+		cell: ({ row }) => (
+			<div className="text-right tabular-nums text-subtle-foreground">
+				{row.original.memberCount}
+			</div>
+		),
 	},
 ];
 
@@ -96,20 +102,13 @@ export function GroupTable({
 						No groups yet.
 					</li>
 				)}
-				{groups.map((group, index) => (
+				{groups.map((group) => (
 					<li key={group.id}>
 						<Link
 							href={getGroupHref(group.id)}
 							className="flex items-center gap-3.5 rounded-xl border bg-card p-3.5 text-card-foreground hover:bg-muted"
 						>
-							<span
-								className={cn(
-									"flex size-12 shrink-0 items-center justify-center rounded-xl text-base font-bold",
-									TILE_TINTS[index % TILE_TINTS.length],
-								)}
-							>
-								{getInitials(group.name)}
-							</span>
+							<GroupTile name={group.name} />
 							<span className="flex min-w-0 flex-1 flex-col gap-1">
 								<span className="truncate text-[17px] font-semibold">
 									{group.name}
@@ -133,70 +132,63 @@ export function GroupTable({
 					</li>
 				))}
 			</ul>
-			<div className="overflow-hidden rounded-lg border max-md:hidden">
-				<Table>
-					<TableHeader className="bg-muted sticky top-0 z-10">
-						{table.getHeaderGroups().map((headerGroup) => (
-							<TableRow key={headerGroup.id}>
-								{headerGroup.headers.map((header) => (
-									<TableHead key={header.id} colSpan={header.colSpan}>
-										{header.isPlaceholder
-											? null
-											: flexRender(
-													header.column.columnDef.header,
-													header.getContext(),
-												)}
-									</TableHead>
-								))}
-							</TableRow>
-						))}
-					</TableHeader>
-					<TableBody>
-						{table.getRowModel().rows.length ? (
-							table.getRowModel().rows.map((row) => (
-								<TableRow key={row.id}>
-									{row.getVisibleCells().map((cell) => (
-										<TableCell key={cell.id}>
-											{flexRender(
-												cell.column.columnDef.cell,
-												cell.getContext(),
-											)}
-										</TableCell>
+			<div className="md:overflow-hidden md:rounded-xl md:border md:bg-card">
+				<div className="border-b max-md:hidden">
+					<Table>
+						<TableHeader className="bg-card sticky top-0 z-10">
+							{table.getHeaderGroups().map((headerGroup) => (
+								<TableRow key={headerGroup.id}>
+									{headerGroup.headers.map((header) => (
+										<TableHead key={header.id} colSpan={header.colSpan}>
+											{header.isPlaceholder
+												? null
+												: flexRender(
+														header.column.columnDef.header,
+														header.getContext(),
+													)}
+										</TableHead>
 									))}
 								</TableRow>
-							))
-						) : (
-							<TableRow>
-								<TableCell
-									colSpan={columns.length}
-									className="h-24 text-center"
-								>
-									No groups yet.
-								</TableCell>
-							</TableRow>
-						)}
-					</TableBody>
-				</Table>
-			</div>
-			<div className="text-muted-foreground flex flex-wrap items-center justify-between gap-2 px-4 text-sm">
-				<span>
-					{groups.length} {groups.length === 1 ? "group" : "groups"}.
-				</span>
-				{lastSyncedAt && (
-					<span suppressHydrationWarning>
-						Last synced from RCA {DateTime.fromISO(lastSyncedAt).toRelative()}
+							))}
+						</TableHeader>
+						<TableBody>
+							{table.getRowModel().rows.length ? (
+								table.getRowModel().rows.map((row) => (
+									<TableRow key={row.id}>
+										{row.getVisibleCells().map((cell) => (
+											<TableCell key={cell.id}>
+												{flexRender(
+													cell.column.columnDef.cell,
+													cell.getContext(),
+												)}
+											</TableCell>
+										))}
+									</TableRow>
+								))
+							) : (
+								<TableRow>
+									<TableCell
+										colSpan={columns.length}
+										className="h-24 text-center"
+									>
+										No groups yet.
+									</TableCell>
+								</TableRow>
+							)}
+						</TableBody>
+					</Table>
+				</div>
+				<div className="text-muted-foreground flex flex-wrap items-center justify-between gap-2 px-4 text-sm md:min-h-12 md:py-2.5 md:text-[13px]">
+					<span>
+						{groups.length} {groups.length === 1 ? "group" : "groups"}.
 					</span>
-				)}
+					{lastSyncedAt && (
+						<span suppressHydrationWarning>
+							Last synced from RCA {DateTime.fromISO(lastSyncedAt).toRelative()}
+						</span>
+					)}
+				</div>
 			</div>
 		</div>
 	);
-}
-
-function getInitials(name: string) {
-	const words = name.split(/\s+/).filter(Boolean);
-	const letters =
-		words.length > 1
-			? words.slice(0, 2).map((word) => word.charAt(0))
-			: name.slice(0, 2).split("");
-	return letters.join("").toUpperCase();
 }
