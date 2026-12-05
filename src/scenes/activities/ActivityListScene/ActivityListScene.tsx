@@ -237,7 +237,7 @@ export const ActivityListScene = ({
 								<AthleteProfilePrompt />
 							</div>
 						)}
-						<IntegrationAlert />
+						<IntegrationAlert className="mx-4 w-auto lg:mx-6" />
 						<div className="flex items-center justify-between p-4 max-md:hidden lg:px-6">
 							<Heading as="h1">Activities</Heading>
 						</div>

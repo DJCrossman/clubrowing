@@ -28,12 +28,7 @@ export const UpNextCard = ({
 	<ClubWeekCard
 		title="Up next"
 		action={
-			<Button
-				variant="outline"
-				size="sm"
-				className="h-7 text-xs"
-				render={<Link href={scheduleHref} />}
-			>
+			<Button variant="outline" render={<Link href={scheduleHref} />}>
 				Full schedule
 			</Button>
 		}
@@ -57,7 +52,7 @@ const UpNextEvents = ({
 	return (
 		<>
 			<div className="flex flex-col gap-1">
-				<span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+				<span className="flex items-center gap-1.5 text-[13px] text-muted-foreground md:text-xs">
 					<span
 						className={cn("size-1.5 rounded-full", EVENT_TYPE_DOT[next.type])}
 					/>
@@ -68,7 +63,7 @@ const UpNextEvents = ({
 					{next.title}
 				</span>
 				{(next.location || next.workout) && (
-					<span className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-muted-foreground">
+					<span className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] text-muted-foreground md:text-xs">
 						{next.location && (
 							<span className="flex items-center gap-1">
 								<IconMapPin className="size-3.5" />
@@ -104,7 +99,7 @@ const UpNextEvents = ({
 					{later.slice(0, LATER_COUNT).map((event) => (
 						<li
 							key={event.id}
-							className="flex min-h-8 items-center gap-2.5 border-b border-border/60 last:border-b-0"
+							className="flex min-h-9 items-center gap-2.5 border-b md:min-h-8"
 						>
 							<span
 								className={cn(
@@ -112,10 +107,10 @@ const UpNextEvents = ({
 									EVENT_TYPE_DOT[event.type],
 								)}
 							/>
-							<span className="min-w-0 flex-1 truncate text-[13px]">
+							<span className="min-w-0 flex-1 truncate text-sm md:text-[13px]">
 								{event.title}
 							</span>
-							<span className="text-xs whitespace-nowrap text-muted-foreground">
+							<span className="text-[13px] whitespace-nowrap text-muted-foreground md:text-xs">
 								{formatEventDay(event.date, today, "short")} · {event.timeLabel}
 							</span>
 						</li>

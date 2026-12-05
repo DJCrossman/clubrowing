@@ -3,14 +3,20 @@
 import { Plug, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import {
+	Alert,
+	AlertDescription,
+	AlertIcon,
+	AlertTitle,
+} from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { useCurrentUser } from "@/hooks/useAuth";
 import { routes } from "@/lib/routes";
+import { cn } from "@/lib/utils";
 
 const DISMISSED_STORAGE_KEY = "dashboard.integrationAlert.dismissed";
 
-export const IntegrationAlert = () => {
+export const IntegrationAlert = ({ className }: { className?: string }) => {
 	const { user, hasAthlete } = useCurrentUser();
 	const [dismissedSignature, setDismissedSignature] = useState<string | null>(
 		null,
@@ -42,33 +48,35 @@ export const IntegrationAlert = () => {
 			: `${missing.slice(0, -1).join(", ")}, and ${missing[missing.length - 1]}`;
 
 	return (
-		<div className="px-4 lg:px-6">
-			<Alert className="relative pr-12">
+		<Alert
+			className={cn("relative p-3.5 pr-12 pb-2.5 md:p-4 md:pr-13", className)}
+		>
+			<AlertIcon>
 				<Plug />
-				<AlertTitle>Connect your training data</AlertTitle>
-				<AlertDescription>
-					<span>
-						Link your {missingLabel}{" "}
-						{missing.length === 1 ? "account" : "accounts"} to automatically
-						sync activities to your dashboard.
-					</span>
-					<Link
-						href={routes.settings.apps()}
-						className="font-medium text-primary underline underline-offset-4"
-					>
-						Connect now
-					</Link>
-				</AlertDescription>
-				<Button
-					variant="ghost"
-					size="icon"
-					className="absolute top-2 right-2 size-7"
-					onClick={onDismiss}
-					aria-label="Dismiss"
+			</AlertIcon>
+			<AlertTitle>Connect your training data</AlertTitle>
+			<AlertDescription>
+				<span>
+					Link your {missingLabel}{" "}
+					{missing.length === 1 ? "account" : "accounts"} to automatically sync
+					activities to your dashboard.
+				</span>
+				<Link
+					href={routes.settings.apps()}
+					className="inline-flex min-h-11 items-center text-[15px] font-semibold text-foreground underline underline-offset-4 md:min-h-0 md:text-[13px]"
 				>
-					<X className="size-4" />
-				</Button>
-			</Alert>
-		</div>
+					Connect now
+				</Link>
+			</AlertDescription>
+			<Button
+				variant="ghost"
+				size="icon"
+				className="absolute top-1.5 right-1.5"
+				onClick={onDismiss}
+				aria-label="Dismiss"
+			>
+				<X className="size-4" />
+			</Button>
+		</Alert>
 	);
 };

@@ -103,17 +103,18 @@ export const GroupScene = ({ group }: GroupSceneProps) => {
 						/>
 					)}
 				</div>
-				{leaderboardQuery.isPending ? (
-					<LeaderboardTableSkeleton />
-				) : (
-					<LeaderboardTable
-						data={(leaderboardQuery.data?.data ?? []).filter((row) =>
-							memberIds.has(row.id),
-						)}
-						groups={groupsQuery.data?.data ?? []}
-						initialGroupIds={[group.id]}
-					/>
-				)}
+				<div className="px-4 lg:px-6">
+					{leaderboardQuery.isPending && <LeaderboardTableSkeleton />}
+					{!leaderboardQuery.isPending && (
+						<LeaderboardTable
+							data={(leaderboardQuery.data?.data ?? []).filter((row) =>
+								memberIds.has(row.id),
+							)}
+							groups={groupsQuery.data?.data ?? []}
+							initialGroupIds={[group.id]}
+						/>
+					)}
+				</div>
 			</div>
 		</GroupShell>
 	);

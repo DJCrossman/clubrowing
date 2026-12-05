@@ -29,12 +29,7 @@ export const LatestChatCard = ({
 			className="gap-1"
 			action={
 				chatHref && (
-					<Button
-						variant="outline"
-						size="sm"
-						className="h-7 text-xs"
-						render={<Link href={chatHref} />}
-					>
+					<Button variant="outline" render={<Link href={chatHref} />}>
 						Open chat
 					</Button>
 				)
@@ -84,14 +79,14 @@ const LatestMessages = ({
 						/>
 						<span className="flex min-w-0 flex-1 flex-col">
 							<span className="flex items-baseline gap-2">
-								<span className="truncate text-[13px] font-semibold">
+								<span className="truncate text-sm font-semibold md:text-[13px]">
 									{message.author.name}
 								</span>
 								<span className="text-xs whitespace-nowrap text-muted-foreground">
 									{formatMessageTime(message.createdAt)}
 								</span>
 							</span>
-							<span className="truncate text-[13px] text-foreground/80">
+							<span className="truncate text-sm text-foreground/80 md:text-[13px]">
 								{message.forwarded && !message.text
 									? `Forwarded: ${getMessagePreviewText(message)}`
 									: getMessagePreviewText(message)}

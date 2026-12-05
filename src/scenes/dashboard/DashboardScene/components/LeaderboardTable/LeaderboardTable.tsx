@@ -198,8 +198,8 @@ export function LeaderboardTable({
 	});
 
 	return (
-		<div className="w-full flex-col justify-start gap-6">
-			<div className="flex items-center justify-between gap-3 p-4 max-md:flex-wrap lg:px-6">
+		<div className="flex w-full flex-col justify-start gap-3">
+			<div className="flex items-center justify-between gap-3 max-md:flex-wrap">
 				<h2 className="text-base font-semibold md:hidden">Leaderboard</h2>
 				<Label htmlFor="view-selector" className="sr-only">
 					Groups
@@ -216,7 +216,6 @@ export function LeaderboardTable({
 				<div className="flex items-center gap-2">
 					<Button
 						variant="outline"
-						size="sm"
 						render={<Link href={routes.activities.create()} />}
 					>
 						<IconPlus />
@@ -226,8 +225,8 @@ export function LeaderboardTable({
 					</Button>
 				</div>
 			</div>
-			<div className="relative flex flex-col gap-4 overflow-auto px-4 lg:px-6">
-				<ol className="divide-y overflow-hidden rounded-lg border bg-card md:hidden">
+			<div className="relative flex flex-col gap-4 overflow-auto">
+				<ol className="divide-y overflow-hidden rounded-xl border bg-card md:hidden">
 					{table.getRowModel().rows.length === 0 && (
 						<li className="p-4 text-center text-sm text-muted-foreground">
 							No results.
@@ -247,7 +246,7 @@ export function LeaderboardTable({
 								className="rounded-full"
 							/>
 							<span className="flex min-w-0 flex-1 flex-col">
-								<span className="truncate text-sm font-medium">
+								<span className="truncate text-[15px] font-medium">
 									{row.original.name}
 								</span>
 								{row.original.groups.length > 0 && (

@@ -16,12 +16,12 @@ export const ClubWeekCard = ({
 }: ClubWeekCardProps) => (
 	<section
 		className={cn(
-			"flex flex-col gap-2.5 rounded-xl border bg-card p-4 text-card-foreground",
+			"flex flex-col gap-2.5 rounded-xl border bg-card p-3.5 text-card-foreground md:p-4",
 			className,
 		)}
 	>
-		<div className="flex min-h-7 items-start justify-between gap-2">
-			<h3 className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
+		<div className="flex min-h-7 items-start justify-between gap-2 md:min-h-[30px]">
+			<h3 className="flex items-center gap-2 text-sm font-semibold text-muted-foreground md:text-[13px]">
 				{title}
 			</h3>
 			{action}
@@ -31,7 +31,7 @@ export const ClubWeekCard = ({
 );
 
 export const CountBadge = ({ count }: { count: number }) => (
-	<span className="flex h-5 min-w-5 items-center justify-center rounded-md bg-sidebar-primary px-1.5 text-xs font-semibold text-sidebar-primary-foreground">
+	<span className="flex h-5 min-w-5 items-center justify-center rounded-sm bg-sidebar-primary px-1.5 text-xs font-semibold text-sidebar-primary-foreground">
 		{count > 99 ? "99+" : count}
 	</span>
 );

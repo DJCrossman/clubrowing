@@ -84,7 +84,7 @@ export const NotificationsBanner = ({
 			<Button
 				variant="ghost"
 				size="icon"
-				className="absolute top-2 right-2 size-7"
+				className="absolute top-1.5 right-1.5"
 				onClick={onDismiss}
 				aria-label="Dismiss"
 			>

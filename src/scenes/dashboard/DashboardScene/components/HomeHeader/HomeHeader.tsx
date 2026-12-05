@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useCurrentUser } from "@/hooks/useAuth";
 import { routes } from "@/lib/routes";
 
-export const MobileHeader = ({
+export const HomeHeader = ({
 	onOpenProfile,
 }: {
 	onOpenProfile: () => void;
@@ -14,19 +14,19 @@ export const MobileHeader = ({
 		.join("");
 
 	return (
-		<header className="flex items-center gap-3 px-4 pt-1 md:hidden">
+		<header className="flex items-center gap-3">
 			<Image
 				src={organization?.logoUrl ?? "/logo.png"}
 				alt=""
 				width={36}
 				height={36}
-				className="size-9 rounded-[10px]"
+				className="size-9 rounded-[10px] md:hidden"
 			/>
 			<div className="min-w-0 flex-1">
 				<p className="text-[13px] text-muted-foreground">
 					{organization?.name ?? "Club Rowing"}
 				</p>
-				<h1 className="truncate text-[22px] font-bold tracking-tight">
+				<h1 className="truncate text-[22px] font-bold tracking-tight md:text-[26px]">
 					Hi, {user.nickname || user.firstName || "there"}
 				</h1>
 			</div>
@@ -35,7 +35,7 @@ export const MobileHeader = ({
 					type="button"
 					aria-label="My profile"
 					onClick={onOpenProfile}
-					className="flex size-11 shrink-0 items-center justify-center rounded-full bg-input text-[15px] font-bold text-foreground"
+					className="flex size-11 shrink-0 items-center justify-center rounded-full bg-input text-[15px] font-bold text-foreground md:hidden"
 				>
 					{initials}
 				</button>
@@ -44,7 +44,7 @@ export const MobileHeader = ({
 				<Link
 					href={routes.settings.account()}
 					aria-label="My account"
-					className="flex size-11 shrink-0 items-center justify-center rounded-full bg-input text-[15px] font-bold text-foreground"
+					className="flex size-11 shrink-0 items-center justify-center rounded-full bg-input text-[15px] font-bold text-foreground md:hidden"
 				>
 					{initials}
 				</Link>

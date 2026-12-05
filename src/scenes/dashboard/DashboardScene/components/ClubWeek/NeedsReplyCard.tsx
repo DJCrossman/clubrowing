@@ -50,10 +50,10 @@ const PendingEvents = ({ events, today, onRsvp }: NeedsReplyCardProps) => {
 					className="flex items-center gap-2.5 border-t border-border/60 py-1.5"
 				>
 					<div className="flex min-w-0 flex-1 flex-col">
-						<span className="truncate text-[13px] font-medium">
+						<span className="truncate text-sm font-medium md:text-[13px]">
 							{event.title}
 						</span>
-						<span className="truncate text-xs text-muted-foreground">
+						<span className="truncate text-[13px] text-muted-foreground md:text-xs">
 							{formatEventDay(event.date, today)} · {event.timeLabel}
 						</span>
 					</div>

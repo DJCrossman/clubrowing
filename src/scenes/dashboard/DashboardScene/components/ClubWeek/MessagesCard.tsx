@@ -41,7 +41,7 @@ const ChannelList = ({ channels }: MessagesCardProps) => {
 				<li key={channel.id}>
 					<Link
 						href={routes.chat.channel(channel.id)}
-						className="-mx-1.5 flex items-center gap-2.5 rounded-lg px-1.5 py-1 hover:bg-muted"
+						className="-mx-1.5 flex min-h-13 items-center gap-2.5 rounded-lg px-1.5 py-1 hover:bg-muted md:min-h-0"
 					>
 						<span className="flex size-7 shrink-0 items-center justify-center rounded-[7px] bg-muted text-[11px] font-semibold">
 							{channel.initials ?? <ChannelIcon channel={channel} />}
@@ -50,7 +50,7 @@ const ChannelList = ({ channels }: MessagesCardProps) => {
 							<span className="flex items-baseline justify-between gap-2">
 								<span
 									className={cn(
-										"truncate text-[13px]",
+										"truncate text-sm md:text-[13px]",
 										channel.unreadCount ? "font-semibold" : "font-medium",
 									)}
 								>

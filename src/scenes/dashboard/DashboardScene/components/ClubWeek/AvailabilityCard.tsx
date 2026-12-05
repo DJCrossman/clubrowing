@@ -73,8 +73,6 @@ export const AvailabilityCard = ({
 					<Button
 						type="button"
 						variant="outline"
-						size="sm"
-						className="h-7 text-xs"
 						onClick={() => setIsNudging(true)}
 					>
 						<IconBell />
@@ -107,8 +105,6 @@ export const AvailabilityCard = ({
 			{isAdmin && (
 				<Button
 					variant="outline"
-					size="sm"
-					className="h-7 text-xs"
 					render={<Link href={responsesHref(event.id)} />}
 				>
 					See all responses

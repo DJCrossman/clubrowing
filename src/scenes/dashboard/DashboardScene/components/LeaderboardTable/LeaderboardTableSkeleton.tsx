@@ -3,14 +3,12 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export function LeaderboardTableSkeleton() {
 	return (
-		<div className="w-full flex-col justify-start gap-6">
-			<div className="flex items-center justify-between p-4 lg:px-6">
+		<div className="flex w-full flex-col justify-start gap-3">
+			<div className="flex items-center justify-between">
 				<Skeleton className="h-9 w-[240px]" />
 				<Skeleton className="h-8 w-32" />
 			</div>
-			<div className="px-4 lg:px-6">
-				<DataTableSkeleton columns={6} rows={10} />
-			</div>
+			<DataTableSkeleton columns={6} rows={10} />
 		</div>
 	);
 }

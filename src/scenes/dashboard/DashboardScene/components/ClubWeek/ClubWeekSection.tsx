@@ -37,8 +37,8 @@ export const ClubWeekSection = ({
 	onGroupChange,
 }: ClubWeekSectionProps) => {
 	return (
-		<section className="flex flex-col gap-3 px-4 lg:px-6">
-			<div className="flex flex-wrap items-center justify-between gap-3">
+		<section className="flex flex-col gap-3">
+			<div className="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center md:justify-between">
 				<h2 className="text-base font-semibold">This week at the club</h2>
 				{myGroups.length > 0 && (
 					<div className="flex flex-wrap gap-1.5">

@@ -1,12 +1,20 @@
 import { UserPlus } from "lucide-react";
 import Link from "next/link";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import {
+	Alert,
+	AlertDescription,
+	AlertIcon,
+	AlertTitle,
+} from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { routes } from "@/lib/routes";
+import { cn } from "@/lib/utils";
 
 export const AthleteProfilePrompt = ({ className }: { className?: string }) => (
-	<Alert className={className}>
-		<UserPlus />
+	<Alert className={cn("p-3.5 md:p-4", className)}>
+		<AlertIcon className="bg-warning-tint text-warning">
+			<UserPlus />
+		</AlertIcon>
 		<AlertTitle>No athlete profile yet</AlertTitle>
 		<AlertDescription>
 			<span>

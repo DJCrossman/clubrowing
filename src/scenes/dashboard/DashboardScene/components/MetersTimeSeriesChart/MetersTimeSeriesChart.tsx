@@ -37,7 +37,7 @@ const chartConfig: Record<
 	},
 	erg: {
 		label: "ERG",
-		color: "var(--primary)",
+		color: "var(--muted-foreground)",
 	},
 };
 
@@ -76,8 +76,8 @@ export function MetersTimeSeriesChart({
 	const filteredData = chartData.filter((item) => item.date >= since);
 
 	return (
-		<Card className="@container/card">
-			<CardHeader>
+		<Card className="@container/card gap-3.5 py-3.5 md:gap-5 md:pt-5 md:pb-4">
+			<CardHeader className="px-3.5 md:px-6">
 				<CardTitle>Total Meters</CardTitle>
 				<CardDescription>
 					<span className="hidden @[540px]/card:block">
@@ -129,38 +129,12 @@ export function MetersTimeSeriesChart({
 					</ToggleGroup>
 				</CardAction>
 			</CardHeader>
-			<CardContent className="px-2 pt-4 sm:px-6 sm:pt-6">
+			<CardContent className="px-3.5 md:px-6">
 				<ChartContainer
 					config={chartConfig}
 					className="aspect-auto h-[250px] w-full"
 				>
 					<AreaChart data={filteredData}>
-						<defs>
-							<linearGradient id="fillBoat" x1="0" y1="0" x2="0" y2="1">
-								<stop
-									offset="5%"
-									stopColor="var(--color-boat)"
-									stopOpacity={1.0}
-								/>
-								<stop
-									offset="95%"
-									stopColor="var(--color-boat)"
-									stopOpacity={0.1}
-								/>
-							</linearGradient>
-							<linearGradient id="fillMobile" x1="0" y1="0" x2="0" y2="1">
-								<stop
-									offset="5%"
-									stopColor="var(--color-erg)"
-									stopOpacity={0.8}
-								/>
-								<stop
-									offset="95%"
-									stopColor="var(--color-erg)"
-									stopOpacity={0.1}
-								/>
-							</linearGradient>
-						</defs>
 						<CartesianGrid vertical={false} />
 						<XAxis
 							dataKey="date"
@@ -194,14 +168,16 @@ export function MetersTimeSeriesChart({
 						<Area
 							dataKey="erg"
 							type="natural"
-							fill="url(#fillMobile)"
+							fill="var(--faint-foreground)"
+							fillOpacity={0.45}
 							stroke="var(--color-erg)"
 							stackId="a"
 						/>
 						<Area
 							dataKey="boat"
 							type="natural"
-							fill="url(#fillBoat)"
+							fill="var(--color-boat)"
+							fillOpacity={0.35}
 							stroke="var(--color-boat)"
 							stackId="a"
 						/>

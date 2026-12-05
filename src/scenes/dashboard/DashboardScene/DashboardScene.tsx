@@ -14,13 +14,13 @@ import { trpcClient } from "@/lib/trpc/client";
 import { AthleteDetailsDrawer } from "@/scenes/athletes/AthleteListScene/components";
 import {
 	ClubWeekSection,
+	HomeHeader,
 	InstallAppAlert,
 	IntegrationAlert,
 	LeaderboardTable,
 	LeaderboardTableSkeleton,
 	MetersTimeSeriesChart,
 	MetersTimeSeriesChartSkeleton,
-	MobileHeader,
 } from "@/scenes/dashboard/DashboardScene/components";
 import { AnalyticMetricCards } from "@/scenes/dashboard/DashboardScene/components/AnalyticMetricCards/AnalyticMetricCards";
 import { AnalyticMetricCardsSkeleton } from "@/scenes/dashboard/DashboardScene/components/AnalyticMetricCards/AnalyticMetricCardsSkeleton";
@@ -91,8 +91,8 @@ export const DashboardScene = () => {
 				<SiteHeader breadcrumbs={[]} />
 				<div className="flex flex-1 flex-col">
 					<div className="@container/main flex flex-1 flex-col gap-2">
-						<div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
-							<MobileHeader onOpenProfile={() => setIsProfileOpen(true)} />
+						<div className="flex flex-col gap-4 px-4 pt-5 pb-6 md:gap-5 md:px-8 md:pt-7 md:pb-8">
+							<HomeHeader onOpenProfile={() => setIsProfileOpen(true)} />
 							<NotificationsBanner
 								isLoading={notifications.isLoading}
 								isError={notifications.isError}
@@ -102,13 +102,8 @@ export const DashboardScene = () => {
 								isSubscribed={notifications.subscribed}
 								isEnabling={notifications.isPending}
 								onEnable={notifications.enable}
-								className="mx-4 w-auto lg:mx-6"
 							/>
-							{!hasAthlete && (
-								<div className="px-4 lg:px-6">
-									<AthleteProfilePrompt />
-								</div>
-							)}
+							{!hasAthlete && <AthleteProfilePrompt />}
 							<IntegrationAlert />
 							<InstallAppAlert
 								canInstall={installPrompt.canInstall}
@@ -133,22 +128,15 @@ export const DashboardScene = () => {
 								myChannels={myChannels}
 								onGroupChange={setClubWeekGroupId}
 							/>
-							{analyticsQuery.isPending ? (
-								<div className="px-4 lg:px-6">
-									<MetersTimeSeriesChartSkeleton />
-								</div>
-							) : (
-								analyticsQuery.data &&
+							{analyticsQuery.isPending && <MetersTimeSeriesChartSkeleton />}
+							{analyticsQuery.data &&
 								analyticsQuery.data.metersTimeSeries.length > 0 && (
-									<div className="px-4 lg:px-6">
-										<MetersTimeSeriesChart
-											data={analyticsQuery.data.metersTimeSeries}
-											timeRange={period}
-											setTimeRange={setPeriod}
-										/>
-									</div>
-								)
-							)}
+									<MetersTimeSeriesChart
+										data={analyticsQuery.data.metersTimeSeries}
+										timeRange={period}
+										setTimeRange={setPeriod}
+									/>
+								)}
 							{leaderboardQuery.isPending ? (
 								<LeaderboardTableSkeleton />
 							) : (

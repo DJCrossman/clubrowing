@@ -39,7 +39,7 @@ export function AnalyticMetricCards({ data }: IProps) {
 	}, []);
 
 	return (
-		<div className="grid grid-cols-2 gap-3 px-4 *:data-[slot=card]:bg-gradient-to-t *:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card *:data-[slot=card]:shadow-xs max-md:*:data-[slot=card]:gap-2 max-md:*:data-[slot=card]:py-3.5 max-md:**:data-[slot=card-header]:px-3.5 max-md:**:data-[slot=card-content]:px-3.5 max-md:**:data-[slot=card-footer]:px-3.5 max-md:**:data-[slot=card-description]:text-xs md:gap-4 dark:*:data-[slot=card]:bg-card lg:px-6 @xl/main:grid-cols-4">
+		<div className="grid grid-cols-2 gap-3 max-md:*:data-[slot=card]:gap-2 max-md:*:data-[slot=card]:py-3.5 max-md:**:data-[slot=card-header]:px-3.5 max-md:**:data-[slot=card-content]:px-3.5 max-md:**:data-[slot=card-footer]:px-3.5 max-md:**:data-[slot=card-description]:text-xs md:gap-4 @xl/main:grid-cols-4">
 			<Card className="@container/card flex-1 min-w-[calc(50%-0.375rem)] @xl/main:min-w-[calc(25%-0.75rem)]">
 				<CardHeader>
 					<CardDescription>Active Streak</CardDescription>
@@ -114,11 +114,11 @@ export function AnalyticMetricCards({ data }: IProps) {
 						</CardAction>
 					</CardHeader>
 					<CardContent className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
-						<div className="text-muted-foreground font-mono">
+						<div className="text-muted-foreground">
 							{formatCompactSplit(data.lastTwoKm.duration, 2000)}
 							<span className="text-xs"> /500m</span>
 						</div>
-						<div className="text-sm font-mono font-bold">
+						<div className="text-sm font-bold">
 							{formatCompactDuration(data.lastTwoKm.duration)}
 						</div>
 					</CardContent>
