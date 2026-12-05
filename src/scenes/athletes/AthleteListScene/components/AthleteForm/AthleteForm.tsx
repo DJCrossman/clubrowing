@@ -56,7 +56,7 @@ export function AthleteForm({
 	return (
 		<Form {...form}>
 			<form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-				<h2 className="text-xl font-bold mb-4">Contact Information</h2>
+				<h2 className="text-[17px] font-bold mb-4">Contact Information</h2>
 				<FormField
 					control={form.control}
 					name="firstName"
@@ -127,7 +127,7 @@ export function AthleteForm({
 						</FormItem>
 					)}
 				/>
-				<h2 className="text-xl font-bold mb-4">Demographics</h2>
+				<h2 className="text-[17px] font-bold mb-4">Demographics</h2>
 				<FormField
 					control={form.control}
 					name="gender"

@@ -161,8 +161,16 @@ export const AthleteListScene = ({
 								</>
 							}
 						/>
-						<div className="flex items-center justify-between p-4 max-md:hidden lg:px-6">
+						<div className="flex items-center gap-2.5 p-4 max-md:hidden lg:px-6">
 							<Heading as="h1">Members</Heading>
+							{isAdmin && (
+								<Badge
+									variant="outline"
+									className="text-muted-foreground px-2 text-[11px] font-semibold tracking-wide uppercase"
+								>
+									Admin only
+								</Badge>
+							)}
 						</div>
 						<div className="flex flex-col gap-4 md:gap-6">
 							<MemberActionsContext

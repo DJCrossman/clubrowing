@@ -110,6 +110,11 @@ export const AthleteDetailsDrawer = ({
 							Member details and activity history
 						</DrawerDescription>
 					</div>
+					{!isEditing && (
+						<span className="flex-1 text-[13px] font-semibold tracking-wide text-muted-foreground uppercase max-md:hidden">
+							Member
+						</span>
+					)}
 					<DrawerCloseButton />
 				</DrawerHeader>
 				<div className="flex-1 space-y-6 overflow-y-auto px-4 pb-4 md:px-6 md:pb-6">
@@ -290,9 +295,12 @@ export const AthleteDetailsDrawer = ({
 					)}
 				</div>
 				{!isEditing && (canEdit || isCurrentUser) && (
-					<DrawerFooter className="flex-row border-t">
+					<DrawerFooter className="flex-row border-t md:justify-end">
 						{canEdit && (
-							<Button className="flex-1" onClick={() => setIsEditing(true)}>
+							<Button
+								className="max-md:flex-1"
+								onClick={() => setIsEditing(true)}
+							>
 								Edit member
 							</Button>
 						)}

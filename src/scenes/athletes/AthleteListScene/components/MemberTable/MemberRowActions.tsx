@@ -62,8 +62,8 @@ export function MemberRowActions({ member }: MemberRowActionsProps) {
 			{showMessage && (
 				<Button
 					variant="ghost"
-					size="icon-sm"
-					className="size-7"
+					size="icon"
+					className="md:size-control-sm"
 					aria-label={`Message ${member.name}`}
 					title="Message"
 					disabled={isMessaging(member)}
@@ -75,8 +75,8 @@ export function MemberRowActions({ member }: MemberRowActionsProps) {
 			{canInvite && email && (
 				<Button
 					variant="ghost"
-					size="icon-sm"
-					className="size-7"
+					size="icon"
+					className="md:size-control-sm"
 					aria-label={`Invite ${member.name}`}
 					title="Invite by email"
 					disabled={isInviting(email)}
@@ -91,8 +91,8 @@ export function MemberRowActions({ member }: MemberRowActionsProps) {
 						render={
 							<Button
 								variant="ghost"
-								size="icon-sm"
-								className="size-7"
+								size="icon"
+								className="md:size-control-sm"
 								aria-label={`More actions for ${member.name}`}
 							/>
 						}

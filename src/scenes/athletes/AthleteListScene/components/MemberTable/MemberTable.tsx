@@ -58,29 +58,55 @@ const activeMembershipOptions = ["all", "true", "false"] as const;
 const columns: ColumnDef<Member>[] = [
 	{
 		accessorKey: "name",
-		header: () => <div className="lg:w-72">Name</div>,
+		header: "Name",
 		cell: ({ row }) => {
 			const member = row.original;
 			const accountLabel = getAccountLabel(member);
 			return (
-				<div className="flex flex-wrap items-center gap-1.5">
-					{member.athleteId ? (
-						<Link href={routes.members.view(member.athleteId)}>
-							{member.name}
-						</Link>
-					) : (
-						<span>{member.name}</span>
+				<div className="flex items-center gap-3 whitespace-normal">
+					{member.account === "invited" && !member.athlete && (
+						<span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-dashed text-xs text-muted-foreground">
+							@
+						</span>
 					)}
-					{member.isAdmin && (
-						<Badge variant="secondary" className="px-1.5">
-							Admin
-						</Badge>
+					{(member.account !== "invited" || member.athlete) && (
+						<InitialsAvatar
+							initials={getInitials(member.name)}
+							name={member.name}
+							size="sm"
+							className="rounded-full"
+						/>
 					)}
-					{accountLabel && (
-						<Badge variant="outline" className="text-muted-foreground px-1.5">
-							{accountLabel}
-						</Badge>
-					)}
+					<div className="flex min-w-0 flex-col gap-0.5">
+						<div className="flex items-center gap-1.5">
+							{member.athleteId && (
+								<Link href={routes.members.view(member.athleteId)}>
+									{member.name}
+								</Link>
+							)}
+							{!member.athleteId && (
+								<span className="wrap-anywhere">{member.name}</span>
+							)}
+							{member.isAdmin && (
+								<Badge variant="secondary" className="px-1.5">
+									Admin
+								</Badge>
+							)}
+							{accountLabel && (
+								<Badge
+									variant="outline"
+									className="text-muted-foreground px-1.5"
+								>
+									{accountLabel}
+								</Badge>
+							)}
+						</div>
+						{member.account === "invited" && member.invitedAt && (
+							<span className="text-xs text-muted-foreground">
+								{`Invited ${DateTime.fromISO(member.invitedAt).toLocaleString({ month: "short", day: "numeric" })} · as ${member.isAdmin ? "Admin" : "Member"}`}
+							</span>
+						)}
+					</div>
 				</div>
 			);
 		},
@@ -91,7 +117,9 @@ const columns: ColumnDef<Member>[] = [
 		accessorKey: "email",
 		header: "Email",
 		cell: ({ row }) => (
-			<span className="text-muted-foreground">{row.original.email}</span>
+			<span className="block max-w-44 truncate text-muted-foreground">
+				{row.original.email ?? "No email on file"}
+			</span>
 		),
 		enableSorting: false,
 	},
@@ -226,12 +254,12 @@ export function MemberTable({
 						type="search"
 						aria-label="Search members"
 						placeholder="Search members"
-						className="h-11 rounded-xl pl-10 text-base"
+						className="h-11 rounded-xl border-transparent bg-secondary pl-10 text-base shadow-none dark:bg-secondary"
 						value={searchInput}
 						onChange={(event) => onSearchChange(event.target.value)}
 					/>
 				</div>
-				<div className="flex gap-2 overflow-x-auto">
+				<div className="flex flex-wrap gap-2">
 					{activeMembershipOptions.map((membership) => (
 						<FilterChip
 							key={membership}
@@ -259,15 +287,15 @@ export function MemberTable({
 					{data.totalCount} {data.totalCount === 1 ? "member" : "members"}
 				</p>
 			</div>
-			<div className="flex items-center justify-between p-4 max-md:hidden lg:px-6">
+			<div className="flex flex-wrap items-center justify-between gap-2 p-4 max-md:hidden lg:px-6">
 				<div className="flex items-center gap-2">
 					<div className="relative">
-						<IconSearch className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+						<IconSearch className="pointer-events-none absolute top-1/2 left-3 size-4.5 -translate-y-1/2 text-muted-foreground" />
 						<Input
 							type="search"
 							aria-label="Search members"
 							placeholder="Search members"
-							className="h-8 w-56 pl-8"
+							className="w-65 border-transparent bg-secondary pl-9.5 shadow-none dark:bg-secondary"
 							value={searchInput}
 							onChange={(event) => onSearchChange(event.target.value)}
 						/>
@@ -276,7 +304,7 @@ export function MemberTable({
 						Programs
 					</Label>
 					<MultiSelect
-						className="min-w-[240px]"
+						className="min-w-52"
 						placeholder="All Programs"
 						options={programOptions}
 						value={selectedProgramOptions}
@@ -385,7 +413,10 @@ export function MemberTable({
 						</li>
 					)}
 					{data.data.map((member) => (
-						<li key={member.id} className="flex items-start gap-3 px-3.5 py-3">
+						<li
+							key={member.id}
+							className="flex items-start gap-3 py-3 pr-1.5 pl-3.5"
+						>
 							{member.account === "invited" && !member.athlete ? (
 								<span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-dashed text-sm text-muted-foreground">
 									@
@@ -439,7 +470,6 @@ export function MemberTable({
 											<Badge
 												key={group.id}
 												variant="secondary"
-												className="px-1.5"
 												render={<Link href={routes.groups.view(group.id)} />}
 											>
 												{group.name}
@@ -452,15 +482,16 @@ export function MemberTable({
 						</li>
 					))}
 				</ul>
-				<div className="overflow-hidden rounded-lg border max-md:hidden">
-					<Table>
-						<TableHeader className="bg-muted sticky top-0 z-10">
+				<div className="md:overflow-hidden md:rounded-xl md:border md:bg-card md:text-card-foreground">
+					<Table className="max-md:hidden">
+						<TableHeader className="sticky top-0 z-10 bg-card">
 							{table.getHeaderGroups().map((headerGroup) => (
 								<TableRow key={headerGroup.id}>
 									{headerGroup.headers.map((header) => {
 										return (
 											<TableHead
 												key={header.id}
+												className="px-3 first:pl-4 last:pr-2"
 												colSpan={header.colSpan}
 												onClick={header.column.getToggleSortingHandler()}
 											>
@@ -482,12 +513,15 @@ export function MemberTable({
 								</TableRow>
 							))}
 						</TableHeader>
-						<TableBody className="**:data-[slot=table-cell]:first:w-8">
+						<TableBody>
 							{table.getRowModel().rows?.length ? (
 								table.getRowModel().rows.map((row) => (
 									<TableRow key={row.id}>
 										{row.getVisibleCells().map((cell) => (
-											<TableCell key={cell.id}>
+											<TableCell
+												key={cell.id}
+												className="px-3 first:pl-4 last:pr-2"
+											>
 												{flexRender(
 													cell.column.columnDef.cell,
 													cell.getContext(),
@@ -508,12 +542,12 @@ export function MemberTable({
 							)}
 						</TableBody>
 					</Table>
-				</div>
-				<div className="flex items-center justify-between px-4">
-					<div className="text-muted-foreground hidden flex-1 text-sm lg:flex">
-						{data.totalCount} {data.totalCount === 1 ? "member" : "members"}.
+					<div className="flex items-center justify-between px-4 md:border-t md:py-3">
+						<div className="text-muted-foreground hidden flex-1 text-sm lg:flex">
+							{data.totalCount} {data.totalCount === 1 ? "member" : "members"}.
+						</div>
+						<DataTablePagination table={table} />
 					</div>
-					<DataTablePagination table={table} />
 				</div>
 			</div>
 		</div>
