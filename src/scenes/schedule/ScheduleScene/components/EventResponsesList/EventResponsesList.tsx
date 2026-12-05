@@ -28,14 +28,14 @@ export const EventResponsesList = ({
 		<div className="flex flex-col gap-4">
 			{sections.map((section) => (
 				<section key={section.label} className="flex flex-col gap-2">
-					<h4 className="text-sm font-medium">
+					<h4 className="text-[15px] font-medium md:text-sm">
 						{section.label}{" "}
 						<span className="text-muted-foreground">
 							{section.people.length}
 						</span>
 					</h4>
-					{section.people.length > 0 ? (
-						<ul className="flex flex-col gap-2">
+					{section.people.length > 0 && (
+						<ul className="flex flex-col gap-2.5 md:gap-2">
 							{section.people.map((person) => (
 								<li key={person.athleteId} className="flex items-center gap-3">
 									<Avatar className="size-8">
@@ -44,11 +44,11 @@ export const EventResponsesList = ({
 										</AvatarFallback>
 									</Avatar>
 									<div className="flex min-w-0 flex-col">
-										<span className="truncate text-sm font-medium">
+										<span className="truncate text-[15px] font-medium md:text-sm">
 											{person.name}
 										</span>
 										{person.program && (
-											<span className="truncate text-xs text-muted-foreground">
+											<span className="truncate text-[13px] text-muted-foreground md:text-xs">
 												{person.program}
 											</span>
 										)}
@@ -56,8 +56,11 @@ export const EventResponsesList = ({
 								</li>
 							))}
 						</ul>
-					) : (
-						<p className="text-sm text-muted-foreground">No one yet.</p>
+					)}
+					{section.people.length === 0 && (
+						<p className="text-[15px] text-muted-foreground md:text-sm">
+							No one yet.
+						</p>
 					)}
 				</section>
 			))}

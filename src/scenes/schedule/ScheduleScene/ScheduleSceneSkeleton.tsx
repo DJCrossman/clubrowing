@@ -18,18 +18,21 @@ export const ScheduleSceneSkeleton = () => (
 		<AppSidebar />
 		<SidebarInset>
 			<SiteHeader breadcrumbs={[{ label: "Schedule" }]} />
-			<div className="flex flex-1 flex-col gap-2">
-				<div className="flex items-center justify-between p-4 lg:px-6">
+			<div className="flex flex-1 flex-col gap-3 px-4 pt-4 pb-6 md:gap-5 md:pt-5 md:pb-8 lg:px-6">
+				<div className="flex items-center justify-between">
 					<Heading as="h1">Schedule</Heading>
 				</div>
-				<div className="flex flex-col gap-3 px-4 lg:px-6">
-					<Skeleton className="h-8 w-72" />
-					<Skeleton className="h-7 w-56" />
+				<div className="flex flex-col gap-3">
+					<div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+						<Skeleton className="h-control w-full md:h-control-sm md:w-72" />
+						<Skeleton className="h-9 w-72 md:h-[34px] md:w-96" />
+					</div>
+					<Skeleton className="h-9 w-56 md:h-[34px]" />
 				</div>
-				<div className="flex flex-col px-4 pb-6 lg:px-6">
+				<div className="flex flex-col">
 					{DAY_KEYS.map((key) => (
 						<div key={key} className="flex gap-4 border-b py-4">
-							<Skeleton className="hidden size-12 shrink-0 md:block" />
+							<Skeleton className="hidden h-12 w-16 shrink-0 md:block" />
 							<Skeleton className="h-16 flex-1" />
 						</div>
 					))}

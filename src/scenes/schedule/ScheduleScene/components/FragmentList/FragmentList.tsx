@@ -70,14 +70,14 @@ export const FragmentList = ({
 		`Recommended for ${intensityCategory}: ${paceAgainstTest(recommendation)}.`;
 
 	return (
-		<div className="space-y-2">
+		<div className="flex flex-col gap-1.5 border-t pt-2.5">
 			<div className="flex items-baseline justify-between gap-2 text-xs text-muted-foreground">
-				<h4 id={headingId} className="font-medium">
+				<h4 id={headingId} className="font-semibold">
 					Intervals · {fragments.length}
 				</h4>
 				<span>{hasSplits ? "Your split /500m" : "Target"}</span>
 			</div>
-			<ol aria-labelledby={headingId} className="divide-y border-y">
+			<ol aria-labelledby={headingId}>
 				{(fragments.length > 5 && !isShowingAll
 					? fragments.slice(0, 4)
 					: fragments
@@ -97,14 +97,14 @@ export const FragmentList = ({
 					return (
 						<li
 							key={fragment.id}
-							className="flex min-h-10 items-center gap-2 text-sm"
+							className="flex min-h-[38px] items-center gap-2 border-t text-sm md:min-h-9"
 						>
 							{fragments.length > 1 && (
 								<span className="w-4 text-xs tabular-nums text-muted-foreground">
 									{index + 1}
 								</span>
 							)}
-							<span className="min-w-0 flex-1 font-medium">
+							<span className="min-w-0 flex-1 text-[15px] font-semibold md:text-sm">
 								{[
 									getPrescribedRate(fragment),
 									fragment.distance
@@ -120,7 +120,7 @@ export const FragmentList = ({
 									{target?.relativeSplitMs != null && (
 										<span
 											className={cn(
-												"font-mono",
+												"text-[13px] tabular-nums",
 												hasSplits ? "text-muted-foreground" : "font-semibold",
 											)}
 										>
@@ -130,7 +130,7 @@ export const FragmentList = ({
 									{split && (
 										<span
 											className={cn(
-												"w-14 text-right font-mono",
+												"w-14 text-right text-[15px] tabular-nums md:text-sm",
 												fragment.relativeSplitMs === null
 													? "text-muted-foreground"
 													: "font-semibold",

@@ -158,14 +158,14 @@ export const ScheduleView = ({
 	return (
 		<>
 			<div className="flex flex-1 flex-col">
-				<div className="@container/main flex flex-1 flex-col gap-2">
-					<div className="flex items-center justify-between gap-2 p-4 lg:px-6">
+				<div className="@container/main flex flex-1 flex-col gap-3 px-4 pt-4 pb-6 md:gap-5 md:pt-5 md:pb-8 lg:px-6">
+					<div className="flex items-center justify-between gap-2">
 						{title ?? <span />}
 						<div className="flex items-center gap-2">
 							<Button
 								type="button"
 								variant="outline"
-								size="sm"
+								className="max-md:size-control max-md:has-[>svg]:px-0"
 								onClick={() => {
 									setIsSubscribeOpen(true);
 									if (!calendarToken.data && !calendarToken.isPending) {
@@ -173,23 +173,21 @@ export const ScheduleView = ({
 									}
 								}}
 							>
-								<IconCalendarShare />
-								<span className="hidden sm:inline">Subscribe</span>
+								<IconCalendarShare className="size-4 max-md:size-5" />
+								<span className="max-md:sr-only">Subscribe</span>
 							</Button>
 							{isAdmin && (
 								<Button
 									variant="outline"
-									size="sm"
+									className="max-md:size-control max-md:has-[>svg]:px-0"
 									render={
 										<a
 											href={routes.schedule.bulkEditTraining({
 												week: weekStart,
 											})}
 										>
-											<IconTable />
-											<span className="hidden sm:inline">
-												Bulk edit training
-											</span>
+											<IconTable className="size-4 max-md:size-5" />
+											<span className="max-md:sr-only">Bulk edit training</span>
 										</a>
 									}
 								/>
@@ -197,17 +195,17 @@ export const ScheduleView = ({
 							{isAdmin && (
 								<Button
 									type="button"
-									size="sm"
+									className="max-md:size-control max-md:has-[>svg]:px-0"
 									onClick={() => navigate(scheduleRoutes.create(routeParams))}
 								>
-									<IconPlus />
-									<span className="hidden sm:inline">New event</span>
+									<IconPlus className="size-4 max-md:size-5" />
+									<span className="max-md:sr-only">New event</span>
 								</Button>
 							)}
 						</div>
 					</div>
-					<div className="flex flex-col gap-3 px-4 lg:px-6">
-						<div className="flex flex-wrap items-center justify-between gap-3">
+					<div className="flex flex-col gap-3">
+						<div className="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center md:justify-between">
 							<WeekNavigation
 								label={formatWeekRange(weekStart)}
 								isCurrentWeek={schedule.days.some((day) => day.isToday)}
@@ -233,7 +231,10 @@ export const ScheduleView = ({
 									)
 								}
 							/>
-							<div className="flex flex-wrap gap-1.5 md:gap-2">
+							<fieldset
+								aria-label="Event type"
+								className="flex min-w-0 flex-wrap gap-1.5 md:gap-2"
+							>
 								{TYPE_FILTERS.map(({ value, label }) => (
 									<FilterChip
 										key={value}
@@ -248,10 +249,13 @@ export const ScheduleView = ({
 										{label}
 									</FilterChip>
 								))}
-							</div>
+							</fieldset>
 						</div>
 						{groups && groups.length > 0 && (
-							<div className="flex flex-wrap gap-2">
+							<fieldset
+								aria-label="Group"
+								className="flex min-w-0 flex-wrap gap-2"
+							>
 								<FilterChip
 									isActive={!filters.group}
 									onClick={() =>
@@ -281,12 +285,12 @@ export const ScheduleView = ({
 										{group.name}
 									</FilterChip>
 								))}
-							</div>
+							</fieldset>
 						)}
 					</div>
 					<div
 						className={cn(
-							"flex flex-col gap-2 px-4 pb-6 transition-opacity lg:px-6",
+							"flex flex-col gap-2 transition-opacity",
 							isNavigating && "opacity-60",
 						)}
 					>

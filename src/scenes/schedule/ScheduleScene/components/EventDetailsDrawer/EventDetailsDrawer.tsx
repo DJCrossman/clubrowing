@@ -12,6 +12,7 @@ import {
 import type React from "react";
 import { useState } from "react";
 import { ShareToChatDialog } from "@/components/chat/share-to-chat-dialog";
+import { SectionLabel } from "@/components/drawer-details";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -98,10 +99,12 @@ export const EventDetailsDrawer = ({
 
 	return (
 		<Drawer open onOpenChange={(open) => !open && onClose()} direction="right">
-			<DrawerContent className="data-[vaul-drawer-direction=right]:sm:max-w-md">
+			<DrawerContent>
 				<DrawerHeader className="flex flex-row items-center justify-between gap-3 border-b">
 					<div className="flex min-w-0 items-center gap-3">
-						<DrawerTitle className="truncate">{event.title}</DrawerTitle>
+						<DrawerTitle className="truncate text-xl font-bold tracking-[-0.3px]">
+							{event.title}
+						</DrawerTitle>
 						<EventTypeBadge type={event.type} label={event.typeLabel} />
 					</div>
 					<div className="flex shrink-0 items-center gap-2">
@@ -125,74 +128,86 @@ export const EventDetailsDrawer = ({
 					onOpenChange={onSharingChange}
 					onShare={onShare}
 				/>
-				<div className="flex-1 space-y-8 overflow-y-auto p-6">
-					{isAdmin && !editing && (
-						<div className="flex flex-wrap items-center justify-end gap-2">
-							{isConfirmingDelete ? (
-								<>
-									<span className="mr-auto text-sm">
-										Delete this event{workout && " and its workout"}?
-									</span>
-									<Button
-										type="button"
-										variant="outline"
-										size="sm"
-										onClick={() => setIsConfirmingDelete(false)}
-									>
-										Cancel
-									</Button>
-									<Button
-										type="button"
-										variant="destructive"
-										size="sm"
-										disabled={isDeleting}
-										onClick={async () => {
-											setIsDeleting(true);
-											try {
-												await onDelete(event.id, { notify });
-											} finally {
-												setIsDeleting(false);
-											}
-										}}
-									>
-										Delete
-									</Button>
-									{notifyCount > 0 && (
-										<div className="basis-full">
-											<NotifyToggle
-												label={notifyAthletesLabel(notifyCount)}
-												checked={notify}
-												onCheckedChange={setNotify}
-											/>
-										</div>
-									)}
-								</>
-							) : (
-								<Button
-									type="button"
-									variant="outline"
-									size="sm"
-									onClick={() => {
-										setNotify(true);
-										setIsConfirmingDelete(true);
-									}}
-								>
-									<IconTrash />
-									Delete event
-								</Button>
+				<div className="flex-1 space-y-6 overflow-y-auto px-5 pt-4 pb-5 md:space-y-7 md:px-6 md:pt-5 md:pb-6">
+					{isAdmin && !editing && !isConfirmingDelete && (
+						<div className="flex justify-end">
+							<Button
+								type="button"
+								variant="outline"
+								size="sm"
+								onClick={() => {
+									setNotify(true);
+									setIsConfirmingDelete(true);
+								}}
+							>
+								<IconTrash />
+								Delete event
+							</Button>
+						</div>
+					)}
+					{isAdmin && !editing && isConfirmingDelete && (
+						<div className="flex flex-wrap items-center gap-2 rounded-xl border border-destructive-border px-3.5 py-3">
+							<span className="basis-full text-[15px] md:min-w-40 md:flex-1 md:basis-auto md:text-sm">
+								Delete this event{workout && " and its workout"}?
+							</span>
+							<Button
+								type="button"
+								variant="outline"
+								className="flex-1 md:h-control-sm md:flex-none md:px-3"
+								onClick={() => setIsConfirmingDelete(false)}
+							>
+								Cancel
+							</Button>
+							<Button
+								type="button"
+								variant="destructive"
+								className="flex-1 md:h-control-sm md:flex-none md:px-3"
+								disabled={isDeleting}
+								onClick={async () => {
+									setIsDeleting(true);
+									try {
+										await onDelete(event.id, { notify });
+									} finally {
+										setIsDeleting(false);
+									}
+								}}
+							>
+								Delete
+							</Button>
+							{notifyCount > 0 && (
+								<div className="flex min-h-11 basis-full items-center md:min-h-0">
+									<NotifyToggle
+										label={notifyAthletesLabel(notifyCount)}
+										checked={notify}
+										onCheckedChange={setNotify}
+									/>
+								</div>
 							)}
 						</div>
 					)}
-					<section className="space-y-4">
-						<SectionHeader
-							title="Details"
-							canEdit={isAdmin && !editing}
-							onEdit={() => {
-								setNotify(true);
-								setEditing("details");
-							}}
-						/>
-						{editing === "details" ? (
+					<section className="space-y-3 md:space-y-3.5">
+						<SectionLabel
+							action={
+								isAdmin &&
+								!editing && (
+									<Button
+										type="button"
+										variant="ghost"
+										size="sm"
+										onClick={() => {
+											setNotify(true);
+											setEditing("details");
+										}}
+									>
+										<IconPencil />
+										Edit
+									</Button>
+								)
+							}
+						>
+							Details
+						</SectionLabel>
+						{editing === "details" && (
 							<>
 								{notifyCount > 0 && (
 									<NotifyToggle
@@ -210,8 +225,9 @@ export const EventDetailsDrawer = ({
 									onCancel={() => setEditing(null)}
 								/>
 							</>
-						) : (
-							<dl className="space-y-4">
+						)}
+						{editing !== "details" && (
+							<dl className="space-y-3.5">
 								<DetailRow icon={IconCalendarEvent} label="When">
 									{formatEventDate(event.startAt, event.timezone)} ·{" "}
 									{event.timeLabel}
@@ -222,7 +238,7 @@ export const EventDetailsDrawer = ({
 											href={getMapsSearchUrl(event.location)}
 											target="_blank"
 											rel="noreferrer"
-											className="hover:underline"
+											className="underline underline-offset-3"
 										>
 											{event.location}
 										</a>
@@ -234,9 +250,9 @@ export const EventDetailsDrawer = ({
 										` · ${event.volunteer.filled} / ${event.volunteer.spots} filled`}
 								</DetailRow>
 								{event.description && (
-									<div>
+									<div className="pl-8">
 										<dt className="text-xs text-muted-foreground">Notes</dt>
-										<dd className="text-sm whitespace-pre-line">
+										<dd className="mt-0.5 text-[15px] leading-[22px] whitespace-pre-line md:text-sm md:leading-[21px]">
 											{event.description}
 										</dd>
 									</div>
@@ -245,30 +261,44 @@ export const EventDetailsDrawer = ({
 						)}
 					</section>
 					{(workout || (event.type === "training" && isAdmin)) && (
-						<section className="space-y-3">
-							<SectionHeader
-								title="Workout"
-								canEdit={isAdmin && !editing}
-								isAdding={!workout}
-								onEdit={() => setEditing("workout")}
+						<section className="space-y-2">
+							<SectionLabel
+								action={
+									<div className="flex flex-1 items-center gap-2">
+										{workout && (
+											<>
+												<Badge
+													className={cn(
+														"border-transparent",
+														intensityColorMap[workout.intensityCategory],
+													)}
+												>
+													{workout.intensityCategory}
+												</Badge>
+												<Badge variant="outline">
+													{formatActivityType(workout.activityType)}
+												</Badge>
+											</>
+										)}
+										{isAdmin && !editing && (
+											<Button
+												type="button"
+												variant="outline"
+												size="sm"
+												className="ml-auto"
+												onClick={() => setEditing("workout")}
+											>
+												{workout && <IconPencil />}
+												{!workout && <IconPlus />}
+												{workout ? "Edit" : "Add"}
+											</Button>
+										)}
+									</div>
+								}
 							>
-								{workout && (
-									<>
-										<Badge
-											className={cn(
-												"border-transparent",
-												intensityColorMap[workout.intensityCategory],
-											)}
-										>
-											{workout.intensityCategory}
-										</Badge>
-										<Badge variant="outline">
-											{formatActivityType(workout.activityType)}
-										</Badge>
-									</>
-								)}
-							</SectionHeader>
-							{editing === "workout" ? (
+								Workout
+							</SectionLabel>
+							{editing === "workout" && (
 								<EventWorkoutForm
 									event={event}
 									isReadingWorkoutDescription={isReadingWorkoutDescription}
@@ -280,9 +310,10 @@ export const EventDetailsDrawer = ({
 									}}
 									onCancel={() => setEditing(null)}
 								/>
-							) : workout ? (
-								<>
-									<p className="text-sm">
+							)}
+							{editing !== "workout" && workout && (
+								<div className="flex flex-col gap-2.5 rounded-xl border px-3.5 py-3">
+									<p className="text-base font-semibold md:text-[15px]">
 										{workout.description
 											.split(";")
 											.map((line) => line.trim())
@@ -311,9 +342,10 @@ export const EventDetailsDrawer = ({
 											analytics={analytics}
 										/>
 									)}
-								</>
-							) : (
-								<p className="text-sm text-muted-foreground">
+								</div>
+							)}
+							{editing !== "workout" && !workout && (
+								<p className="rounded-xl border border-dashed border-faint-foreground p-3.5 text-[15px] text-muted-foreground md:text-sm">
 									No workout planned yet.
 								</p>
 							)}
@@ -321,7 +353,7 @@ export const EventDetailsDrawer = ({
 					)}
 					{responses && !editing && (
 						<section className="space-y-3">
-							<SectionHeader title="Responses" />
+							<SectionLabel>Responses</SectionLabel>
 							<EventResponsesList type={event.type} responses={responses} />
 						</section>
 					)}
@@ -330,37 +362,6 @@ export const EventDetailsDrawer = ({
 		</Drawer>
 	);
 };
-
-const SectionHeader = ({
-	title,
-	canEdit = false,
-	isAdding = false,
-	onEdit,
-	children,
-}: {
-	title: string;
-	canEdit?: boolean;
-	isAdding?: boolean;
-	onEdit?: () => void;
-	children?: React.ReactNode;
-}) => (
-	<div className="flex items-center gap-2">
-		<h3 className="text-sm font-semibold">{title}</h3>
-		{children}
-		{canEdit && (
-			<Button
-				type="button"
-				variant="ghost"
-				size="sm"
-				className="ml-auto"
-				onClick={onEdit}
-			>
-				{isAdding ? <IconPlus /> : <IconPencil />}
-				{isAdding ? "Add" : "Edit"}
-			</Button>
-		)}
-	</div>
-);
 
 const DetailRow = ({
 	icon: Icon,
@@ -372,10 +373,10 @@ const DetailRow = ({
 	children: React.ReactNode;
 }) => (
 	<div className="flex gap-3">
-		<Icon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+		<Icon className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
 		<div className="min-w-0">
 			<dt className="text-xs text-muted-foreground">{label}</dt>
-			<dd className="text-sm">{children}</dd>
+			<dd className="mt-0.5 text-[15px] md:text-sm">{children}</dd>
 		</div>
 	</div>
 );

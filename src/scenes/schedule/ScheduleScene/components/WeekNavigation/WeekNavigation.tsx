@@ -16,22 +16,26 @@ export const WeekNavigation = ({
 	onNext,
 	onThisWeek,
 }: WeekNavigationProps) => (
-	<div className="flex items-center gap-2">
+	<div className="flex items-center gap-1.5 md:gap-2">
 		<Button
 			type="button"
 			variant="outline"
-			size="icon-sm"
+			size="icon"
 			aria-label="Previous week"
+			className="md:size-control-sm"
 			onClick={onPrevious}
 		>
 			<IconChevronLeft />
 		</Button>
-		<h2 className="min-w-44 text-center text-sm font-semibold">{label}</h2>
+		<h2 className="flex-1 text-center text-[15px] font-semibold tabular-nums md:min-w-44 md:flex-none">
+			{label}
+		</h2>
 		<Button
 			type="button"
 			variant="outline"
-			size="icon-sm"
+			size="icon"
 			aria-label="Next week"
+			className="md:size-control-sm"
 			onClick={onNext}
 		>
 			<IconChevronRight />
@@ -39,7 +43,7 @@ export const WeekNavigation = ({
 		<Button
 			type="button"
 			variant="ghost"
-			size="sm"
+			className="md:h-control-sm md:px-3"
 			disabled={isCurrentWeek}
 			onClick={onThisWeek}
 		>

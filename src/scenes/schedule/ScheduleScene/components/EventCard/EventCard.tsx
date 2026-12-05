@@ -36,7 +36,7 @@ export const EventCard = ({
 	onRsvp,
 	onNudge,
 }: EventCardProps) => (
-	<div className="flex flex-col gap-3 rounded-lg border bg-card p-3 md:flex-row md:items-center md:gap-4">
+	<div className="flex flex-col gap-2.5 rounded-xl border bg-card p-3.5 md:flex-row md:items-center md:gap-4 md:py-3">
 		<div className="flex min-w-0 flex-1 flex-col gap-1 md:flex-row md:gap-4">
 			<span className="shrink-0 text-sm font-medium text-muted-foreground tabular-nums md:w-32 md:pt-0.5">
 				{event.timeLabel}
@@ -46,13 +46,13 @@ export const EventCard = ({
 					<Link
 						href={viewHref}
 						scroll={false}
-						className="font-semibold hover:underline"
+						className="text-base font-semibold underline decoration-faint-foreground underline-offset-3 md:text-[15px]"
 					>
 						{event.title}
 					</Link>
 					<EventTypeBadge type={event.type} label={event.typeLabel} />
 				</div>
-				<div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
+				<div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground md:text-[13px]">
 					{event.workout && (
 						<span className="flex items-center gap-1.5">
 							<IconBarbell className="size-4 shrink-0" />
@@ -68,7 +68,7 @@ export const EventCard = ({
 							href={getMapsSearchUrl(event.location)}
 							target="_blank"
 							rel="noreferrer"
-							className="flex items-center gap-1.5 hover:text-foreground hover:underline"
+							className="flex items-center gap-1.5 underline decoration-faint-foreground underline-offset-3 hover:text-foreground"
 						>
 							<IconMapPin className="size-4 shrink-0" />
 							{event.location}
