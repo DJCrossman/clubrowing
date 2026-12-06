@@ -5,7 +5,6 @@ import {
 	IconPlus,
 	IconTrash,
 	IconWand,
-	IconX,
 } from "@tabler/icons-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { type Column, DataGrid, SelectColumn } from "react-data-grid";
@@ -14,6 +13,7 @@ import type { z } from "zod";
 import { Button } from "@/components/ui/button";
 import {
 	Drawer,
+	DrawerCloseButton,
 	DrawerContent,
 	DrawerDescription,
 	DrawerHeader,
@@ -238,19 +238,14 @@ export function BulkUploadDrawer<TRow>({
 							data to fill rows.
 						</DrawerDescription>
 					</div>
-					<button
-						type="button"
-						onClick={onClose}
-						aria-label="Close"
-						className="rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-secondary"
-					>
-						<IconX className="h-4 w-4" />
-						<span className="sr-only">Close</span>
-					</button>
+					<DrawerCloseButton onClick={onClose} />
 				</DrawerHeader>
 
 				{submitError ? (
-					<div className="border-b bg-destructive/10 px-6 py-3 text-sm text-destructive">
+					<div
+						role="alert"
+						className="border-b border-destructive-border bg-destructive-tint px-6 py-3 text-sm text-destructive"
+					>
 						{submitError}
 					</div>
 				) : null}
@@ -295,7 +290,15 @@ export function BulkUploadDrawer<TRow>({
 
 				<div className="flex-1 overflow-hidden p-6">
 					<DataGrid
-						className="rdg-light h-full"
+						className={cn(
+							"rdg-dark h-auto! max-h-full rounded-lg",
+							"[--rdg-background-color:var(--background)]! [--rdg-border-color:var(--border)]! [--rdg-color:var(--foreground)]! [--rdg-header-background-color:var(--card)]!",
+							"[--rdg-row-hover-background-color:var(--card)]! [--rdg-row-selected-background-color:var(--card)]! [--rdg-row-selected-hover-background-color:var(--muted)]!",
+							"[--rdg-cell-frozen-box-shadow:none]! [--rdg-checkbox-focus-color:var(--ring)]! [--rdg-selection-color:var(--ring)]!",
+							"[&_input[type=checkbox]]:size-4! [&_input[type=checkbox]]:accent-subtle-foreground",
+						)}
+						headerRowClass="text-xs font-semibold! text-muted-foreground"
+						rowHeight={40}
 						columns={wrappedColumns}
 						rows={rows}
 						onRowsChange={setRows}
