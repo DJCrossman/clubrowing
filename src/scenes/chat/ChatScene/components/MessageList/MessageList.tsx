@@ -68,6 +68,7 @@ export function MessageList({
 						<Button
 							variant="ghost"
 							size="sm"
+							className="max-md:h-control"
 							onClick={onLoadOlder}
 							disabled={isLoadingOlder}
 						>
@@ -78,9 +79,9 @@ export function MessageList({
 				{groupMessagesByDay(messages).map((day) => (
 					<section key={day.key} aria-label={day.label}>
 						<div className="flex items-center gap-3 px-4 py-2 text-xs font-medium text-muted-foreground lg:px-6">
-							<span className="h-px flex-1 bg-white/10" />
+							<span className="h-px flex-1 bg-border" />
 							{day.label}
-							<span className="h-px flex-1 bg-white/10" />
+							<span className="h-px flex-1 bg-border" />
 						</div>
 						{day.messages.map((message) => (
 							<Fragment key={message.id}>

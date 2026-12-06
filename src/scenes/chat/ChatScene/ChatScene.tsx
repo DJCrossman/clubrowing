@@ -406,7 +406,7 @@ export const ChatScene = ({ channelId, threadMessageId }: ChatSceneProps) => {
 						);
 					}}
 				>
-					<Label className="flex items-center gap-2 border-t px-3 py-2.5 text-sm font-normal">
+					<Label className="flex items-center gap-2 border-t px-4 py-2.5 text-sm font-normal sm:px-6">
 						<Checkbox
 							checked={shareHistory}
 							onCheckedChange={(checked) => setShareHistory(checked === true)}

@@ -61,7 +61,7 @@ export function MentionList({
 					onMouseEnter={() => onHighlight(index)}
 					onClick={() => onPick(person)}
 					className={cn(
-						"flex min-h-10 cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm select-none",
+						"flex min-h-11 cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-[15px] select-none md:min-h-10 md:text-sm",
 						index === highlightedIndex && "bg-accent text-accent-foreground",
 					)}
 				>

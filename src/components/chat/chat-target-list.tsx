@@ -27,7 +27,7 @@ export function ChatTargetList({
 						aria-pressed={isSelected}
 						onClick={() => onSelect(target.key)}
 						className={cn(
-							"flex h-9 w-full items-center gap-2.5 rounded-md px-2.5 text-left text-sm hover:bg-muted",
+							"flex h-9 w-full items-center gap-2.5 rounded-md px-2.5 text-left text-sm hover:bg-muted max-md:h-11 max-md:text-[15px]",
 							isSelected && "bg-muted",
 						)}
 					>

@@ -47,9 +47,9 @@ export function MessageRow({
 			data-compact={compact}
 			aria-label={`${author.name}, ${formatMessageTime(message.createdAt)}`}
 			className={cn(
-				"group relative flex py-2 outline-none focus-within:bg-white/[0.02] hover:bg-white/[0.02]",
+				"group relative flex py-2 outline-none focus-within:bg-muted/20 hover:bg-muted/20",
 				compact ? "gap-2.5 px-4" : "gap-3 px-4 lg:px-6",
-				isHighlighted && "bg-white/[0.04]",
+				isHighlighted && "bg-muted/40",
 			)}
 		>
 			<InitialsAvatar
@@ -59,7 +59,9 @@ export function MessageRow({
 			/>
 			<div className="flex min-w-0 flex-1 flex-col gap-1">
 				<div className="flex flex-wrap items-baseline gap-x-2">
-					<span className="text-sm font-semibold">{author.name}</span>
+					<span className="text-[15px] font-semibold md:text-sm">
+						{author.name}
+					</span>
 					<time
 						dateTime={message.createdAt}
 						className="text-xs text-muted-foreground"
@@ -69,12 +71,12 @@ export function MessageRow({
 				</div>
 				{message.quoted && <QuoteBlock quoted={message.quoted} />}
 				{message.deleted ? (
-					<p className="text-sm text-muted-foreground italic">
+					<p className="text-[15px] text-muted-foreground italic md:text-sm">
 						This message was deleted.
 					</p>
 				) : (
 					message.text && (
-						<p className="max-w-[720px] text-sm leading-normal break-words whitespace-pre-wrap">
+						<p className="max-w-[720px] text-[15px] leading-normal break-words whitespace-pre-wrap md:text-sm">
 							<MessageText text={message.text} mentions={message.mentions} />
 							{message.editedAt && (
 								<span

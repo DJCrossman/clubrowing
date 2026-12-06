@@ -37,7 +37,8 @@ export function MessageFiles({ files, onOpen }: MessageFilesProps) {
 							}}
 							className={cn(
 								"rounded-lg border border-input bg-white/[0.03] px-3 outline-none hover:bg-white/[0.06] focus-visible:ring-2 focus-visible:ring-ring",
-								!file.previewUrl && "flex items-center gap-2.5 py-2",
+								!file.previewUrl &&
+									"flex items-center gap-2.5 py-2 max-md:min-h-13",
 								file.previewUrl &&
 									"grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2.5 gap-y-2 overflow-hidden pb-2",
 							)}
@@ -73,7 +74,10 @@ export function MessageFiles({ files, onOpen }: MessageFilesProps) {
 								/>
 							)}
 							<span className="flex min-w-0 flex-col">
-								<span className="truncate text-sm" title={file.name}>
+								<span
+									className="truncate text-[15px] md:text-sm"
+									title={file.name}
+								>
 									{file.name}
 								</span>
 								<span className="text-xs text-muted-foreground">

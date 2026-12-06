@@ -206,7 +206,7 @@ export function MessageComposer({
 				/>
 			)}
 			{editingMessage && (
-				<div className="flex items-center gap-2 rounded-t-[10px] border border-b-0 border-input bg-card px-2.5 py-1.5 text-[13px] text-muted-foreground">
+				<div className="flex items-center gap-2 rounded-t-[10px] border border-b-0 border-input bg-card px-2.5 py-1.5 text-[13px] text-muted-foreground max-md:py-0 max-md:pr-0 max-md:pl-3">
 					<IconPencil className="size-3.5 shrink-0" />
 					<p className="min-w-0 flex-1 truncate">
 						<span className="font-medium text-foreground">Editing message</span>
@@ -216,7 +216,7 @@ export function MessageComposer({
 						type="button"
 						variant="ghost"
 						size="icon"
-						className="size-6 text-muted-foreground"
+						className="text-muted-foreground md:size-6"
 						aria-label="Cancel editing"
 						onClick={finishEditing}
 					>
@@ -225,7 +225,7 @@ export function MessageComposer({
 				</div>
 			)}
 			{quotedMessage && !editingMessage && (
-				<div className="flex items-center gap-2 rounded-t-[10px] border border-b-0 border-input bg-card px-2.5 py-1.5 text-[13px] text-muted-foreground">
+				<div className="flex items-center gap-2 rounded-t-[10px] border border-b-0 border-input bg-card px-2.5 py-1.5 text-[13px] text-muted-foreground max-md:py-0 max-md:pr-0 max-md:pl-3">
 					<IconArrowBackUp className="size-3.5 shrink-0" />
 					<p className="min-w-0 flex-1 truncate">
 						Replying to{" "}
@@ -238,7 +238,7 @@ export function MessageComposer({
 						type="button"
 						variant="ghost"
 						size="icon"
-						className="size-6 text-muted-foreground"
+						className="text-muted-foreground md:size-6"
 						aria-label="Cancel reply"
 						onClick={onCancelQuote}
 					>
@@ -344,7 +344,7 @@ export function MessageComposer({
 						}
 					}}
 					className={cn(
-						"max-h-48 resize-none rounded-none border-0 bg-transparent text-sm shadow-none focus-visible:ring-0 md:text-sm dark:bg-transparent",
+						"max-h-48 resize-none rounded-none border-0 bg-transparent text-base shadow-none focus-visible:ring-0 md:text-sm dark:bg-transparent",
 						isThread ? "min-h-[42px] px-3 py-2.5" : "min-h-11 px-3.5 py-3",
 					)}
 				/>
@@ -402,7 +402,7 @@ export function MessageComposer({
 										? "GIFs are taking a break. Try again later."
 										: "Add a GIF"
 								}
-								className="[&_svg]:size-5"
+								className="[&_svg]:size-6 md:[&_svg]:size-5"
 								disabled={isSending || areGifsPaused}
 							>
 								<IconGif />
@@ -450,7 +450,7 @@ export function MessageComposer({
 							control={form.control}
 							name="alsoSendToChannel"
 							render={({ field }) => (
-								<div className="ml-1 flex min-w-0 items-center gap-1.5">
+								<div className="ml-1 flex min-w-0 items-center gap-1.5 max-md:min-h-10 max-md:gap-2">
 									<Checkbox
 										id={alsoSendToId}
 										checked={field.value}
@@ -460,7 +460,7 @@ export function MessageComposer({
 									/>
 									<Label
 										htmlFor={alsoSendToId}
-										className="truncate text-xs font-normal text-muted-foreground"
+										className="truncate text-[13px] font-normal text-muted-foreground md:text-xs"
 									>
 										{alsoSendToLabel}
 									</Label>
@@ -472,7 +472,7 @@ export function MessageComposer({
 						type="submit"
 						size="icon"
 						className={cn(
-							"ml-auto h-[30px] w-8 rounded-md disabled:opacity-100",
+							"ml-auto rounded-md disabled:opacity-100 md:h-[30px] md:w-8",
 							canSend
 								? "bg-primary text-primary-foreground hover:bg-primary/90"
 								: "bg-muted text-muted-foreground",
@@ -517,7 +517,7 @@ function ComposerButton({
 			aria-label={label}
 			title={label}
 			className={cn(
-				"size-[30px] rounded-md text-muted-foreground [&_svg]:size-[17px]",
+				"rounded-md text-muted-foreground md:size-[30px] [&_svg]:size-5 md:[&_svg]:size-[17px]",
 				className,
 			)}
 			{...props}

@@ -35,13 +35,13 @@ export function ForwardedBlock({
 				</span>
 			</div>
 			{forwarded.deleted ? (
-				<p className="text-sm text-muted-foreground italic">
+				<p className="text-[15px] text-muted-foreground italic md:text-sm">
 					Original message was deleted.
 				</p>
 			) : (
 				<>
 					{forwarded.text && (
-						<p className="text-sm leading-normal break-words whitespace-pre-wrap">
+						<p className="text-[15px] leading-normal break-words whitespace-pre-wrap md:text-sm">
 							{forwarded.text}
 						</p>
 					)}

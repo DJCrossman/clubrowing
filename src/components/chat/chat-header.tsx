@@ -58,17 +58,17 @@ export function ChatHeader({
 			: `${channel.memberCount} ${channel.memberCount === 1 ? "member" : "members"}`
 		: "";
 	return (
-		<div className="flex h-14 shrink-0 items-center justify-between gap-4 border-b px-4 lg:px-6">
-			<div className="flex min-w-0 items-center gap-4 max-md:gap-3">
+		<div className="flex h-14 shrink-0 items-center justify-between gap-4 border-b px-4 max-md:h-15 max-md:gap-2 max-md:pr-3 max-md:pl-1 lg:px-6">
+			<div className="flex min-w-0 items-center gap-4 max-md:gap-2">
 				<Link
 					href={backHref}
 					aria-label="Back"
-					className="-ml-2 flex size-9 shrink-0 items-center justify-center md:hidden"
+					className="flex size-11 shrink-0 items-center justify-center rounded-xl md:hidden"
 				>
 					<IconChevronLeft className="size-6" />
 				</Link>
 				{channel ? (
-					<div className="flex min-w-0 items-center gap-2 text-base font-semibold max-md:gap-3">
+					<div className="flex min-w-0 items-center gap-2 text-base font-semibold">
 						<span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted text-foreground md:hidden">
 							<ChannelIcon channel={channel} className="size-5" />
 						</span>
@@ -77,7 +77,7 @@ export function ChatHeader({
 							className="size-[18px] text-muted-foreground max-md:hidden"
 						/>
 						<div className="min-w-0">
-							<h2 className="truncate">{channel.name}</h2>
+							<h1 className="truncate">{channel.name}</h1>
 							<p className="truncate text-[13px] font-normal text-muted-foreground md:hidden">
 								{memberLabel}
 							</p>
@@ -104,9 +104,9 @@ export function ChatHeader({
 					{isDm && channel.memberCount < MAX_DM_MEMBERS && (
 						<Button
 							type="button"
-							variant="ghost"
+							variant="outline"
 							size="icon"
-							className="size-8 border border-input"
+							className="md:size-control-sm"
 							aria-label="Add people"
 							title="Add people"
 							onClick={onAddPeople}
@@ -120,9 +120,9 @@ export function ChatHeader({
 								render={
 									<Button
 										type="button"
-										variant="ghost"
+										variant="outline"
 										size="icon"
-										className="size-8 border border-input"
+										className="md:size-control-sm"
 										aria-label="Conversation options"
 									/>
 								}
@@ -142,7 +142,7 @@ export function ChatHeader({
 						preferences={notificationPreferences}
 						isLoading={isLoadingNotifications}
 						onPreferenceChange={onNotificationPreferenceChange}
-						className="size-8 border border-input"
+						className="border border-input md:size-control-sm"
 					/>
 				</div>
 			)}

@@ -26,7 +26,7 @@ export function LinkPreviewCard({ preview }: { preview: LinkPreview }) {
 					<IconCalendarEvent className="size-3.5" />
 					Event · {preview.typeLabel}
 				</p>
-				<p className="text-sm font-semibold">{preview.title}</p>
+				<p className="text-[15px] font-semibold md:text-sm">{preview.title}</p>
 				<p className="text-xs text-muted-foreground">
 					{preview.dateLabel} · {preview.timeLabel}
 				</p>
@@ -45,7 +45,7 @@ export function LinkPreviewCard({ preview }: { preview: LinkPreview }) {
 				<IconActivity className="size-3.5" />
 				Activity · {ACTIVITY_TYPE_LABELS[preview.type]}
 			</p>
-			<p className="text-sm font-semibold">{preview.name}</p>
+			<p className="text-[15px] font-semibold md:text-sm">{preview.name}</p>
 			<p className="text-xs text-muted-foreground">
 				{preview.athleteName} · {preview.dateLabel}
 			</p>

@@ -18,7 +18,7 @@ interface ReactionChipsProps {
 
 export function ReactionChips({ reactions, onToggle }: ReactionChipsProps) {
 	return (
-		<div className="flex flex-wrap items-center gap-1">
+		<div className="flex flex-wrap items-center gap-1.5 md:gap-1">
 			{reactions.map((reaction) => (
 				<Tooltip key={reaction.emoji}>
 					<TooltipTrigger
@@ -29,7 +29,7 @@ export function ReactionChips({ reactions, onToggle }: ReactionChipsProps) {
 								aria-label={`${reaction.emoji} ${reaction.count}`}
 								onClick={() => onToggle(reaction.emoji)}
 								className={cn(
-									"inline-flex h-6 items-center gap-1 rounded-full border px-2 text-xs font-medium transition-colors",
+									"inline-flex h-8 items-center gap-1 rounded-full border px-2.5 text-[13px] font-medium transition-colors md:h-6 md:px-2 md:text-xs",
 									reaction.reactedByMe
 										? "border-faint-foreground bg-secondary text-secondary-foreground"
 										: "bg-card hover:bg-muted",
@@ -37,7 +37,7 @@ export function ReactionChips({ reactions, onToggle }: ReactionChipsProps) {
 							/>
 						}
 					>
-						<span className="text-sm">{reaction.emoji}</span>
+						<span className="text-[15px] md:text-sm">{reaction.emoji}</span>
 						<span className="tabular-nums">{reaction.count}</span>
 					</TooltipTrigger>
 					<TooltipContent>
@@ -50,9 +50,9 @@ export function ReactionChips({ reactions, onToggle }: ReactionChipsProps) {
 					type="button"
 					aria-label="Add reaction"
 					title="Add reaction"
-					className="inline-flex h-6 w-[30px] items-center justify-center rounded-full border text-muted-foreground hover:bg-muted hover:text-foreground"
+					className="inline-flex h-8 w-10 items-center justify-center rounded-full border border-input text-muted-foreground hover:bg-muted hover:text-foreground md:h-6 md:w-[30px] md:border-border"
 				>
-					<IconMoodPlus className="size-3.5" />
+					<IconMoodPlus className="size-4 md:size-3.5" />
 				</button>
 			</EmojiPicker>
 		</div>

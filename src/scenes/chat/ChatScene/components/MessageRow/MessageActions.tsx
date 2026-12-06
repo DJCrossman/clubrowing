@@ -67,19 +67,19 @@ export function MessageActions({
 	return (
 		<div
 			data-open={isPickerOpen || isMenuOpen}
-			className="pointer-events-none absolute -top-3.5 right-4 z-10 flex items-center gap-0.5 rounded-lg border border-input bg-card p-[3px] opacity-0 shadow-sm transition-opacity group-focus-within:pointer-events-auto group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100 data-[open=true]:pointer-events-auto data-[open=true]:opacity-100 lg:right-6 lg:group-data-[compact=true]:right-4"
+			className="pointer-events-none absolute -top-[18px] right-4 z-10 flex items-center gap-0.5 rounded-lg border border-input bg-card p-[3px] opacity-0 shadow-sm transition-opacity group-focus-within:pointer-events-auto group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100 data-[open=true]:pointer-events-auto data-[open=true]:opacity-100 md:-top-3.5 lg:right-6 lg:group-data-[compact=true]:right-4"
 		>
 			{QUICK_REACTIONS.map((emoji) => (
 				<ActionButton
 					key={emoji}
 					label={`React with ${emoji}`}
 					onClick={() => onToggleReaction(emoji)}
-					className="text-base"
+					className="text-[17px] md:text-base"
 				>
 					{emoji}
 				</ActionButton>
 			))}
-			<span className="mx-0.5 h-[18px] w-px bg-white/10" />
+			<span className="mx-0.5 h-5 w-px bg-input md:h-[18px]" />
 			<EmojiPicker onSelect={onToggleReaction} onOpenChange={setIsPickerOpen}>
 				<ActionButton label="Add reaction">
 					<IconMoodPlus />
@@ -167,7 +167,10 @@ function ActionButton({
 			size="icon"
 			aria-label={label}
 			title={label}
-			className={cn("h-7 w-[30px] rounded-md [&_svg]:size-[17px]", className)}
+			className={cn(
+				"h-10 w-10 rounded-md md:h-7 md:w-[30px] [&_svg]:size-5 md:[&_svg]:size-[17px]",
+				className,
+			)}
 			{...props}
 		/>
 	);

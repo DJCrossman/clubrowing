@@ -56,13 +56,14 @@ export function GroupTabs({
 					aria-current={tab === active ? "page" : undefined}
 					title={label}
 					className={cn(
-						"flex h-[26px] items-center gap-1.5 rounded-md px-2.5 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground",
+						"flex h-[26px] items-center gap-1.5 rounded-md px-2.5 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground max-sm:size-[34px] max-sm:justify-center max-sm:rounded-lg max-sm:px-0",
 						isPage && "h-[30px] rounded-[8px] px-3 font-semibold",
-						tab === active && "bg-background text-foreground shadow-xs",
-						tab === active && isPage && "bg-input shadow-none",
+						tab === active && "bg-input text-foreground",
 					)}
 				>
-					<Icon className={cn("size-3.5", isPage && "size-4")} />
+					<Icon
+						className={cn("size-3.5 max-sm:size-[18px]", isPage && "size-4")}
+					/>
 					<span className={cn("hidden sm:inline", isPage && "inline")}>
 						{label}
 					</span>

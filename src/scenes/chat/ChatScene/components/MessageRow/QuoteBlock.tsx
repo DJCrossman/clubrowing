@@ -13,7 +13,7 @@ export function QuoteBlock({ quoted }: { quoted: QuotedMessage }) {
 				: (getAttachmentsPreview(quoted) ?? "Forwarded message")));
 	return (
 		<div className="flex max-w-[520px] flex-col gap-0.5 rounded-lg border bg-card px-2.5 py-1.5 text-[13px] text-muted-foreground">
-			<span className="flex items-center gap-1 font-medium text-zinc-300">
+			<span className="flex items-center gap-1 font-medium text-subtle-foreground">
 				<IconArrowBackUp className="size-3.5" />
 				{quoted.author.name}
 			</span>

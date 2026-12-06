@@ -1,6 +1,5 @@
 import { splitTextByMentions } from "@/lib/chat/mentions";
 import type { ChatMessage } from "@/lib/trpc/types";
-import { cn } from "@/lib/utils";
 import { LinkifiedText } from "./LinkifiedText";
 
 export function MessageText({
@@ -19,12 +18,7 @@ export function MessageText({
 			<mark
 				// biome-ignore lint/suspicious/noArrayIndexKey: parts come from static text
 				key={index}
-				className={cn(
-					"rounded px-1 py-px font-medium",
-					part.mention.isMe
-						? "bg-secondary text-secondary-foreground"
-						: "bg-white/10 text-foreground",
-				)}
+				className="rounded bg-muted px-1 py-px font-medium text-foreground"
 			>
 				{part.mention.name ? `@${part.mention.name}` : part.value}
 			</mark>
