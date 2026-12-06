@@ -812,3 +812,26 @@ test(
 		await expect(details.getByText("3x1000m @ R20, R22, R24")).toBeVisible();
 	},
 );
+
+test(
+	"an event in Up next on the dashboard opens its details",
+	{ tag: "@phone" },
+	async ({ page }) => {
+		await signInAs(page, "member");
+		await page.goto("/");
+		const event = page
+			.locator("section")
+			.filter({ has: page.getByRole("heading", { name: "Up next" }) })
+			.locator('a[href^="/schedule?eventId="]')
+			.first();
+		await expect(event).toBeVisible();
+		const href = (await event.getAttribute("href")) ?? "";
+		const text = (await event.textContent()) ?? "";
+
+		await event.click();
+		await expect(page).toHaveURL(href);
+		const title = page.getByRole("dialog").getByRole("heading").first();
+		await expect(title).toBeVisible();
+		expect(text).toContain(await title.textContent());
+	},
+);
