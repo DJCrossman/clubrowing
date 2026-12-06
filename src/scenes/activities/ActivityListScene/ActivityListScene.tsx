@@ -93,7 +93,7 @@ export const ActivityListScene = ({
 	isCreateDrawerOpen,
 }: ActivityListSceneProps) => {
 	const router = useRouter();
-	const { hasAthlete } = useCurrentUser();
+	const { user, hasAthlete } = useCurrentUser();
 	// The list row already holds the whole activity, so the drawer shows it
 	// while the navigation that loads it from the server is still in flight.
 	const [openActivity, setOpenActivity] = useOptimistic(selectedActivity);
@@ -210,7 +210,6 @@ export const ActivityListScene = ({
 											<Button
 												variant="outline"
 												size="icon-lg"
-												className="rounded-xl"
 												aria-label="Sync activities"
 											>
 												<IconRefresh />
@@ -219,7 +218,6 @@ export const ActivityListScene = ({
 									/>
 									<Button
 										size="icon-lg"
-										className="rounded-xl"
 										aria-label="Add Activity"
 										render={
 											<Link
@@ -238,15 +236,34 @@ export const ActivityListScene = ({
 							</div>
 						)}
 						<IntegrationAlert className="mx-4 w-auto lg:mx-6" />
-						<div className="flex items-center justify-between p-4 max-md:hidden lg:px-6">
+						<div className="flex items-center justify-between gap-3 p-4 max-md:hidden lg:px-6">
 							<Heading as="h1">Activities</Heading>
+							<div className="flex items-center">
+								<Button
+									className={
+										user.stravaConnected || user.concept2Connected
+											? "rounded-r-none"
+											: undefined
+									}
+									render={
+										<Link
+											href={`${routes.activities.create()}${athleteIds?.length ? `&athleteIds=${athleteIds.join(",")}` : ""}`}
+										/>
+									}
+								>
+									<IconPlus />
+									Add Activity
+								</Button>
+								<SyncMenu
+									isSyncing={isSyncing}
+									isCoolingDown={isCoolingDown}
+									onSync={startSync}
+								/>
+							</div>
 						</div>
 						<div className="flex flex-col gap-4 md:gap-6">
 							<ActivityTable
 								data={activities}
-								isSyncing={isSyncing}
-								isCoolingDown={isCoolingDown}
-								onSync={startSync}
 								athletes={athletes}
 								athleteIds={athleteIds}
 								onOpenActivity={(activity) =>

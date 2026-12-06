@@ -137,7 +137,7 @@ export const ActivityDetailsDrawer = ({
 								className={
 									activity.type === "water"
 										? "bg-secondary text-secondary-foreground"
-										: "bg-violet-500/10 text-violet-600 dark:bg-violet-500/20 dark:text-violet-400"
+										: "bg-erg-tint text-erg"
 								}
 							>
 								{activity.type === "water" ? "Water" : "Erg"}
@@ -232,7 +232,7 @@ export const ActivityDetailsDrawer = ({
 					)}
 					{!isEditing && (
 						<>
-							<DetailTiles>
+							<DetailTiles className="md:grid-cols-3">
 								<DetailTile label="Distance">
 									{formatMeters(activity.distance)}
 								</DetailTile>
@@ -256,7 +256,10 @@ export const ActivityDetailsDrawer = ({
 										activity.workoutType.slice(1)}
 								</DetailTile>
 								{!!strokeRate && (
-									<DetailTile label="Avg rate" className="last:odd:col-span-2">
+									<DetailTile
+										label="Avg rate"
+										className="max-md:last:odd:col-span-2"
+									>
 										{Math.round(strokeRate)}
 										<span className="text-xs font-normal text-muted-foreground">
 											{" "}
@@ -267,7 +270,7 @@ export const ActivityDetailsDrawer = ({
 								{!!heartRate && (
 									<DetailTile
 										label="Heart rate"
-										className="last:odd:col-span-2"
+										className="max-md:last:odd:col-span-2"
 									>
 										{Math.round(heartRate)}
 										<span className="text-xs font-normal text-muted-foreground">
@@ -354,16 +357,19 @@ export const ActivityDetailsDrawer = ({
 					)}
 				</div>
 				{!isEditing && hasAthlete && activity.athlete.id === user.id && (
-					<DrawerFooter className="flex-row border-t">
+					<DrawerFooter className="flex-row border-t md:justify-end">
 						<Button
 							variant="outline"
-							className="flex-1"
+							className="max-md:flex-1"
 							onClick={() => onSharingChange(true)}
 						>
 							<IconShare3 />
 							Share to chat
 						</Button>
-						<Button className="flex-1" onClick={() => setIsEditing(true)}>
+						<Button
+							className="max-md:flex-1"
+							onClick={() => setIsEditing(true)}
+						>
 							Edit
 						</Button>
 					</DrawerFooter>

@@ -27,9 +27,14 @@ test(
 		await page.goto("/activities");
 
 		const activities = page
-			.getByRole("listitem")
-			.filter({ has: page.getByRole("heading", { level: 2 }) })
-			.getByRole("link");
+			.getByRole("row")
+			.or(
+				page
+					.getByRole("listitem")
+					.filter({ has: page.getByRole("heading", { level: 2 }) })
+					.getByRole("listitem"),
+			)
+			.filter({ has: page.getByRole("link") });
 		await expect(activities.first()).toBeVisible();
 
 		await page.getByRole("button", { name: "2K", exact: true }).click();
@@ -73,12 +78,7 @@ test("a member gets no member filter, and an activity's details open from its ro
 		await route.continue();
 	});
 
-	await page
-		.getByRole("listitem")
-		.filter({ has: page.getByRole("heading", { level: 2 }) })
-		.getByRole("link")
-		.filter({ hasText: "4 x 500m" })
-		.click();
+	await page.getByRole("link", { name: /4 x 500m/ }).click();
 	const details = page.getByRole("dialog");
 	await expect(
 		details.getByRole("heading", { name: "4 x 500m" }),
@@ -125,11 +125,7 @@ test("closing the share dialog keeps the activity open on its details", async ({
 }) => {
 	await signInAs(page, "member");
 	await page.goto("/activities");
-	const row = page
-		.getByRole("listitem")
-		.filter({ has: page.getByRole("heading", { level: 2 }) })
-		.getByRole("link")
-		.filter({ hasText: "4 x 500m" });
+	const row = page.getByRole("link", { name: /4 x 500m/ });
 	const details = page.getByRole("dialog", { name: "4 x 500m" });
 	const share = page.getByRole("dialog", { name: "Share to chat" });
 	const shareButton = details.getByRole("button", { name: "Share to chat" });
@@ -168,12 +164,7 @@ test(
 		// Before the session, so the picker lists it by its date.
 		await page.clock.setFixedTime(new Date("2016-03-01T00:00:00.000Z"));
 		await page.goto("/activities");
-		await page
-			.getByRole("listitem")
-			.filter({ has: page.getByRole("heading", { level: 2 }) })
-			.getByRole("link")
-			.filter({ hasText: "4 x 500m" })
-			.click();
+		await page.getByRole("link", { name: /4 x 500m/ }).click();
 		const details = page.getByRole("dialog", { name: "4 x 500m" });
 		const edit = details.getByRole("button", { name: "Edit", exact: true });
 		await edit.click();
@@ -255,6 +246,7 @@ test(
 		await page.goto("/activities");
 		const dayHeaders = page
 			.getByRole("listitem")
+			.or(page.getByRole("cell"))
 			.getByRole("heading", { level: 2 });
 		await expect(dayHeaders.first()).toBeVisible();
 		await expect(dayHeaders.first()).not.toHaveText(/\d{4}$/);
@@ -273,9 +265,14 @@ test("admin filters activities by checking off members", async ({ page }) => {
 	await page.goto("/activities");
 
 	const activities = page
-		.getByRole("listitem")
-		.filter({ has: page.getByRole("heading", { level: 2 }) })
-		.getByRole("link");
+		.getByRole("row")
+		.or(
+			page
+				.getByRole("listitem")
+				.filter({ has: page.getByRole("heading", { level: 2 }) })
+				.getByRole("listitem"),
+		)
+		.filter({ has: page.getByRole("link") });
 	await expect(activities.first()).toBeVisible();
 
 	await page.getByRole("button", { name: "All members" }).click();

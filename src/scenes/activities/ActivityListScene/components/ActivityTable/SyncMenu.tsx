@@ -1,6 +1,6 @@
 "use client";
 
-import { IconChevronDown } from "@tabler/icons-react";
+import { IconChevronDown, IconRefresh } from "@tabler/icons-react";
 import { Loader2 } from "lucide-react";
 import type { ReactElement } from "react";
 import { Button } from "@/components/ui/button";
@@ -88,16 +88,11 @@ function SyncMenuItem({
 }) {
 	return (
 		<DropdownMenuItem disabled={disabled} onClick={onClick}>
-			{syncing ? (
-				<>
-					<Loader2 className="mr-2 h-4 w-4 animate-spin" />
-					{label} (syncing…)
-				</>
-			) : coolingDown ? (
-				<>{label} (cooling down)</>
-			) : (
-				label
-			)}
+			{syncing && <Loader2 className="animate-spin" />}
+			{!syncing && <IconRefresh />}
+			{label}
+			{syncing && " (syncing…)"}
+			{!syncing && coolingDown && " (cooling down)"}
 		</DropdownMenuItem>
 	);
 }

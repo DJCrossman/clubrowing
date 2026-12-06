@@ -59,26 +59,25 @@ export const ActivityCreateDrawer = ({
 					</div>
 					<DrawerCloseButton />
 				</DrawerHeader>
-				<div className="flex-1 overflow-y-auto p-6">
-					<ActivityForm
-						defaultValues={{
-							athleteId: currentAthlete.id,
-						}}
-						boats={boats}
-						ergs={ergs}
-						workouts={workouts}
-						isUploadingErgActivityScreenshot={isUploadingErgActivityScreenshot}
-						shouldProposeWorkout
-						isImageFullscreen={isImageFullscreen}
-						onSubmit={async (submission) => {
-							await onSubmit(submission);
-							onClose();
-						}}
-						onCancel={onClose}
-						onUploadErgActivityScreenshot={onUploadErgActivityScreenshot}
-						setIsImageFullscreen={setIsImageFullscreen}
-					/>
-				</div>
+				<ActivityForm
+					defaultValues={{
+						athleteId: currentAthlete.id,
+					}}
+					boats={boats}
+					ergs={ergs}
+					workouts={workouts}
+					isUploadingErgActivityScreenshot={isUploadingErgActivityScreenshot}
+					shouldProposeWorkout
+					shouldPinActions
+					isImageFullscreen={isImageFullscreen}
+					onSubmit={async (submission) => {
+						await onSubmit(submission);
+						onClose();
+					}}
+					onCancel={onClose}
+					onUploadErgActivityScreenshot={onUploadErgActivityScreenshot}
+					setIsImageFullscreen={setIsImageFullscreen}
+				/>
 			</DrawerContent>
 		</Drawer>
 	);
