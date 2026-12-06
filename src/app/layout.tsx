@@ -35,7 +35,7 @@ export default function RootLayout({
 }>) {
 	return (
 		<html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-			<body className="antialiased dark">
+			<body className="antialiased dark scheme-dark">
 				<ClerkProvider>
 					<TRPCReactProvider>
 						<AuthenticatedLayout>
