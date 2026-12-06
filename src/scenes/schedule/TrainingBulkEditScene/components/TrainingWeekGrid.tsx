@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { BulkRow } from "../utils/trainingRows";
 import {
+	FIELD_COLUMN_KEYS,
 	SELECT_COLUMN_KEYS,
 	useTrainingRowColumns,
 } from "./useTrainingRowColumns";
@@ -127,9 +128,11 @@ export const TrainingWeekGrid = ({
 							typeof baseCellClass === "function"
 								? baseCellClass(row)
 								: baseCellClass;
+						const isField = FIELD_COLUMN_KEYS.has(col.key);
 						return cn(
 							baseClass,
-							fieldHasError && "ring-2 ring-destructive ring-inset",
+							fieldHasError && !isField && "ring-2 ring-destructive ring-inset",
+							fieldHasError && isField && "*:border-destructive",
 						);
 					},
 				};
@@ -145,58 +148,80 @@ export const TrainingWeekGrid = ({
 				// min-w-0 is load-bearing: without it the flex item refuses to
 				// shrink below the grid's full column width and shoves the
 				// totals rail off the edge. The grid scrolls sideways instead.
-				"min-h-[32rem] min-w-0 flex-1 xl:min-h-0",
+				"flex min-w-0 flex-1 flex-col xl:min-h-0",
 				// Edits made while a save is in flight would be discarded by the
 				// re-seed that follows it, so the grid is locked until it lands.
 				isSaving && "pointer-events-none opacity-60",
 			)}
 			aria-busy={isSaving}
 		>
-			{hasRows ? (
-				<div className="relative h-full">
-					<DataGrid
-						ref={gridRef}
-						className={cn("rdg-dark h-full", GRID_SCROLLBARS)}
-						style={GRID_THEME}
-						columns={wrappedColumns}
-						rows={rows}
-						onRowsChange={onRowsChange}
-						rowKeyGetter={(row) => row.__id}
-						selectedRows={selectedRows}
-						onSelectedRowsChange={onSelectedRowsChange}
-						onCellClick={({ column, selectCell }) => {
-							if (SELECT_COLUMN_KEYS.has(column.key)) selectCell(true);
-						}}
-						onFill={({ columnKey, sourceRow, targetRow }) => ({
-							...targetRow,
-							[columnKey]: (sourceRow as Record<string, unknown>)[columnKey],
-						})}
-					/>
-					{/* Only the right edge gets a fade. A left one would sit on top
-					    of the frozen Day columns and wash them out; the grid already
-					    shadows that boundary itself. */}
-					<div
-						aria-hidden
-						className={cn(
-							"pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-background to-transparent transition-opacity duration-150",
-							hasMoreToScroll ? "opacity-100" : "opacity-0",
-						)}
-					/>
-				</div>
-			) : (
-				<div className="flex h-full flex-col items-center justify-center gap-2 rounded-lg border border-dashed p-10 text-center">
-					<p className="text-sm text-muted-foreground">
-						No training sessions planned for this week.
-					</p>
-					<p className="text-sm text-muted-foreground">
-						Add a row, or paste rows straight from a spreadsheet.
-					</p>
-					<Button variant="outline" size="sm" onClick={onAddRow}>
-						<IconPlus />
-						Add row
-					</Button>
-				</div>
-			)}
+			<section
+				aria-label="Training sessions"
+				className="flex min-h-0 flex-col overflow-hidden rounded-xl border bg-card"
+			>
+				{hasRows && (
+					<div className="relative flex min-h-0 flex-col">
+						<DataGrid
+							ref={gridRef}
+							className={cn(
+								"rdg-dark tabular-nums",
+								GRID_CELLS,
+								GRID_SCROLLBARS,
+							)}
+							// rdg's fixed 350px height only yields to an inline size. Sizing
+							// to the rows keeps a short week from leaving an empty box, and
+							// the grid still shrinks and scrolls once the week outgrows the
+							// page.
+							style={{
+								...GRID_THEME,
+								blockSize:
+									HEADER_ROW_HEIGHT +
+									rows.length * ROW_HEIGHT +
+									GRID_SCROLLBAR_SIZE,
+							}}
+							rowHeight={ROW_HEIGHT}
+							headerRowHeight={HEADER_ROW_HEIGHT}
+							columns={wrappedColumns}
+							rows={rows}
+							onRowsChange={onRowsChange}
+							rowKeyGetter={(row) => row.__id}
+							selectedRows={selectedRows}
+							onSelectedRowsChange={onSelectedRowsChange}
+							onCellClick={({ column, selectCell }) => {
+								if (SELECT_COLUMN_KEYS.has(column.key)) selectCell(true);
+							}}
+							onFill={({ columnKey, sourceRow, targetRow }) => ({
+								...targetRow,
+								[columnKey]: (sourceRow as Record<string, unknown>)[columnKey],
+							})}
+						/>
+						{/* Only the right edge gets a fade. A left one would sit on top
+						    of the frozen Day columns and wash them out; the Day column's
+						    divider already marks that boundary. */}
+						<div
+							aria-hidden
+							className={cn(
+								"pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-card to-transparent transition-opacity duration-150",
+								hasMoreToScroll ? "opacity-100" : "opacity-0",
+							)}
+						/>
+					</div>
+				)}
+				{!hasRows && (
+					<div className="flex min-h-80 flex-col items-center justify-center gap-2 p-10 text-center">
+						<p className="text-sm text-muted-foreground">
+							No training sessions planned for this week.
+						</p>
+						<p className="text-sm text-muted-foreground">
+							Add a row, or paste rows straight from a spreadsheet.
+						</p>
+						<Button variant="outline" size="sm" onClick={onAddRow}>
+							<IconPlus />
+							Add row
+						</Button>
+					</div>
+				)}
+			</section>
 		</div>
 	);
 };
@@ -213,7 +238,25 @@ const GRID_SCROLLBARS = cn(
 	"[scrollbar-color:var(--color-muted-foreground)_transparent]",
 );
 
+// rdg's stylesheet sits in a later cascade layer than Tailwind's utilities.
+// It sets the header row's bold on the row itself, so the header text is styled
+// on the cells, which only inherit it; dropping its column borders, which the
+// cells set themselves, takes `!`.
+const GRID_CELLS = cn(
+	"[&_.rdg-header-row>.rdg-cell]:text-xs",
+	"[&_.rdg-header-row>.rdg-cell]:font-semibold",
+	"[&_.rdg-header-row>.rdg-cell]:text-muted-foreground",
+	"[&_.rdg-cell]:border-e-0!",
+);
+
 const SCROLL_EDGE_TOLERANCE = 2;
+
+const ROW_HEIGHT = 52;
+
+const HEADER_ROW_HEIGHT = 40;
+
+// Matches the painted scrollbar's 2.5 (10px) track.
+const GRID_SCROLLBAR_SIZE = 10;
 
 // react-data-grid paints its rows with light-dark(), which Next compiles through
 // Lightning CSS into a --lightningcss-* polyfill. rdg sets color-scheme from a
@@ -224,8 +267,8 @@ const SCROLL_EDGE_TOLERANCE = 2;
 // These are the raw theme tokens, not the `--color-*` aliases: `@theme inline`
 // folds those into utility classes and never emits them as custom properties, so
 // referencing them here would be just as invalid as the polyfill we're replacing.
-const GRID_THEME = {
-	"--rdg-background-color": "var(--background)",
+const GRID_THEME: React.CSSProperties & Record<`--${string}`, string> = {
+	"--rdg-background-color": "var(--card)",
 	"--rdg-header-background-color": "var(--card)",
 	"--rdg-row-hover-background-color": "var(--muted)",
 	"--rdg-row-selected-background-color": "var(--accent)",
@@ -233,4 +276,8 @@ const GRID_THEME = {
 	"--rdg-color": "var(--foreground)",
 	"--rdg-border-color": "var(--border)",
 	"--rdg-summary-border-color": "var(--border)",
-} as React.CSSProperties;
+	"--rdg-cell-frozen-box-shadow": "inset -1px 0 0 var(--border)",
+	"--rdg-selection-color": "var(--ring)",
+	accentColor: "var(--primary)",
+	border: "none",
+};

@@ -22,35 +22,41 @@ export function WeekTotalsPanel({ totals, weekStart }: WeekTotalsPanelProps) {
 	const { total } = totals;
 
 	return (
-		<aside className="flex w-full shrink-0 flex-col gap-4 xl:w-80 xl:min-h-0 xl:overflow-y-auto">
-			<Card>
-				<CardHeader>
-					<CardTitle className="text-sm font-medium text-muted-foreground">
+		<aside
+			aria-label="Week totals"
+			className="flex w-full shrink-0 flex-col gap-4 xl:w-80 xl:min-h-0 xl:overflow-y-auto"
+		>
+			<Card className="gap-3 md:py-4">
+				<CardHeader className="md:px-4.5">
+					<CardTitle className="text-sm text-muted-foreground">
 						Weekly volume
 					</CardTitle>
 				</CardHeader>
-				<CardContent className="grid grid-cols-3 gap-2">
-					<Stat label="Hours" value={formatHours(total.minutes)} />
-					<Stat label="Distance" value={formatDistance(total.meters)} />
-					<Stat label="Sessions" value={String(totals.sessionCount)} />
+				<CardContent className="md:px-4.5">
+					<dl className="grid grid-cols-3 gap-2">
+						<Stat label="Hours" value={formatHours(total.minutes)} />
+						<Stat label="Distance" value={formatDistance(total.meters)} />
+						<Stat label="Sessions" value={String(totals.sessionCount)} />
+					</dl>
 				</CardContent>
 			</Card>
 
-			<Card>
-				<CardHeader>
-					<CardTitle className="text-sm font-medium text-muted-foreground">
+			<Card className="gap-3 md:py-4">
+				<CardHeader className="md:px-4.5">
+					<CardTitle className="text-sm text-muted-foreground">
 						Weekly training
 					</CardTitle>
 				</CardHeader>
-				<CardContent className="space-y-3">
+				<CardContent className="space-y-3 md:px-4.5">
 					<StackedBar
+						label="Minutes by mode"
 						segments={WorkoutActivityTypes.map((mode) => ({
 							key: mode,
 							percent: toPercent(totals.byMode[mode].minutes, total.minutes),
 							className: modeBarColor[mode],
 						}))}
 					/>
-					<div className="space-y-1">
+					<ul className="space-y-1.5">
 						{WorkoutActivityTypes.map((mode) => (
 							<SplitRow
 								key={mode}
@@ -61,7 +67,7 @@ export function WeekTotalsPanel({ totals, weekStart }: WeekTotalsPanelProps) {
 								percent={toPercent(totals.byMode[mode].minutes, total.minutes)}
 							/>
 						))}
-					</div>
+					</ul>
 					<div className="flex items-center justify-between border-t pt-2 text-sm">
 						<span className="text-muted-foreground">Total</span>
 						<span className="tabular-nums">
@@ -71,14 +77,15 @@ export function WeekTotalsPanel({ totals, weekStart }: WeekTotalsPanelProps) {
 				</CardContent>
 			</Card>
 
-			<Card>
-				<CardHeader>
-					<CardTitle className="text-sm font-medium text-muted-foreground">
+			<Card className="gap-3 md:py-4">
+				<CardHeader className="md:px-4.5">
+					<CardTitle className="text-sm text-muted-foreground">
 						Session composition
 					</CardTitle>
 				</CardHeader>
-				<CardContent className="space-y-3">
+				<CardContent className="space-y-3 md:px-4.5">
 					<StackedBar
+						label="Minutes by zone"
 						segments={COMPOSITION_ZONES.map((zone) => ({
 							key: zone,
 							percent: toPercent(
@@ -88,13 +95,13 @@ export function WeekTotalsPanel({ totals, weekStart }: WeekTotalsPanelProps) {
 							className: zoneBarColor[zone],
 						}))}
 					/>
-					<div className="space-y-1">
+					<ul className="space-y-1.5">
 						{COMPOSITION_ZONES.map((zone) => (
 							<SplitRow
 								key={zone}
 								label={zone}
 								labelClassName={cn(
-									"rounded px-1.5 py-0.5 text-xs",
+									"rounded-[5px] px-1.5 py-0.5 text-xs font-semibold",
 									intensityColorMap[zone],
 								)}
 								minutes={totals.byZone[zone].minutes}
@@ -105,7 +112,7 @@ export function WeekTotalsPanel({ totals, weekStart }: WeekTotalsPanelProps) {
 								)}
 							/>
 						))}
-					</div>
+					</ul>
 					<div className="space-y-1 border-t pt-2 text-sm">
 						<div className="flex items-center justify-between">
 							<span className="text-muted-foreground">Total in zone</span>
@@ -125,29 +132,31 @@ export function WeekTotalsPanel({ totals, weekStart }: WeekTotalsPanelProps) {
 				</CardContent>
 			</Card>
 
-			<Card>
-				<CardHeader>
-					<CardTitle className="text-sm font-medium text-muted-foreground">
+			<Card className="gap-3 md:py-4">
+				<CardHeader className="md:px-4.5">
+					<CardTitle className="text-sm text-muted-foreground">
 						Daily volume
 					</CardTitle>
 				</CardHeader>
-				<CardContent className="grid grid-cols-7 gap-1">
-					{totals.byDay.map((day, index) => (
-						<div
-							key={weekStart.plus({ days: index }).toISODate()}
-							className="rounded-md bg-muted/40 px-1 py-2 text-center"
-						>
-							<div className="text-[10px] uppercase text-muted-foreground">
-								{weekStart.plus({ days: index }).toFormat("ccc")}
-							</div>
-							<div className="text-xs font-medium tabular-nums">
-								{day.minutes ? formatHours(day.minutes) : "—"}
-							</div>
-							<div className="text-[10px] text-muted-foreground tabular-nums">
-								{day.meters ? formatDistance(day.meters) : ""}
-							</div>
-						</div>
-					))}
+				<CardContent className="md:px-4.5">
+					<ul className="grid grid-cols-7 gap-1">
+						{totals.byDay.map((day, index) => (
+							<li
+								key={weekStart.plus({ days: index }).toISODate()}
+								className="flex flex-col items-center gap-0.5 rounded-sm bg-muted px-0.5 py-2 tabular-nums"
+							>
+								<span className="text-[11px] uppercase text-muted-foreground">
+									{weekStart.plus({ days: index }).toFormat("ccc")}
+								</span>
+								<span className="text-xs font-semibold">
+									{day.minutes ? formatHours(day.minutes) : "—"}
+								</span>
+								<span className="min-h-3.5 text-[11px] text-muted-foreground">
+									{day.meters ? formatDistance(day.meters) : ""}
+								</span>
+							</li>
+						))}
+					</ul>
 				</CardContent>
 			</Card>
 		</aside>
@@ -157,25 +166,31 @@ export function WeekTotalsPanel({ totals, weekStart }: WeekTotalsPanelProps) {
 function Stat({ label, value }: { label: string; value: string }) {
 	return (
 		<div>
-			<div className="text-xs text-muted-foreground">{label}</div>
-			<div className="text-xl font-semibold tabular-nums">{value}</div>
+			<dt className="text-xs text-muted-foreground">{label}</dt>
+			<dd className="mt-0.5 text-xl font-semibold tabular-nums">{value}</dd>
 		</div>
 	);
 }
 
 function StackedBar({
+	label,
 	segments,
 }: {
+	label: string;
 	segments: { key: string; percent: number; className: string }[];
 }) {
 	const visible = segments.filter((segment) => segment.percent > 0);
 	return (
-		<div className="flex h-2 w-full overflow-hidden rounded-full bg-muted">
+		<div
+			role="img"
+			aria-label={label}
+			className="flex h-2 w-full gap-0.5 overflow-hidden rounded-[4px] bg-muted"
+		>
 			{visible.map((segment) => (
 				<div
 					key={segment.key}
 					className={segment.className}
-					style={{ width: `${segment.percent}%` }}
+					style={{ flexGrow: segment.percent }}
 				/>
 			))}
 		</div>
@@ -198,11 +213,11 @@ function SplitRow({
 	percent: number;
 }) {
 	return (
-		<div className="flex items-center justify-between gap-2 text-sm">
+		<li className="flex items-center justify-between gap-2 text-sm">
 			<span className="flex items-center gap-2">
-				{swatch ? (
-					<span className={cn("h-2 w-2 rounded-full", swatch)} />
-				) : null}
+				{swatch && (
+					<span aria-hidden className={cn("h-2 w-2 rounded-full", swatch)} />
+				)}
 				<span className={labelClassName}>{label}</span>
 			</span>
 			<span className="flex items-center gap-2 tabular-nums text-muted-foreground">
@@ -212,7 +227,7 @@ function SplitRow({
 					{percent ? `${percent.toFixed(0)}%` : ""}
 				</span>
 			</span>
-		</div>
+		</li>
 	);
 }
 
@@ -227,10 +242,10 @@ function formatHours(minutes: number) {
 const COMPOSITION_ZONES = [...IntensityCategories].reverse();
 
 const modeBarColor = {
-	water: "bg-primary",
-	erg: "bg-violet-500",
-	crossTrain: "bg-teal-500",
-	strength: "bg-amber-500",
+	water: "bg-zinc-200",
+	erg: "bg-zinc-400",
+	crossTrain: "bg-zinc-500",
+	strength: "bg-zinc-600",
 } satisfies Record<WorkoutActivityType, string>;
 
 const zoneBarColor = {

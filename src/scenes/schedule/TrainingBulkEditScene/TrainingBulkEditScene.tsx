@@ -7,6 +7,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { z } from "zod";
 import { AppSidebar } from "@/components/app-sidebar";
 import { SiteHeader } from "@/components/site-header";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { useReadWorkoutDescription } from "@/hooks/useReadWorkoutDescription";
 import { useShareToChat } from "@/hooks/useShareToChat";
@@ -195,9 +196,7 @@ export const TrainingBulkEditScene = ({ week }: TrainingBulkEditSceneProps) => {
 			}
 		>
 			<AppSidebar />
-			{/* The inset variant adds a 0.5rem margin all round, so the pinned height
-			    has to give that back or the page gains a stray scrollbar. */}
-			<SidebarInset className="xl:h-[calc(100svh-1rem)] xl:overflow-hidden">
+			<SidebarInset className="xl:h-svh xl:overflow-hidden">
 				<SiteHeader
 					breadcrumbs={[
 						{ label: "Schedule", href: routes.schedule.list() },
@@ -208,7 +207,7 @@ export const TrainingBulkEditScene = ({ week }: TrainingBulkEditSceneProps) => {
 				    rail sits alongside — the shell is pinned to the viewport and the
 				    grid becomes the only thing that scrolls, so the toolbar and totals
 				    stay in view while the coach works down the week. */}
-				<div className="flex flex-1 flex-col xl:min-h-0">
+				<div className="flex flex-1 flex-col gap-5 px-4 pt-5 pb-6 lg:px-6 lg:pb-8 xl:min-h-0">
 					<TrainingWeekToolbar
 						weekStart={weekStart}
 						invalidRowCount={invalidRowCount}
@@ -249,13 +248,13 @@ export const TrainingBulkEditScene = ({ week }: TrainingBulkEditSceneProps) => {
 						}}
 					/>
 
-					{saveError ? (
-						<div className="mx-4 mb-2 shrink-0 rounded-md bg-destructive/10 px-4 py-2 text-sm text-destructive lg:mx-6">
-							{saveError}
-						</div>
-					) : null}
+					{saveError && (
+						<Alert variant="destructive" className="shrink-0">
+							<AlertDescription>{saveError}</AlertDescription>
+						</Alert>
+					)}
 
-					<div className="flex flex-1 flex-col gap-4 px-4 pb-6 lg:px-6 xl:min-h-0 xl:flex-row xl:pb-4">
+					<div className="flex flex-1 flex-col gap-4 xl:min-h-0 xl:flex-row">
 						<TrainingWeekGrid
 							rows={rows}
 							rowErrors={rowErrors}

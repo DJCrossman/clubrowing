@@ -60,7 +60,11 @@ export function useTrainingRowColumns({
 				renderEditCell: dayEditor,
 				editable: true,
 				renderCell: ({ row }) =>
-					row.dayIndex == null ? "" : dayLabel(weekStart, row.dayIndex),
+					row.dayIndex != null && (
+						<span className="rounded-[5px] bg-muted px-2 py-0.5 text-[13px] font-bold">
+							{dayLabel(weekStart, row.dayIndex)}
+						</span>
+					),
 			},
 			{
 				key: "time",
@@ -85,7 +89,11 @@ export function useTrainingRowColumns({
 				width: 180,
 				renderEditCell: textEditor,
 				editable: true,
-				renderCell: ({ row }) => row.title ?? "",
+				renderCell: ({ row }) => (
+					<span className="block h-9 truncate rounded-md border border-input bg-background px-2.5 leading-[34px]">
+						{row.title}
+					</span>
+				),
 			},
 			{
 				key: "description",
@@ -93,19 +101,23 @@ export function useTrainingRowColumns({
 				minWidth: 280,
 				renderEditCell: textEditor,
 				editable: true,
-				renderCell: ({ row }) => row.description ?? "",
+				renderCell: ({ row }) => (
+					<span className="block h-9 truncate rounded-md border border-input bg-background px-2.5 leading-[34px]">
+						{row.description}
+					</span>
+				),
 			},
 			{
 				key: "fragments",
 				name: "Targets",
-				width: 128,
+				width: 136,
 				renderCell: ({ row }) => {
 					const count = row.fragments?.length ?? 0;
 					return (
 						<Button
 							variant="outline"
 							size="sm"
-							className={cn("h-7 px-2", !count && "text-muted-foreground")}
+							className={cn(!count && "text-muted-foreground")}
 							onClick={() => onOpenFragments(row.__id)}
 						>
 							{count
@@ -206,18 +218,19 @@ export function useTrainingRowColumns({
 					<div className="flex items-center gap-0.5">
 						<Button
 							variant="ghost"
-							size="icon"
-							className="h-7 w-7"
+							size="icon-sm"
 							title="Open in event form"
+							aria-label="Open in event form"
 							onClick={() => onOpenDetails(row.__id)}
 						>
 							<IconPencil className="h-4 w-4" />
 						</Button>
 						<Button
 							variant="ghost"
-							size="icon"
-							className="h-7 w-7 text-muted-foreground hover:text-destructive"
+							size="icon-sm"
+							className="text-muted-foreground hover:text-destructive"
 							title="Remove this row"
+							aria-label="Remove this row"
 							onClick={() => onRemoveRow(row.__id)}
 						>
 							<IconTrash className="h-4 w-4" />
@@ -237,6 +250,10 @@ export const SELECT_COLUMN_KEYS = new Set([
 	"intensityCategory",
 	"workoutType",
 ]);
+
+// Columns that read as text fields at rest, so an invalid value marks the
+// field's border rather than the whole cell.
+export const FIELD_COLUMN_KEYS = new Set(["title", "description"]);
 
 function dayLabel(weekStart: DateTime, dayIndex: number) {
 	return weekStart.startOf("day").plus({ days: dayIndex }).toFormat("EEE d");
