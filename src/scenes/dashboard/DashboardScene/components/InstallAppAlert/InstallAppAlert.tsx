@@ -33,7 +33,7 @@ export const InstallAppAlert = ({
 	if (!canInstall && !canInstallFromShareMenu) return null;
 
 	return (
-		<Alert className="relative p-3.5 pr-12 pb-2.5 md:p-4 md:pr-13">
+		<Alert className="relative p-3.5 pr-13 pb-2.5 md:p-4">
 			<AlertIcon>
 				<Download />
 			</AlertIcon>

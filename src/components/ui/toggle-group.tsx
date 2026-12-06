@@ -59,7 +59,7 @@ function ToggleGroupItem({
           variant: context.variant || variant,
           size: context.size || size,
         }),
-        'min-w-0 flex-1 shrink-0 rounded-none shadow-none first:rounded-l-md last:rounded-r-md focus:z-10 focus-visible:z-10 data-[variant=outline]:h-full data-[variant=outline]:rounded-lg data-[variant=outline]:border-0 data-[variant=outline]:font-semibold data-[variant=outline]:data-pressed:bg-input',
+        'min-w-0 flex-1 shrink-0 rounded-none shadow-none first:rounded-l-md last:rounded-r-md focus:z-10 focus-visible:z-10 data-[variant=outline]:h-full data-[variant=outline]:rounded-lg data-[variant=outline]:border-0 data-[variant=outline]:font-semibold data-[variant=outline]:text-muted-foreground data-[variant=outline]:data-pressed:bg-input data-[variant=outline]:data-pressed:text-foreground',
         className,
       )}
       {...props}

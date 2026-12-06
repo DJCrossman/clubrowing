@@ -20,7 +20,7 @@ export const ClubWeekCard = ({
 			className,
 		)}
 	>
-		<div className="flex min-h-7 items-start justify-between gap-2 md:min-h-[30px]">
+		<div className="flex min-h-7 items-center justify-between gap-2 md:min-h-[30px]">
 			<h3 className="flex items-center gap-2 text-sm font-semibold text-muted-foreground md:text-[13px]">
 				{title}
 			</h3>

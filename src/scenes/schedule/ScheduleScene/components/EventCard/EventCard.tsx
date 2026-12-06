@@ -108,9 +108,9 @@ export const EventCard = ({
 						<Button
 							type="button"
 							variant="ghost"
-							size="icon-sm"
+							size="icon"
 							aria-label="Event actions"
-							className="ml-auto"
+							className="ml-auto md:size-control-sm"
 						/>
 					}
 				>

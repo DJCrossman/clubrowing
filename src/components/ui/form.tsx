@@ -180,7 +180,7 @@ function FormLabel({
     >
       {children}
       {isRequired && (
-        <span aria-hidden className="ml-0.5 text-destructive">
+        <span aria-hidden className="-ml-1.5 text-destructive">
           *
         </span>
       )}

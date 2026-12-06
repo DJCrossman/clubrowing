@@ -57,7 +57,7 @@ export const RsvpButtons = ({
 						key={option}
 						type="button"
 						variant="outline"
-						size={showLabels ? "sm" : "icon-sm"}
+						size={showLabels ? "default" : "icon"}
 						aria-label={showLabels ? undefined : label}
 						title={label}
 						aria-pressed={status === option}

@@ -39,7 +39,7 @@ function AlertIcon({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="alert-icon"
       className={cn(
-        "row-span-2 flex size-9 items-center justify-center rounded-[10px] bg-muted text-foreground [&>svg]:size-5",
+        "row-span-2 flex size-9 items-center justify-center rounded-lg bg-muted text-foreground [&>svg]:size-5",
         className
       )}
       {...props}

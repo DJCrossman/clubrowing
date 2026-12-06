@@ -57,13 +57,16 @@ export function Combobox(props: ComboBoxProps<string>) {
             variant="outline"
             role="combobox"
             aria-expanded={open}
-            className="w-full justify-between"
+            className="w-full justify-between font-normal dark:bg-background"
           />
         }
       >
-        {value
-          ? values.find((framework) => framework.value === value)?.label
-          : selectPlaceholder || 'Select item...'}
+        {value && values.find((framework) => framework.value === value)?.label}
+        {!value && (
+          <span className="text-muted-foreground">
+            {selectPlaceholder || 'Select item...'}
+          </span>
+        )}
         <ChevronsUpDown className="opacity-50" />
       </PopoverTrigger>
       <PopoverContent

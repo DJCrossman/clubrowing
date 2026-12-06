@@ -18,7 +18,7 @@ interface EventCreateHeaderProps {
 
 export function EventCreateHeader({ step }: EventCreateHeaderProps) {
 	return (
-		<DrawerHeader className="flex flex-row items-center justify-between gap-4 border-b">
+		<DrawerHeader className="flex flex-row items-center justify-between gap-4 border-b pl-5 md:pl-6">
 			<div>
 				<DrawerTitle>New event</DrawerTitle>
 				<DrawerDescription>

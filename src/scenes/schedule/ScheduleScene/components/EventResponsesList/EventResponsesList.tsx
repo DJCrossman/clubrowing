@@ -38,7 +38,7 @@ export const EventResponsesList = ({
 						<ul className="flex flex-col gap-2.5 md:gap-2">
 							{section.people.map((person) => (
 								<li key={person.athleteId} className="flex items-center gap-3">
-									<Avatar className="size-8">
+									<Avatar className="size-9 md:size-8">
 										<AvatarFallback className="text-xs">
 											{person.initials}
 										</AvatarFallback>

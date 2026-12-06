@@ -14,7 +14,7 @@ export const DayRow = ({ day, children }: DayRowProps) => {
 		<section
 			aria-label={date.toFormat("cccc, LLLL d", { locale: "en-US" })}
 			className={cn(
-				"flex gap-4 border-b py-4 last:border-b-0",
+				"flex gap-4 border-b py-4 last:border-b-0 md:border-t md:border-b-0",
 				day.events.length > 0 && "max-md:flex-col max-md:gap-2",
 			)}
 		>

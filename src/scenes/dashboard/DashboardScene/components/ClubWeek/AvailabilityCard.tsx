@@ -73,6 +73,7 @@ export const AvailabilityCard = ({
 					<Button
 						type="button"
 						variant="outline"
+						className="self-start"
 						onClick={() => setIsNudging(true)}
 					>
 						<IconBell />

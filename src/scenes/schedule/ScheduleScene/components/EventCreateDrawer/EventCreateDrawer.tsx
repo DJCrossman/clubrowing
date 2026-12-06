@@ -74,27 +74,31 @@ const EventCreateBody = ({
 }: Omit<EventCreateDrawerProps, "isOpen">) => {
 	const [mode, setMode] = useState<"form" | "prompt">("form");
 
-	return mode === "prompt" && onSubmitMany && onReadEventsPrompt ? (
-		<EventPromptForm
-			startDate={defaultDate}
-			afterType={
-				<Button
-					type="button"
-					variant="link"
-					className="h-auto p-0"
-					onClick={() => setMode("form")}
-				>
-					Add a single event instead
-				</Button>
-			}
-			isReadingEventsPrompt={isReadingEventsPrompt}
-			isReadingWorkoutDescription={isReadingWorkoutDescription}
-			onReadEventsPrompt={onReadEventsPrompt}
-			onReadWorkoutDescription={onReadWorkoutDescription}
-			onSubmit={onSubmitMany}
-			onCancel={onClose}
-		/>
-	) : (
+	if (mode === "prompt" && onSubmitMany && onReadEventsPrompt) {
+		return (
+			<EventPromptForm
+				startDate={defaultDate}
+				afterType={
+					<Button
+						type="button"
+						variant="link"
+						className="h-auto min-h-11 p-0 text-[15px] font-semibold underline has-[>svg]:px-0 md:min-h-0 md:text-sm"
+						onClick={() => setMode("form")}
+					>
+						Add a single event instead
+					</Button>
+				}
+				isReadingEventsPrompt={isReadingEventsPrompt}
+				isReadingWorkoutDescription={isReadingWorkoutDescription}
+				onReadEventsPrompt={onReadEventsPrompt}
+				onReadWorkoutDescription={onReadWorkoutDescription}
+				onSubmit={onSubmitMany}
+				onCancel={onClose}
+			/>
+		);
+	}
+
+	return (
 		<EventCreateForm
 			defaultValues={defaultValues ?? getNewEventFormValues(defaultDate)}
 			afterType={
@@ -103,7 +107,7 @@ const EventCreateBody = ({
 					<Button
 						type="button"
 						variant="link"
-						className="h-auto p-0"
+						className="h-auto min-h-11 p-0 text-[15px] font-semibold underline has-[>svg]:px-0 md:min-h-0 md:text-sm"
 						onClick={() => setMode("prompt")}
 					>
 						<IconSparkles />

@@ -133,11 +133,17 @@ export function useTrainingRowColumns({
 				width: 90,
 				renderEditCell: zoneEditor,
 				editable: true,
-				cellClass: (row) =>
-					row.intensityCategory
-						? intensityColorMap[row.intensityCategory]
-						: undefined,
-				renderCell: ({ row }) => row.intensityCategory ?? "",
+				renderCell: ({ row }) =>
+					row.intensityCategory && (
+						<span
+							className={cn(
+								"-mx-2 flex h-full items-center px-2 font-semibold",
+								intensityColorMap[row.intensityCategory],
+							)}
+						>
+							{row.intensityCategory}
+						</span>
+					),
 			},
 			{
 				key: "workoutType",
@@ -178,8 +184,16 @@ export function useTrainingRowColumns({
 					width: 64,
 					renderEditCell: numberEditor,
 					editable: true,
-					cellClass: intensityColorMap[zone],
-					renderCell: ({ row }) => row[`zone${zone}` as const] ?? "",
+					renderCell: ({ row }) => (
+						<span
+							className={cn(
+								"-mx-2 flex h-full items-center px-2",
+								intensityColorMap[zone],
+							)}
+						>
+							{row[`zone${zone}` as const]}
+						</span>
+					),
 				}),
 			),
 			{

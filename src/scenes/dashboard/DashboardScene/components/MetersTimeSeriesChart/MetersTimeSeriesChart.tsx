@@ -113,7 +113,6 @@ export function MetersTimeSeriesChart({
 							if (value) setTimeRange(value);
 						}}
 						variant="outline"
-						size="sm"
 						aria-label="Time range"
 						className="@[767px]/card:hidden"
 					>
@@ -167,7 +166,7 @@ export function MetersTimeSeriesChart({
 						/>
 						<Area
 							dataKey="erg"
-							type="natural"
+							type="linear"
 							fill="var(--faint-foreground)"
 							fillOpacity={0.45}
 							stroke="var(--color-erg)"
@@ -175,7 +174,7 @@ export function MetersTimeSeriesChart({
 						/>
 						<Area
 							dataKey="boat"
-							type="natural"
+							type="linear"
 							fill="var(--color-boat)"
 							fillOpacity={0.35}
 							stroke="var(--color-boat)"

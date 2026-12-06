@@ -207,7 +207,7 @@ export function EventPromptForm({
 					</Button>
 					<Button
 						type="button"
-						className="flex-[2] md:flex-none"
+						className="flex-2 md:flex-none"
 						disabled={isSubmitting || selected.length === 0}
 						onClick={async () => {
 							setIsSubmitting(true);
@@ -270,10 +270,13 @@ export function EventPromptForm({
 						<Label>Type</Label>
 						<ToggleGroup
 							variant="outline"
+							aria-label="Type"
 							value={[type]}
 							onValueChange={(values) => {
-								const value = values[0];
-								if (value) setType(value as EventType);
+								const value = EventTypes.find(
+									(eventType) => eventType === values[0],
+								);
+								if (value) setType(value);
 							}}
 							className="w-full"
 						>
@@ -334,7 +337,7 @@ export function EventPromptForm({
 					</Button>
 					<Button
 						type="submit"
-						className="flex-[2] md:flex-none"
+						className="flex-2 md:flex-none"
 						disabled={isReadingEventsPrompt || !prompt.trim()}
 					>
 						{isReadingEventsPrompt ? "Reading…" : "Preview events"}

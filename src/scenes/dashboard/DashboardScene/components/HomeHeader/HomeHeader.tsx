@@ -20,7 +20,7 @@ export const HomeHeader = ({
 				alt=""
 				width={36}
 				height={36}
-				className="size-9 rounded-[10px] md:hidden"
+				className="size-9 rounded-lg md:hidden"
 			/>
 			<div className="min-w-0 flex-1">
 				<p className="text-[13px] text-muted-foreground">
@@ -35,7 +35,7 @@ export const HomeHeader = ({
 					type="button"
 					aria-label="My profile"
 					onClick={onOpenProfile}
-					className="flex size-11 shrink-0 items-center justify-center rounded-full bg-input text-[15px] font-bold text-foreground md:hidden"
+					className="flex size-11 shrink-0 items-center justify-center rounded-full bg-muted text-[15px] font-bold text-foreground md:hidden"
 				>
 					{initials}
 				</button>
@@ -44,7 +44,7 @@ export const HomeHeader = ({
 				<Link
 					href={routes.settings.account()}
 					aria-label="My account"
-					className="flex size-11 shrink-0 items-center justify-center rounded-full bg-input text-[15px] font-bold text-foreground md:hidden"
+					className="flex size-11 shrink-0 items-center justify-center rounded-full bg-muted text-[15px] font-bold text-foreground md:hidden"
 				>
 					{initials}
 				</Link>

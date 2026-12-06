@@ -64,7 +64,7 @@ export const EventDetailsFields = () => {
 												<Button
 													type="button"
 													variant="outline"
-													className="w-full justify-between font-normal"
+													className="w-full justify-between text-base font-normal md:text-sm dark:bg-background [&_svg]:text-muted-foreground"
 												/>
 											}
 										>

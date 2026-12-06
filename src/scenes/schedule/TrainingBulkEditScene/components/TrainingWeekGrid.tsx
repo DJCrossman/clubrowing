@@ -21,6 +21,62 @@ import {
 	useTrainingRowColumns,
 } from "./useTrainingRowColumns";
 
+// macOS hides overlay scrollbars until something moves, which leaves the grid
+// looking like it simply ends at the last visible column. Painting the
+// scrollbar opts out of that and keeps it on screen.
+const GRID_SCROLLBARS = cn(
+	"[&::-webkit-scrollbar]:h-2.5 [&::-webkit-scrollbar]:w-2.5",
+	"[&::-webkit-scrollbar-track]:bg-transparent",
+	"[&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-muted-foreground/40",
+	"[&::-webkit-scrollbar-thumb:hover]:bg-muted-foreground/70",
+	"[&::-webkit-scrollbar-corner]:bg-transparent",
+	"[scrollbar-color:var(--color-muted-foreground)_transparent]",
+);
+
+// rdg's stylesheet sits in a later cascade layer than Tailwind's utilities.
+// It sets the header row's bold on the row itself, so the header text is styled
+// on the cells, which only inherit it; dropping its column borders, which the
+// cells set themselves, takes `!`.
+const GRID_CELLS = cn(
+	"[&_.rdg-header-row>.rdg-cell]:text-xs",
+	"[&_.rdg-header-row>.rdg-cell]:font-semibold",
+	"[&_.rdg-header-row>.rdg-cell]:text-muted-foreground",
+	"[&_.rdg-cell]:border-e-0!",
+);
+
+const SCROLL_EDGE_TOLERANCE = 2;
+
+const ROW_HEIGHT = 52;
+
+const HEADER_ROW_HEIGHT = 40;
+
+// Matches the painted scrollbar's 2.5 (10px) track.
+const GRID_SCROLLBAR_SIZE = 10;
+
+// react-data-grid paints its rows with light-dark(), which Next compiles through
+// Lightning CSS into a --lightningcss-* polyfill. rdg sets color-scheme from a
+// variable, so those helper vars are never defined, the declaration is invalid
+// and the row background drops to transparent — which lets scrolled columns show
+// straight through the frozen ones. Pointing rdg at the app's own tokens skips
+// the polyfill and gives the frozen columns something opaque to sit on.
+// These are the raw theme tokens, not the `--color-*` aliases: `@theme inline`
+// folds those into utility classes and never emits them as custom properties, so
+// referencing them here would be just as invalid as the polyfill we're replacing.
+const GRID_THEME: React.CSSProperties & Record<`--${string}`, string> = {
+	"--rdg-background-color": "var(--card)",
+	"--rdg-header-background-color": "var(--card)",
+	"--rdg-row-hover-background-color": "var(--muted)",
+	"--rdg-row-selected-background-color": "var(--accent)",
+	"--rdg-row-selected-hover-background-color": "var(--accent)",
+	"--rdg-color": "var(--foreground)",
+	"--rdg-border-color": "var(--border)",
+	"--rdg-summary-border-color": "var(--border)",
+	"--rdg-cell-frozen-box-shadow": "inset -1px 0 0 var(--border)",
+	"--rdg-selection-color": "var(--ring)",
+	accentColor: "var(--primary)",
+	border: "none",
+};
+
 interface TrainingWeekGridProps {
 	rows: BulkRow[];
 	rowErrors: Record<string, z.ZodError>;
@@ -192,7 +248,9 @@ export const TrainingWeekGrid = ({
 							}}
 							onFill={({ columnKey, sourceRow, targetRow }) => ({
 								...targetRow,
-								[columnKey]: (sourceRow as Record<string, unknown>)[columnKey],
+								[columnKey]: Object.entries(sourceRow).find(
+									([key]) => key === columnKey,
+								)?.[1],
 							})}
 						/>
 						{/* Only the right edge gets a fade. A left one would sit on top
@@ -224,60 +282,4 @@ export const TrainingWeekGrid = ({
 			</section>
 		</div>
 	);
-};
-
-// macOS hides overlay scrollbars until something moves, which leaves the grid
-// looking like it simply ends at the last visible column. Painting the
-// scrollbar opts out of that and keeps it on screen.
-const GRID_SCROLLBARS = cn(
-	"[&::-webkit-scrollbar]:h-2.5 [&::-webkit-scrollbar]:w-2.5",
-	"[&::-webkit-scrollbar-track]:bg-transparent",
-	"[&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-muted-foreground/40",
-	"[&::-webkit-scrollbar-thumb:hover]:bg-muted-foreground/70",
-	"[&::-webkit-scrollbar-corner]:bg-transparent",
-	"[scrollbar-color:var(--color-muted-foreground)_transparent]",
-);
-
-// rdg's stylesheet sits in a later cascade layer than Tailwind's utilities.
-// It sets the header row's bold on the row itself, so the header text is styled
-// on the cells, which only inherit it; dropping its column borders, which the
-// cells set themselves, takes `!`.
-const GRID_CELLS = cn(
-	"[&_.rdg-header-row>.rdg-cell]:text-xs",
-	"[&_.rdg-header-row>.rdg-cell]:font-semibold",
-	"[&_.rdg-header-row>.rdg-cell]:text-muted-foreground",
-	"[&_.rdg-cell]:border-e-0!",
-);
-
-const SCROLL_EDGE_TOLERANCE = 2;
-
-const ROW_HEIGHT = 52;
-
-const HEADER_ROW_HEIGHT = 40;
-
-// Matches the painted scrollbar's 2.5 (10px) track.
-const GRID_SCROLLBAR_SIZE = 10;
-
-// react-data-grid paints its rows with light-dark(), which Next compiles through
-// Lightning CSS into a --lightningcss-* polyfill. rdg sets color-scheme from a
-// variable, so those helper vars are never defined, the declaration is invalid
-// and the row background drops to transparent — which lets scrolled columns show
-// straight through the frozen ones. Pointing rdg at the app's own tokens skips
-// the polyfill and gives the frozen columns something opaque to sit on.
-// These are the raw theme tokens, not the `--color-*` aliases: `@theme inline`
-// folds those into utility classes and never emits them as custom properties, so
-// referencing them here would be just as invalid as the polyfill we're replacing.
-const GRID_THEME: React.CSSProperties & Record<`--${string}`, string> = {
-	"--rdg-background-color": "var(--card)",
-	"--rdg-header-background-color": "var(--card)",
-	"--rdg-row-hover-background-color": "var(--muted)",
-	"--rdg-row-selected-background-color": "var(--accent)",
-	"--rdg-row-selected-hover-background-color": "var(--accent)",
-	"--rdg-color": "var(--foreground)",
-	"--rdg-border-color": "var(--border)",
-	"--rdg-summary-border-color": "var(--border)",
-	"--rdg-cell-frozen-box-shadow": "inset -1px 0 0 var(--border)",
-	"--rdg-selection-color": "var(--ring)",
-	accentColor: "var(--primary)",
-	border: "none",
 };

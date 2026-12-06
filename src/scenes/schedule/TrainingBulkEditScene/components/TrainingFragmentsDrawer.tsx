@@ -55,7 +55,7 @@ export const TrainingFragmentsDrawer = ({
 	return (
 		<Drawer open onOpenChange={(open) => !open && onClose()} direction="right">
 			<DrawerContent>
-				<DrawerHeader className="flex flex-row items-center justify-between border-b">
+				<DrawerHeader className="flex flex-row items-center justify-between border-b pl-5 md:pl-6">
 					<div>
 						<DrawerTitle>Edit intervals</DrawerTitle>
 						{row.title && <DrawerDescription>{row.title}</DrawerDescription>}
@@ -79,6 +79,7 @@ export const TrainingFragmentsDrawer = ({
 										<Button
 											type="button"
 											variant="outline"
+											className="md:h-control-sm md:px-3"
 											disabled={isReadingWorkoutDescription}
 											onClick={() => readDescription(description)}
 										>
@@ -105,7 +106,7 @@ export const TrainingFragmentsDrawer = ({
 							</Button>
 							<Button
 								type="submit"
-								className="flex-[2] md:flex-none"
+								className="flex-2 md:flex-none"
 								disabled={isReadingWorkoutDescription}
 							>
 								Save

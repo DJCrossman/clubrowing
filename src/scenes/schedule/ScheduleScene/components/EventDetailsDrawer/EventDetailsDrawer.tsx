@@ -100,7 +100,7 @@ export const EventDetailsDrawer = ({
 	return (
 		<Drawer open onOpenChange={(open) => !open && onClose()} direction="right">
 			<DrawerContent>
-				<DrawerHeader className="flex flex-row items-center justify-between gap-3 border-b">
+				<DrawerHeader className="flex flex-row items-center justify-between gap-3 border-b pl-5 md:pl-6">
 					<div className="flex min-w-0 items-center gap-3">
 						<DrawerTitle className="truncate text-xl font-bold tracking-[-0.3px]">
 							{event.title}
@@ -110,11 +110,11 @@ export const EventDetailsDrawer = ({
 					<div className="flex shrink-0 items-center gap-2">
 						<Button
 							variant="outline"
-							size="sm"
+							className="max-md:size-control max-md:has-[>svg]:px-0 md:h-control-sm md:gap-1.5 md:has-[>svg]:px-2.5"
 							onClick={() => onSharingChange(true)}
 						>
-							<IconShare3 />
-							Share to chat
+							<IconShare3 className="max-md:size-5" />
+							<span className="max-md:sr-only">Share to chat</span>
 						</Button>
 						<DrawerCloseButton />
 					</div>
@@ -134,7 +134,7 @@ export const EventDetailsDrawer = ({
 							<Button
 								type="button"
 								variant="outline"
-								size="sm"
+								className="md:h-control-sm md:gap-1.5 md:has-[>svg]:px-2.5"
 								onClick={() => {
 									setNotify(true);
 									setIsConfirmingDelete(true);
@@ -193,7 +193,7 @@ export const EventDetailsDrawer = ({
 									<Button
 										type="button"
 										variant="ghost"
-										size="sm"
+										className="md:h-control-sm md:gap-1.5 md:has-[>svg]:px-2.5"
 										onClick={() => {
 											setNotify(true);
 											setEditing("details");
@@ -284,8 +284,7 @@ export const EventDetailsDrawer = ({
 											<Button
 												type="button"
 												variant="outline"
-												size="sm"
-												className="ml-auto"
+												className="ml-auto md:h-control-sm md:gap-1.5 md:has-[>svg]:px-2.5"
 												onClick={() => setEditing("workout")}
 											>
 												{workout && <IconPencil />}

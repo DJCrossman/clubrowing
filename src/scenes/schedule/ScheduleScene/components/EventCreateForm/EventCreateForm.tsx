@@ -155,7 +155,7 @@ export function EventCreateForm({
 						<Button
 							key="next"
 							type="button"
-							className="flex-[2] md:flex-none"
+							className="flex-2 md:flex-none"
 							onClick={async () => {
 								if (await form.trigger([...EVENT_FIELDS])) {
 									setStep("workout");
@@ -172,7 +172,7 @@ export function EventCreateForm({
 							className={
 								step === "workout"
 									? "flex-1 md:flex-none"
-									: "flex-[2] md:flex-none"
+									: "flex-2 md:flex-none"
 							}
 							onClick={() => form.setValue("hasWorkout", true)}
 							disabled={

@@ -75,7 +75,7 @@ const LatestMessages = ({
 							initials={message.author.initials}
 							name={message.author.name}
 							size="sm"
-							className="size-7"
+							className="size-7 rounded-full"
 						/>
 						<span className="flex min-w-0 flex-1 flex-col">
 							<span className="flex items-baseline gap-2">

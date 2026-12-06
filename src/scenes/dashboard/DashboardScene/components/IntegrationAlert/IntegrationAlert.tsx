@@ -48,9 +48,7 @@ export const IntegrationAlert = ({ className }: { className?: string }) => {
 			: `${missing.slice(0, -1).join(", ")}, and ${missing[missing.length - 1]}`;
 
 	return (
-		<Alert
-			className={cn("relative p-3.5 pr-12 pb-2.5 md:p-4 md:pr-13", className)}
-		>
+		<Alert className={cn("relative p-3.5 pr-13 pb-2.5 md:p-4", className)}>
 			<AlertIcon>
 				<Plug />
 			</AlertIcon>

@@ -66,7 +66,7 @@ export function DataTablePagination<TData>({
 				</Button>
 				<Button
 					variant="outline"
-					className="size-8"
+					className="size-control md:size-control-sm"
 					size="icon"
 					onClick={() => table.previousPage()}
 					disabled={!table.getCanPreviousPage()}
@@ -76,7 +76,7 @@ export function DataTablePagination<TData>({
 				</Button>
 				<Button
 					variant="outline"
-					className="size-8"
+					className="size-control md:size-control-sm"
 					size="icon"
 					onClick={() => table.nextPage()}
 					disabled={!table.getCanNextPage()}
