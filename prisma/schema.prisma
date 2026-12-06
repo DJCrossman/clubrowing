@@ -57,6 +57,7 @@ model athlete {
   notificationPreferences notification_preference[]
   ergs            erg[]
   ergLogEntries   erg_log_entry[]
+  groupMembers    group_member[]
   createdAt       DateTime         @default(now())
   updatedAt       DateTime         @updatedAt
 }
@@ -410,6 +411,7 @@ model group {
   id        String          @id @default(dbgenerated("generate_id('grp_'::text)"))
   name      String
   programs  group_program[]
+  members   group_member[]
   createdAt DateTime        @default(now())
   updatedAt DateTime        @updatedAt
 }
@@ -422,6 +424,17 @@ model group_program {
   program   program @relation(fields: [programId], references: [id], onDelete: Cascade)
 
   @@unique([groupId, programId])
+}
+
+model group_member {
+  id        String   @id @default(dbgenerated("generate_id('grp_mem_'::text)"))
+  groupId   String
+  athleteId String
+  createdAt DateTime @default(now())
+  group     group    @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  athlete   athlete  @relation(fields: [athleteId], references: [id], onDelete: Cascade)
+
+  @@unique([groupId, athleteId])
 }
 
 // ── Chat ──────────────────────────────────────────────────────────────────────

@@ -83,4 +83,16 @@ describe("mapToAthleteWithGroups", () => {
 	it("has no groups when no rule matches", () => {
 		expect(mapToAthleteWithGroups(row, []).groups).toEqual([]);
 	});
+
+	it("includes the groups the athlete was added to by hand", () => {
+		expect(
+			mapToAthleteWithGroups(row, [
+				{
+					groupId: "grp_coaches",
+					athleteId: "ath_ann",
+					group: { name: "Coaches" },
+				},
+			]).groups,
+		).toEqual([{ id: "grp_coaches", name: "Coaches" }]);
+	});
 });

@@ -65,8 +65,10 @@ import { updateErgProcedure } from "@/trpc/ergs/commands/update-erg.procedure";
 import { getErgByIdProcedure } from "@/trpc/ergs/queries/get-erg-by-id.procedure";
 import { getErgsProcedure } from "@/trpc/ergs/queries/get-ergs.procedure";
 import { submitProcedure } from "@/trpc/feedback/commands/submit.procedure";
+import { addGroupMembersProcedure } from "@/trpc/groups/commands/add-group-members.procedure";
 import { createGroupProcedure } from "@/trpc/groups/commands/create-group.procedure";
 import { deleteGroupProcedure } from "@/trpc/groups/commands/delete-group.procedure";
+import { removeGroupMemberProcedure } from "@/trpc/groups/commands/remove-group-member.procedure";
 import { updateGroupProcedure } from "@/trpc/groups/commands/update-group.procedure";
 import { getGroupByIdProcedure } from "@/trpc/groups/queries/get-group-by-id.procedure";
 import { getGroupsProcedure } from "@/trpc/groups/queries/get-groups.procedure";
@@ -122,6 +124,8 @@ export const appRouter = router({
 		createGroup: createGroupProcedure,
 		updateGroup: updateGroupProcedure,
 		deleteGroup: deleteGroupProcedure,
+		addGroupMembers: addGroupMembersProcedure,
+		removeGroupMember: removeGroupMemberProcedure,
 	}),
 	members: router({
 		getMembers: getMembersProcedure,

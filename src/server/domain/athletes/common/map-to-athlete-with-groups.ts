@@ -7,6 +7,10 @@ import { type AthleteRow, mapToAthleteDto } from "./map-to-athlete-dto";
 export function mapToAthleteWithGroups(row: AthleteRow, rules: GroupRule[]) {
 	return {
 		...mapToAthleteDto(row),
-		groups: resolveAthleteGroups({ memberships: row.memberships, rules }),
+		groups: resolveAthleteGroups({
+			athleteId: row.id,
+			memberships: row.memberships,
+			rules,
+		}),
 	};
 }

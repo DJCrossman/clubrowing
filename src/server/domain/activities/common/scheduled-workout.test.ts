@@ -34,6 +34,7 @@ type LoggedActivity = {
 type FakeSchedule = {
 	events: ScheduledEvent[];
 	athleteGroupIds?: string[];
+	handAddedGroupIds?: string[];
 	activities?: LoggedActivity[];
 };
 
@@ -135,6 +136,27 @@ describe("findScheduledWorkoutForActivity", () => {
 				},
 			],
 			athleteGroupIds: ["grp_masters"],
+		});
+
+		const workoutId = await findScheduledWorkoutForActivity({
+			db,
+			athleteId: "ath_1",
+			activity: { type: "erg", startDate: startAt },
+		});
+
+		expect(workoutId).toBe("work_1");
+	});
+
+	it("links an event for a group the athlete was added to by hand", async () => {
+		const db = createDb({
+			events: [
+				{
+					...clubErgEvent,
+					audience: "groups",
+					groups: [{ groupId: "grp_masters" }],
+				},
+			],
+			handAddedGroupIds: ["grp_masters"],
 		});
 
 		const workoutId = await findScheduledWorkoutForActivity({
@@ -318,6 +340,7 @@ function createTransactionDb(schedule: FakeSchedule) {
 function createTx({
 	events,
 	athleteGroupIds = [],
+	handAddedGroupIds = [],
 	activities = [],
 }: FakeSchedule) {
 	return {
@@ -381,6 +404,11 @@ function createTx({
 		group_program: {
 			findMany: vi.fn(async () =>
 				athleteGroupIds.map((groupId) => ({ groupId, programId: "prog_1" })),
+			),
+		},
+		group_member: {
+			findMany: vi.fn(async () =>
+				handAddedGroupIds.map((groupId) => ({ groupId })),
 			),
 		},
 	};

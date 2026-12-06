@@ -4,6 +4,7 @@ import { isCoach, isProgramActive } from "./group-membership";
 
 export const groupInclude = {
 	programs: { include: { program: true } },
+	members: { select: { athleteId: true } },
 } as const;
 
 export type GroupRow = Prisma.groupGetPayload<{
@@ -29,8 +30,8 @@ export function mapToGroupMemberDto(
 	const activePrograms = athlete.memberships
 		.filter((m) => isProgramActive(m.program))
 		.map((m) => m.program);
-	const program =
-		activePrograms.find((p) => ruleProgramIds.has(p.id)) ?? activePrograms[0];
+	const ruleProgram = activePrograms.find((p) => ruleProgramIds.has(p.id));
+	const program = ruleProgram ?? activePrograms[0];
 
 	return {
 		id: athlete.id,
@@ -38,6 +39,7 @@ export function mapToGroupMemberDto(
 		initials:
 			`${firstName.charAt(0)}${athlete.lastName.charAt(0)}`.toUpperCase(),
 		program: program?.name ?? null,
+		isAddedByHand: !ruleProgram,
 		isCoach: isCoach(athlete),
 	};
 }

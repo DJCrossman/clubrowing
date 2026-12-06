@@ -170,6 +170,7 @@ function createContext(athletes: ReturnType<typeof createAthlete>[]) {
 		group_program: {
 			findMany: vi.fn(async () => RULES),
 		},
+		group_member: { findMany: vi.fn(async () => []) },
 	};
 	return { db } as unknown as Context;
 }

@@ -38,6 +38,11 @@ export const GroupListScene = ({
 }: IProps) => {
 	const router = useRouter();
 	const { isAdmin } = useCurrentUser();
+	const utils = trpcClient.useUtils();
+	const { data: athletes } = trpcClient.athletes.getAthletes.useQuery(
+		{ pageSize: 200 },
+		{ enabled: isAdmin && !!selectedGroup },
+	);
 	const createGroup = trpcClient.groups.createGroup.useMutation({
 		onSuccess: (group) => {
 			router.push(routes.groups.view(group.id));
@@ -53,6 +58,28 @@ export const GroupListScene = ({
 		onSuccess: () => {
 			router.push(routes.groups.list());
 			router.refresh();
+		},
+		onError: toastError,
+	});
+	const addGroupMembers = trpcClient.groups.addGroupMembers.useMutation({
+		onSuccess: async () => {
+			router.refresh();
+			await Promise.all([
+				utils.athletes.getAthletes.invalidate(),
+				utils.groups.getGroups.invalidate(),
+				utils.chat.getChannels.invalidate(),
+			]);
+		},
+		onError: toastError,
+	});
+	const removeGroupMember = trpcClient.groups.removeGroupMember.useMutation({
+		onSuccess: async () => {
+			router.refresh();
+			await Promise.all([
+				utils.athletes.getAthletes.invalidate(),
+				utils.groups.getGroups.invalidate(),
+				utils.chat.getChannels.invalidate(),
+			]);
 		},
 		onError: toastError,
 	});
@@ -157,12 +184,19 @@ export const GroupListScene = ({
 				isOpen={!!selectedGroup}
 				group={selectedGroup}
 				programs={programs}
+				athletes={athletes?.data ?? []}
 				canEdit={isAdmin}
 				onSubmit={async (data) => {
 					await updateGroup.mutateAsync(data);
 				}}
 				onDelete={async (id) => {
 					await deleteGroup.mutateAsync({ id });
+				}}
+				onAddMembers={async (input) => {
+					await addGroupMembers.mutateAsync(input);
+				}}
+				onRemoveMember={async (input) => {
+					await removeGroupMember.mutateAsync(input);
 				}}
 				onClose={() => router.push(routes.groups.list())}
 			/>

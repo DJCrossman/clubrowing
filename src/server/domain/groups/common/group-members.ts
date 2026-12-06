@@ -4,13 +4,14 @@ import {
 } from "@/domain/athletes/common/map-to-athlete-dto";
 import type { Context } from "@/domain/common/context";
 import {
+	type GroupRule,
 	resolveAthleteGroupIds,
 	resolveGroupMemberIds,
 } from "./group-membership";
 
 export type GroupsDb = Pick<
 	Context["db"],
-	"athlete" | "group" | "group_program" | "membership"
+	"athlete" | "group" | "group_member" | "group_program" | "membership"
 >;
 
 export async function getGroupMembers(
@@ -28,14 +29,21 @@ export async function getGroupMemberIds(
 	db: GroupsDb,
 	groupId: string,
 ): Promise<string[]> {
-	const rules = await db.group_program.findMany({
-		where: { groupId },
-		select: { programId: true },
-	});
+	const [rules, handAdded] = await Promise.all([
+		db.group_program.findMany({
+			where: { groupId },
+			select: { programId: true },
+		}),
+		db.group_member.findMany({
+			where: { groupId },
+			select: { athleteId: true },
+		}),
+	]);
 	const programIds = rules.map((rule) => rule.programId);
 	return resolveGroupMemberIds({
 		programIds,
 		memberships: await findRuleMemberships(db, programIds),
+		handAddedIds: handAdded.map((member) => member.athleteId),
 	});
 }
 
@@ -49,6 +57,12 @@ export async function getMemberIdsByGroup(
 				select: { groupId: true, programId: true },
 			})
 		: [];
+	const handAdded = groupIds.length
+		? await db.group_member.findMany({
+				where: { groupId: { in: groupIds } },
+				select: { groupId: true, athleteId: true },
+			})
+		: [];
 	const memberships = await findRuleMemberships(db, [
 		...new Set(rules.map((rule) => rule.programId)),
 	]);
@@ -60,6 +74,9 @@ export async function getMemberIdsByGroup(
 					.filter((rule) => rule.groupId === groupId)
 					.map((rule) => rule.programId),
 				memberships,
+				handAddedIds: handAdded
+					.filter((member) => member.groupId === groupId)
+					.map((member) => member.athleteId),
 			}),
 		]),
 	);
@@ -69,20 +86,30 @@ export async function getAthleteGroupIds(
 	db: GroupsDb,
 	athleteId: string,
 ): Promise<string[]> {
-	const memberships = await db.membership.findMany({
-		where: { athleteId },
-		select: {
-			programId: true,
-			program: { select: { startDate: true, endDate: true } },
-		},
-	});
+	const [memberships, handAdded] = await Promise.all([
+		db.membership.findMany({
+			where: { athleteId },
+			select: {
+				programId: true,
+				program: { select: { startDate: true, endDate: true } },
+			},
+		}),
+		db.group_member.findMany({
+			where: { athleteId },
+			select: { groupId: true },
+		}),
+	]);
 	const groupPrograms = memberships.length
 		? await db.group_program.findMany({
 				where: { programId: { in: memberships.map((m) => m.programId) } },
 				select: { groupId: true, programId: true },
 			})
 		: [];
-	return resolveAthleteGroupIds({ memberships, groupPrograms });
+	return resolveAthleteGroupIds({
+		memberships,
+		groupPrograms,
+		handAddedGroupIds: handAdded.map((member) => member.groupId),
+	});
 }
 
 export async function getAthleteGroups(db: GroupsDb, athleteId: string) {
@@ -94,14 +121,24 @@ export async function getAthleteGroups(db: GroupsDb, athleteId: string) {
 	});
 }
 
-export function findGroupRules(db: GroupsDb) {
-	return db.group_program.findMany({
-		select: {
-			groupId: true,
-			programId: true,
-			group: { select: { name: true } },
-		},
-	});
+export async function findGroupRules(db: GroupsDb): Promise<GroupRule[]> {
+	const [programRules, handAddedRules] = await Promise.all([
+		db.group_program.findMany({
+			select: {
+				groupId: true,
+				programId: true,
+				group: { select: { name: true } },
+			},
+		}),
+		db.group_member.findMany({
+			select: {
+				groupId: true,
+				athleteId: true,
+				group: { select: { name: true } },
+			},
+		}),
+	]);
+	return [...programRules, ...handAddedRules];
 }
 
 export async function findRuleMemberships(db: GroupsDb, programIds: string[]) {

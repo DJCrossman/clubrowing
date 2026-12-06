@@ -25,6 +25,7 @@ export async function getGroupsQuery(_input: undefined, ctx: ViewerContext) {
 			resolveGroupMemberIds({
 				programIds: row.programs.map((p) => p.programId),
 				memberships,
+				handAddedIds: row.members.map((member) => member.athleteId),
 			}).length,
 		),
 	);

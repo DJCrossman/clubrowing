@@ -15,31 +15,42 @@ import {
 	DrawerTitle,
 } from "@/components/ui/drawer";
 import { routes } from "@/lib/routes";
-import type { Group, Programs } from "@/lib/trpc/types";
-import type { UpdateGroup } from "@/schemas";
+import type { Athletes, Group, Programs } from "@/lib/trpc/types";
+import type {
+	AddGroupMembersInput,
+	RemoveGroupMemberInput,
+	UpdateGroup,
+} from "@/schemas";
 import { GroupForm } from "../GroupForm/GroupForm";
 import { GroupTile } from "../GroupTile/GroupTile";
 import { ProgramPopover } from "../ProgramHoverCard/ProgramPopover";
+import { AddGroupMembersPicker } from "./AddGroupMembersPicker";
 import { GroupMemberList } from "./GroupMemberList";
 
 interface GroupDetailsDrawerProps {
 	isOpen: boolean;
 	group: Group | null;
 	programs: Programs;
+	athletes: Athletes;
 	canEdit: boolean;
 	onClose: () => void;
 	onSubmit: (data: UpdateGroup) => Promise<void>;
 	onDelete: (id: string) => Promise<void>;
+	onAddMembers: (input: AddGroupMembersInput) => Promise<void>;
+	onRemoveMember: (input: RemoveGroupMemberInput) => Promise<void>;
 }
 
 export const GroupDetailsDrawer = ({
 	isOpen,
 	group,
 	programs,
+	athletes,
 	canEdit,
 	onClose,
 	onSubmit,
 	onDelete,
+	onAddMembers,
+	onRemoveMember,
 }: GroupDetailsDrawerProps) => {
 	const [isEditing, setIsEditing] = useState(false);
 	const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
@@ -52,6 +63,9 @@ export const GroupDetailsDrawer = ({
 	const includedPrograms = programs.filter((program) =>
 		group.programs.some(({ id }) => id === program.id),
 	);
+	const handAddedCount = group.members.filter(
+		(member) => member.isAddedByHand,
+	).length;
 
 	return (
 		<Drawer
@@ -133,7 +147,9 @@ export const GroupDetailsDrawer = ({
 										</div>
 									) : (
 										<span className="text-muted-foreground">
-											None selected, so the group has no members.
+											{group.members.length === 0 &&
+												"None selected, so the group has no members."}
+											{group.members.length > 0 && "None selected"}
 										</span>
 									)}
 								</DetailRow>
@@ -142,8 +158,33 @@ export const GroupDetailsDrawer = ({
 					</section>
 					{!isEditing && (
 						<section className="space-y-3">
-							<h3 className="text-sm font-semibold">Members</h3>
-							<GroupMemberList members={group.members} />
+							<div className="flex items-center gap-2">
+								<h3 className="text-sm font-semibold">Members</h3>
+								{handAddedCount > 0 && (
+									<span className="text-muted-foreground text-xs">
+										{handAddedCount} added by hand
+									</span>
+								)}
+								{canEdit && (
+									<AddGroupMembersPicker
+										athletes={athletes.filter(
+											(athlete) =>
+												!athlete.groups.some(({ id }) => id === group.id),
+										)}
+										onAdd={(athleteIds) =>
+											onAddMembers({ groupId: group.id, athleteIds })
+										}
+									/>
+								)}
+							</div>
+							<GroupMemberList
+								members={group.members}
+								groupName={group.name}
+								canRemove={canEdit}
+								onRemove={(athleteId) =>
+									onRemoveMember({ groupId: group.id, athleteId })
+								}
+							/>
 						</section>
 					)}
 				</div>

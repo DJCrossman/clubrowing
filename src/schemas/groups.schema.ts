@@ -32,3 +32,20 @@ export type GetGroupByIdInput = z.infer<typeof getGroupByIdInputSchema>;
 
 export const deleteGroupInputSchema = z.object({ id: z.string() });
 export type DeleteGroupInput = z.infer<typeof deleteGroupInputSchema>;
+
+export const addGroupMembersInputSchema = z.object({
+	groupId: z.string(),
+	athleteIds: z
+		.array(z.string())
+		.min(1)
+		.transform((ids) => [...new Set(ids)]),
+});
+export type AddGroupMembersInput = z.infer<typeof addGroupMembersInputSchema>;
+
+export const removeGroupMemberInputSchema = z.object({
+	groupId: z.string(),
+	athleteId: z.string(),
+});
+export type RemoveGroupMemberInput = z.infer<
+	typeof removeGroupMemberInputSchema
+>;

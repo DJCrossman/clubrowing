@@ -111,6 +111,7 @@ function createContext(events: EventRow[]) {
 	const db = {
 		event: { findMany: vi.fn(async () => events) },
 		membership: { findMany: vi.fn(async () => []) },
+		group_member: { findMany: vi.fn(async () => []) },
 		athlete: { findMany: vi.fn(async () => [{ id: "ath_me" }]) },
 	};
 	return {

@@ -11,11 +11,9 @@ export interface ProgramMembership {
 	program: ProgramWindow;
 }
 
-export interface GroupRule {
-	groupId: string;
-	programId: string;
-	group: { name: string };
-}
+export type GroupRule =
+	| { groupId: string; programId: string; group: { name: string } }
+	| { groupId: string; athleteId: string; group: { name: string } };
 
 export interface AthleteGroup {
 	id: string;
@@ -43,32 +41,37 @@ export function isProgramActive(
 export function resolveGroupMemberIds({
 	programIds,
 	memberships,
+	handAddedIds = [],
 	today = todayIsoDate(),
 }: {
 	programIds: string[];
 	memberships: ProgramMembership[];
+	handAddedIds?: string[];
 	today?: string;
 }): string[] {
 	const rulePrograms = new Set(programIds);
 	return [
-		...new Set(
-			memberships
+		...new Set([
+			...memberships
 				.filter(
 					(m) =>
 						rulePrograms.has(m.programId) && isProgramActive(m.program, today),
 				)
 				.map((m) => m.athleteId),
-		),
+			...handAddedIds,
+		]),
 	];
 }
 
 export function resolveAthleteGroupIds({
 	memberships,
 	groupPrograms,
+	handAddedGroupIds = [],
 	today = todayIsoDate(),
 }: {
 	memberships: Omit<ProgramMembership, "athleteId">[];
 	groupPrograms: { groupId: string; programId: string }[];
+	handAddedGroupIds?: string[];
 	today?: string;
 }): string[] {
 	const activeProgramIds = new Set(
@@ -77,25 +80,35 @@ export function resolveAthleteGroupIds({
 			.map((m) => m.programId),
 	);
 	return [
-		...new Set(
-			groupPrograms
+		...new Set([
+			...groupPrograms
 				.filter((rule) => activeProgramIds.has(rule.programId))
 				.map((rule) => rule.groupId),
-		),
+			...handAddedGroupIds,
+		]),
 	];
 }
 
 export function resolveAthleteGroups({
+	athleteId,
 	memberships,
 	rules,
 	today = todayIsoDate(),
 }: {
+	athleteId?: string;
 	memberships: Omit<ProgramMembership, "athleteId">[];
 	rules: GroupRule[];
 	today?: string;
 }): AthleteGroup[] {
 	const groupIds = new Set(
-		resolveAthleteGroupIds({ memberships, groupPrograms: rules, today }),
+		resolveAthleteGroupIds({
+			memberships,
+			groupPrograms: rules.filter((rule) => "programId" in rule),
+			handAddedGroupIds: rules
+				.filter((rule) => "athleteId" in rule && rule.athleteId === athleteId)
+				.map((rule) => rule.groupId),
+			today,
+		}),
 	);
 	const groups = new Map<string, AthleteGroup>();
 	for (const rule of rules) {

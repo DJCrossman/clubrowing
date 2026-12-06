@@ -86,6 +86,39 @@ describe("resolveGroupMemberIds", () => {
 			}),
 		).toEqual([]);
 	});
+
+	it("adds the athletes added by hand after the RCA members", () => {
+		const memberIds = resolveGroupMemberIds({
+			programIds: ["prog_masters"],
+			memberships: [membership("ath_ann", "prog_masters")],
+			handAddedIds: ["ath_cy"],
+			today: TODAY,
+		});
+
+		expect(memberIds).toEqual(["ath_ann", "ath_cy"]);
+	});
+
+	it("lists an athlete once when they are both an RCA member and added by hand", () => {
+		const memberIds = resolveGroupMemberIds({
+			programIds: ["prog_masters"],
+			memberships: [membership("ath_ann", "prog_masters")],
+			handAddedIds: ["ath_ann"],
+			today: TODAY,
+		});
+
+		expect(memberIds).toEqual(["ath_ann"]);
+	});
+
+	it("keeps athletes added by hand in a group with no programs", () => {
+		expect(
+			resolveGroupMemberIds({
+				programIds: [],
+				memberships: [],
+				handAddedIds: ["ath_cy"],
+				today: TODAY,
+			}),
+		).toEqual(["ath_cy"]);
+	});
 });
 
 describe("resolveAthleteGroupIds", () => {
@@ -117,6 +150,28 @@ describe("resolveAthleteGroupIds", () => {
 				today: TODAY,
 			}),
 		).toEqual([]);
+	});
+
+	it("joins the groups the athlete was added to by hand, without active memberships", () => {
+		expect(
+			resolveAthleteGroupIds({
+				memberships: [{ programId: "prog_masters", program: expired }],
+				groupPrograms,
+				handAddedGroupIds: ["grp_competitive"],
+				today: TODAY,
+			}),
+		).toEqual(["grp_competitive"]);
+	});
+
+	it("lists a group once when the athlete is in it through RCA and by hand", () => {
+		const groupIds = resolveAthleteGroupIds({
+			memberships: [{ programId: "prog_masters", program: current }],
+			groupPrograms,
+			handAddedGroupIds: ["grp_masters"],
+			today: TODAY,
+		});
+
+		expect(groupIds.sort()).toEqual(["grp_everyone", "grp_masters"]);
 	});
 });
 
@@ -169,6 +224,33 @@ describe("resolveAthleteGroups", () => {
 		});
 
 		expect(groups).toEqual([]);
+	});
+
+	it("names the groups the athlete was added to by hand, not someone else's", () => {
+		const groups = resolveAthleteGroups({
+			athleteId: "ath_ann",
+			memberships: [{ programId: "prog_masters", program: current }],
+			rules: [
+				...rules,
+				{
+					groupId: "grp_juniors",
+					athleteId: "ath_ann",
+					group: { name: "Juniors" },
+				},
+				{
+					groupId: "grp_coaches",
+					athleteId: "ath_bo",
+					group: { name: "Coaches" },
+				},
+			],
+			today: TODAY,
+		});
+
+		expect(groups).toEqual([
+			{ id: "grp_everyone", name: "Everyone" },
+			{ id: "grp_juniors", name: "Juniors" },
+			{ id: "grp_masters", name: "Masters" },
+		]);
 	});
 });
 
