@@ -73,7 +73,9 @@ export function DetailsStep({
 	return (
 		<div className="space-y-6">
 			<div className="space-y-2">
-				<h1 className="text-2xl font-semibold">Your details</h1>
+				<h1 className="text-2xl font-semibold tracking-[-0.4px]">
+					Your details
+				</h1>
 				<p className="text-muted-foreground md:text-sm">
 					Tell us a bit about yourself to finish creating your profile.
 				</p>
@@ -149,6 +151,7 @@ export function DetailsStep({
 								<FormControl>
 									<ToggleGroup
 										variant="outline"
+										aria-label="Gender"
 										value={field.value ? [field.value] : []}
 										onValueChange={(values) => {
 											const value = values[0];

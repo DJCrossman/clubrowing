@@ -71,7 +71,9 @@ export function RowingCanadaStep({
 					<ApplicationIcon id="rca" />
 				</div>
 				<div className="flex flex-wrap items-center gap-2">
-					<h1 className="text-2xl font-semibold">Rowing Canada</h1>
+					<h1 className="text-2xl font-semibold tracking-[-0.4px]">
+						Rowing Canada
+					</h1>
 					<Badge
 						variant="secondary"
 						className={cn(connected && "bg-success-tint text-success")}
@@ -92,7 +94,12 @@ export function RowingCanadaStep({
 			) : (
 				<div className="space-y-3">
 					<div className="space-y-2">
-						<Label htmlFor="rca-username">Username or Member Number</Label>
+						<Label
+							htmlFor="rca-username"
+							className="text-[13px] font-semibold text-subtle-foreground"
+						>
+							Username or Member Number
+						</Label>
 						<Input
 							id="rca-username"
 							type="text"
@@ -104,7 +111,12 @@ export function RowingCanadaStep({
 						/>
 					</div>
 					<div className="space-y-2">
-						<Label htmlFor="rca-password">Password</Label>
+						<Label
+							htmlFor="rca-password"
+							className="text-[13px] font-semibold text-subtle-foreground"
+						>
+							Password
+						</Label>
 						<Input
 							id="rca-password"
 							type="password"

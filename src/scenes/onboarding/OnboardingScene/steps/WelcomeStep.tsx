@@ -17,7 +17,9 @@ export function WelcomeStep({
 		return (
 			<div className="space-y-6">
 				<div className="space-y-2">
-					<h1 className="text-2xl font-semibold">Welcome to the club</h1>
+					<h1 className="text-2xl font-semibold tracking-[-0.4px]">
+						Welcome to the club
+					</h1>
 					<p className="text-muted-foreground md:text-sm">
 						You have admin access. Some features — like tracking your own
 						workouts and activities — need an athlete profile. You can set one
@@ -37,7 +39,9 @@ export function WelcomeStep({
 	return (
 		<div className="space-y-6">
 			<div className="space-y-2">
-				<h1 className="text-2xl font-semibold">Welcome to the club</h1>
+				<h1 className="text-2xl font-semibold tracking-[-0.4px]">
+					Welcome to the club
+				</h1>
 				<p className="text-muted-foreground md:text-sm">
 					Let's set up your athlete profile and connect your training apps. It
 					only takes a minute.

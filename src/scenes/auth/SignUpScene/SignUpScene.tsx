@@ -140,7 +140,7 @@ export const SignUpScene = ({
 				<div className="flex justify-center gap-2 md:justify-start">
 					<a
 						href={envVars.NEXT_PUBLIC_HOME_URL}
-						className="flex items-center gap-2 font-medium"
+						className="flex min-h-11 items-center gap-2 font-medium md:min-h-0"
 					>
 						<Image
 							src="/logo.png"
@@ -156,14 +156,21 @@ export const SignUpScene = ({
 						{phase === "code" && (
 							<div className="space-y-6">
 								<div className="space-y-2 text-center">
-									<h1 className="text-2xl font-bold">Sign Up</h1>
+									<h1 className="text-2xl font-bold tracking-[-0.4px]">
+										Sign Up
+									</h1>
 									<p className="text-sm text-muted-foreground">
 										Enter your signup code to create an account
 									</p>
 								</div>
 								<form onSubmit={handleVerifyCode} className="space-y-4">
 									<div className="space-y-2">
-										<Label htmlFor="signupCode">Signup Code</Label>
+										<Label
+											htmlFor="signupCode"
+											className="text-[13px] font-semibold text-subtle-foreground"
+										>
+											Signup Code
+										</Label>
 										<Input
 											id="signupCode"
 											type="text"
@@ -187,7 +194,7 @@ export const SignUpScene = ({
 									Don't have a signup code?{" "}
 									<a
 										href={envVars.NEXT_PUBLIC_HOME_URL}
-										className="underline hover:text-primary"
+										className="text-foreground underline underline-offset-3 hover:text-primary"
 									>
 										Contact Regina Rowing Club
 									</a>
@@ -198,7 +205,9 @@ export const SignUpScene = ({
 						{phase === "account" && (
 							<div className="space-y-6">
 								<div className="space-y-2 text-center">
-									<h1 className="text-2xl font-bold">Create Your Account</h1>
+									<h1 className="text-2xl font-bold tracking-[-0.4px]">
+										Create Your Account
+									</h1>
 									<p className="text-sm text-muted-foreground">
 										{invitationTicket
 											? "You've been invited to join Club Rowing"
@@ -208,7 +217,12 @@ export const SignUpScene = ({
 								<form onSubmit={handleCreateAccount} className="space-y-4">
 									<div className="grid grid-cols-2 gap-3">
 										<div className="space-y-2">
-											<Label htmlFor="firstName">First name</Label>
+											<Label
+												htmlFor="firstName"
+												className="text-[13px] font-semibold text-subtle-foreground"
+											>
+												First name
+											</Label>
 											<Input
 												id="firstName"
 												type="text"
@@ -220,7 +234,12 @@ export const SignUpScene = ({
 											/>
 										</div>
 										<div className="space-y-2">
-											<Label htmlFor="lastName">Last name</Label>
+											<Label
+												htmlFor="lastName"
+												className="text-[13px] font-semibold text-subtle-foreground"
+											>
+												Last name
+											</Label>
 											<Input
 												id="lastName"
 												type="text"
@@ -234,7 +253,12 @@ export const SignUpScene = ({
 									</div>
 									{!invitationTicket && (
 										<div className="space-y-2">
-											<Label htmlFor="email">Email</Label>
+											<Label
+												htmlFor="email"
+												className="text-[13px] font-semibold text-subtle-foreground"
+											>
+												Email
+											</Label>
 											<Input
 												id="email"
 												type="email"
@@ -248,7 +272,12 @@ export const SignUpScene = ({
 										</div>
 									)}
 									<div className="space-y-2">
-										<Label htmlFor="password">Password</Label>
+										<Label
+											htmlFor="password"
+											className="text-[13px] font-semibold text-subtle-foreground"
+										>
+											Password
+										</Label>
 										<Input
 											id="password"
 											type="password"
@@ -276,14 +305,21 @@ export const SignUpScene = ({
 						{phase === "verify" && (
 							<div className="space-y-6">
 								<div className="space-y-2 text-center">
-									<h1 className="text-2xl font-bold">Verify your email</h1>
+									<h1 className="text-2xl font-bold tracking-[-0.4px]">
+										Verify your email
+									</h1>
 									<p className="text-sm text-muted-foreground">
 										Enter the code we sent to {signUp?.emailAddress || email}
 									</p>
 								</div>
 								<form onSubmit={handleVerifyEmail} className="space-y-4">
 									<div className="space-y-2">
-										<Label htmlFor="emailCode">Verification code</Label>
+										<Label
+											htmlFor="emailCode"
+											className="text-[13px] font-semibold text-subtle-foreground"
+										>
+											Verification code
+										</Label>
 										<Input
 											id="emailCode"
 											type="text"
@@ -319,7 +355,7 @@ export const SignUpScene = ({
 					</div>
 				</div>
 			</div>
-			<div className="bg-muted relative hidden lg:block">
+			<div className="bg-muted relative hidden border-l lg:block">
 				<Image
 					src="/login.jpeg"
 					alt="Three rowers on the water"

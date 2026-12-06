@@ -6,7 +6,7 @@ export function RowingCanadaDescription() {
 				href="https://membership.rowingcanada.org/Account/Login"
 				target="_blank"
 				rel="noopener noreferrer"
-				className="underline hover:text-primary"
+				className="text-foreground underline underline-offset-3 hover:text-primary"
 			>
 				Rowing Canada membership
 			</a>{" "}

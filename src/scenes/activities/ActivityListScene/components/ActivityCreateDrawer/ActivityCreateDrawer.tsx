@@ -52,7 +52,7 @@ export const ActivityCreateDrawer = ({
 			dismissible={!isImageFullscreen}
 		>
 			<DrawerContent>
-				<DrawerHeader className="flex flex-row items-center justify-between border-b">
+				<DrawerHeader className="flex flex-row items-center justify-between border-b px-5 md:px-6">
 					<div>
 						<DrawerTitle>Add Activity</DrawerTitle>
 						<DrawerDescription>Create a new activity</DrawerDescription>

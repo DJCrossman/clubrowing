@@ -73,7 +73,9 @@ export function OAuthIntegrationStep({
 					<ApplicationIcon id={provider} />
 				</div>
 				<div className="flex flex-wrap items-center gap-2">
-					<h1 className="text-2xl font-semibold">{config.name}</h1>
+					<h1 className="text-2xl font-semibold tracking-[-0.4px]">
+						{config.name}
+					</h1>
 					<Badge
 						variant="secondary"
 						className={cn(connected && "bg-success-tint text-success")}

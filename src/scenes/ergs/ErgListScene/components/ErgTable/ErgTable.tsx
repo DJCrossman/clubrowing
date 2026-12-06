@@ -57,38 +57,52 @@ const columns: ColumnDef<Ergs[number]>[] = [
 		accessorKey: "ownership",
 		header: () => <div>Ownership</div>,
 		cell: ({ row }) => (
-			<>
+			<span className="text-subtle-foreground">
 				{row.original.ownership === "club" && "Club"}
 				{row.original.ownership === "personal" &&
 					`Personal · ${row.original.owner?.name}`}
-			</>
+			</span>
 		),
 		enableSorting: false,
 	},
 	{
 		accessorKey: "meters",
 		header: () => <div className="w-full">Total distance</div>,
-		cell: ({ row }) => formatDistance(row.original.meters),
+		cell: ({ row }) => (
+			<span className="text-subtle-foreground tabular-nums">
+				{formatDistance(row.original.meters)}
+			</span>
+		),
 		enableSorting: false,
 	},
 	{
 		accessorKey: "manufacturer",
 		header: () => <div>Manufacturer</div>,
 		cell: ({ row }) => (
-			<Badge variant="outline">{row.original.manufacturer.toUpperCase()}</Badge>
+			<Badge variant="outline" className="text-muted-foreground px-1.5">
+				{row.original.manufacturer.toUpperCase()}
+			</Badge>
 		),
 		enableSorting: true,
 	},
 	{
 		accessorKey: "serialNumber",
 		header: () => <div>Serial Number</div>,
-		cell: ({ row }) => row.original.serialNumber || "N/A",
+		cell: ({ row }) => (
+			<span className="text-subtle-foreground tabular-nums">
+				{row.original.serialNumber || "N/A"}
+			</span>
+		),
 		enableSorting: true,
 	},
 	{
 		accessorKey: "firmwareVersion",
 		header: () => <div>Firmware</div>,
-		cell: ({ row }) => row.original.firmwareVersion || "N/A",
+		cell: ({ row }) => (
+			<span className="text-subtle-foreground tabular-nums">
+				{row.original.firmwareVersion || "N/A"}
+			</span>
+		),
 		enableSorting: true,
 	},
 ];
@@ -169,7 +183,10 @@ export function ErgTable({
 												`Personal · ${erg.owner?.name}`}
 										</span>
 										<span className="flex min-w-0 items-center gap-1.5 text-[13px] text-muted-foreground tabular-nums">
-											<Badge variant="outline" className="shrink-0">
+											<Badge
+												variant="outline"
+												className="shrink-0 text-muted-foreground px-1.5"
+											>
 												{erg.manufacturer.toUpperCase()}
 											</Badge>
 											<span className="truncate">
@@ -198,28 +215,32 @@ export function ErgTable({
 									{headerGroup.headers.map((header) => {
 										return (
 											<TableHead key={header.id}>
-												{header.isPlaceholder ? null : header.column.getCanSort() ? (
-													<Button
-														variant="ghost"
-														size="sm"
-														onClick={() => header.column.toggleSorting()}
-														className="h-8 justify-start p-0 text-left text-xs font-semibold text-muted-foreground hover:bg-transparent"
-													>
-														{flexRender(
-															header.column.columnDef.header,
-															header.getContext(),
-														)}
-														{{
-															asc: <IconCaretUp className="ml-2 h-4 w-4" />,
-															desc: <IconCaretDown className="ml-2 h-4 w-4" />,
-														}[header.column.getIsSorted() as string] ?? null}
-													</Button>
-												) : (
+												{!header.isPlaceholder &&
+													header.column.getCanSort() && (
+														<Button
+															variant="ghost"
+															size="sm"
+															onClick={() => header.column.toggleSorting()}
+															className="h-control-sm justify-start p-0 text-left text-xs font-semibold text-muted-foreground hover:bg-transparent"
+														>
+															{flexRender(
+																header.column.columnDef.header,
+																header.getContext(),
+															)}
+															{header.column.getIsSorted() === "asc" && (
+																<IconCaretUp className="ml-2 h-4 w-4" />
+															)}
+															{header.column.getIsSorted() === "desc" && (
+																<IconCaretDown className="ml-2 h-4 w-4" />
+															)}
+														</Button>
+													)}
+												{!header.isPlaceholder &&
+													!header.column.getCanSort() &&
 													flexRender(
 														header.column.columnDef.header,
 														header.getContext(),
-													)
-												)}
+													)}
 											</TableHead>
 										);
 									})}
@@ -252,7 +273,7 @@ export function ErgTable({
 							)}
 						</TableBody>
 					</Table>
-					<div className="flex items-center justify-between px-4 md:border-t md:py-3">
+					<div className="flex items-center justify-between md:border-t md:px-4 md:py-3">
 						<div className="text-muted-foreground hidden flex-1 text-sm md:flex">
 							{data.totalCount} {data.totalCount === 1 ? "erg" : "ergs"}
 						</div>

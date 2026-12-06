@@ -68,7 +68,7 @@ export const AccountSettingsScene = () => {
 			</div>
 			<Card className="md:gap-5">
 				<CardHeader className="max-md:hidden">
-					<CardTitle className="text-[15px]">My Account</CardTitle>
+					<CardTitle className="text-[15px] leading-none">My Account</CardTitle>
 					<CardDescription className="text-[13px]">
 						Manage your personal information and preferences
 					</CardDescription>

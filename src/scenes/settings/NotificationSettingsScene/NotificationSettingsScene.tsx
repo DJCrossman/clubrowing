@@ -84,7 +84,9 @@ export const NotificationSettingsScene = () => {
 		<div className="flex w-full max-w-180 flex-col gap-5">
 			<Card className="gap-0 py-0 md:py-0">
 				<CardHeader className="pt-5 pb-1 max-md:hidden">
-					<CardTitle className="text-[15px]">Notifications</CardTitle>
+					<CardTitle className="text-[15px] leading-none">
+						Notifications
+					</CardTitle>
 					<CardDescription className="text-[13px]">
 						Choose what the club sends to this device.
 					</CardDescription>
@@ -131,7 +133,7 @@ export const NotificationSettingsScene = () => {
 						}
 					/>
 				</CardContent>
-				<CardFooter className="flex-wrap justify-between gap-4 border-t p-4 md:px-5">
+				<CardFooter className="flex-wrap justify-between gap-3 border-t p-4 [.border-t]:pt-4 md:gap-4 md:px-5">
 					<p className="text-[13px] text-muted-foreground max-md:hidden">
 						Sends a notification to every device where you've turned them on.
 					</p>

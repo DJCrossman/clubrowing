@@ -76,7 +76,7 @@ export function ActivityTable({
 
 	return (
 		<div className="w-full flex-col justify-start gap-6">
-			<div className="flex flex-col gap-3 px-4 pb-3 md:flex-row md:items-center md:justify-between md:p-4 lg:px-6">
+			<div className="flex flex-col gap-3 px-4 pb-5 md:flex-row md:items-center md:justify-between md:px-4 md:pt-0 md:pb-4 lg:px-6">
 				<div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-2">
 					<div className="flex shrink-0 flex-wrap gap-1.5 overflow-x-auto md:flex-nowrap md:gap-2">
 						{activityTypeOptions.map((option) => (
@@ -131,7 +131,7 @@ export function ActivityTable({
 			</div>
 			<div className="px-4 lg:px-6">
 				<div className="flex flex-col gap-4 md:gap-0 md:overflow-hidden md:rounded-xl md:border md:bg-card md:text-card-foreground">
-					<ul className="flex flex-col gap-4 md:hidden">
+					<ul className="flex flex-col gap-5 md:hidden">
 						{data.data.length === 0 && (
 							<li className="p-4 text-center text-sm text-muted-foreground">
 								No results.
@@ -159,7 +159,7 @@ export function ActivityTable({
 													>
 														{activity.type === "water" ? "H2O" : "ERG"}
 													</span>
-													<span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-1.5 gap-y-0.5">
+													<span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-1.5 gap-y-0.5 leading-tight">
 														<span className="max-w-full basis-full truncate text-[15px] font-semibold">
 															{activity.name}
 														</span>

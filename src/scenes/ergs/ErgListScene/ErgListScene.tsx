@@ -105,7 +105,6 @@ export const ErgListScene = ({
 							title="ERGs"
 							backHref={routes.more.home()}
 							backLabel="More"
-							description={`Total ERGs: ${ergs.totalCount}`}
 							className="pb-3"
 							actions={
 								isAdmin && (
@@ -119,7 +118,11 @@ export const ErgListScene = ({
 									</Button>
 								)
 							}
-						/>
+						>
+							<p className="text-[15px] font-medium text-subtle-foreground tabular-nums">
+								Total ERGs: {ergs.totalCount}
+							</p>
+						</MobilePageHeader>
 						<div className="flex items-center justify-between gap-3 px-4 pt-4 max-md:hidden lg:px-6">
 							<Heading as="h1">ERGs</Heading>
 							{isAdmin && (
@@ -129,7 +132,7 @@ export const ErgListScene = ({
 								</Button>
 							)}
 						</div>
-						<p className="px-4 pb-3 text-sm font-medium text-subtle-foreground tabular-nums max-md:hidden lg:px-6">
+						<p className="px-4 pt-3 pb-3 text-sm font-medium text-subtle-foreground tabular-nums max-md:hidden lg:px-6">
 							Total ERGs: {ergs.totalCount}
 						</p>
 						<div className="flex flex-col gap-4 md:gap-6">

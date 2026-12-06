@@ -560,6 +560,7 @@ export async function replaceWithDummyData(url: string) {
 						...athlete,
 						phone: `+1 306 555 01${String(index + 1).padStart(2, "0")}`,
 						role: index === 0 ? "admin" : "member",
+						concept2UserId: 800_000 + index,
 						dateOfBirth: new Date(athlete.dateOfBirth),
 						dateJoined: new Date(today.getTime() - (400 + index * 30) * DAY),
 					},

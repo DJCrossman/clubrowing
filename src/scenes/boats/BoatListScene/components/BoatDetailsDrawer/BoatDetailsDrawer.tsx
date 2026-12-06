@@ -71,12 +71,12 @@ export const BoatDetailsDrawer = ({
 			direction="right"
 		>
 			<DrawerContent>
-				<DrawerHeader className="flex flex-row flex-wrap items-center gap-3 max-md:border-b md:gap-x-4 md:gap-y-2 md:px-6 md:pb-0">
+				<DrawerHeader className="flex flex-row flex-wrap items-center gap-3 max-md:border-b max-md:px-5 md:gap-x-4 md:gap-y-2 md:px-6 md:pb-0">
 					<span className="flex-1 text-[13px] font-semibold tracking-wide text-muted-foreground uppercase max-md:hidden">
 						Boat
 					</span>
 					<div className="flex min-w-0 items-center gap-3 max-md:flex-1 md:order-last md:basis-full md:gap-4">
-						<span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-muted text-base font-bold text-foreground md:size-13 md:rounded-[14px] md:text-lg">
+						<span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-muted text-base font-bold text-foreground md:size-13 md:text-lg">
 							{formatSeatCode(boat)}
 						</span>
 						<div className="min-w-0">
@@ -115,7 +115,7 @@ export const BoatDetailsDrawer = ({
 							</DetailTiles>
 							<div className="space-y-3">
 								<SectionLabel>Recent activity</SectionLabel>
-								<div className="overflow-x-auto">
+								<div className="overflow-x-auto **:data-[slot=table-head]:h-8 **:data-[slot=table-cell]:h-11 **:data-[slot=table-head]:px-1 **:data-[slot=table-cell]:px-1 **:data-[slot=table-head]:first:pl-0 **:data-[slot=table-cell]:first:pl-0 **:data-[slot=table-head]:last:pr-0 **:data-[slot=table-cell]:last:pr-0">
 									<ActivityTable
 										data={activities}
 										showColumns={[

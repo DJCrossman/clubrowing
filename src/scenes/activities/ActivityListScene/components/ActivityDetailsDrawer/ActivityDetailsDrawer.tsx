@@ -129,8 +129,11 @@ export const ActivityDetailsDrawer = ({
 			dismissible={!isImageFullscreen && !isSharing}
 		>
 			<DrawerContent>
-				<DrawerHeader className="flex flex-row items-start justify-between gap-3 border-b">
-					<div className="flex min-w-0 flex-col gap-1.5">
+				<DrawerHeader className="flex flex-row flex-wrap items-start gap-3 max-md:border-b md:gap-x-4 md:gap-y-2 md:px-6 md:pb-0">
+					<span className="flex-1 text-[13px] font-semibold tracking-wide text-muted-foreground uppercase max-md:hidden">
+						Activity
+					</span>
+					<div className="flex min-w-0 flex-col gap-1.5 max-md:flex-1 md:order-last md:basis-full">
 						<div className="flex flex-wrap items-center gap-1.5">
 							<Badge
 								variant="secondary"
@@ -145,7 +148,7 @@ export const ActivityDetailsDrawer = ({
 							{conceptTwoData && <Badge variant="outline">Concept2</Badge>}
 							{activity.isStrava && <Badge variant="outline">Strava</Badge>}
 						</div>
-						<DrawerTitle className="truncate text-lg">
+						<DrawerTitle className="truncate text-xl font-bold tracking-tight md:text-[22px]">
 							{activity.name}
 						</DrawerTitle>
 						<DrawerDescription>
@@ -357,7 +360,7 @@ export const ActivityDetailsDrawer = ({
 					)}
 				</div>
 				{!isEditing && hasAthlete && activity.athlete.id === user.id && (
-					<DrawerFooter className="flex-row border-t md:justify-end">
+					<DrawerFooter className="flex-row border-t md:justify-end md:px-6">
 						<Button
 							variant="outline"
 							className="max-md:flex-1"

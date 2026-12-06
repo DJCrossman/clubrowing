@@ -21,12 +21,14 @@ export function DoneStep({
 	onFinish,
 }: DoneStepProps) {
 	return (
-		<div className="space-y-6 text-center">
+		<div className="space-y-4 text-center">
 			<div className="flex justify-center">
 				<CheckCircle2 className="h-12 w-12 text-primary" />
 			</div>
 			<div className="space-y-2">
-				<h1 className="text-2xl font-semibold">You're all set</h1>
+				<h1 className="text-2xl font-semibold tracking-[-0.4px]">
+					You're all set
+				</h1>
 				<p className="text-muted-foreground md:text-sm">
 					{isAdmin
 						? "Your profile is ready."

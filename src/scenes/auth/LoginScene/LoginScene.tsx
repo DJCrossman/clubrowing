@@ -32,7 +32,7 @@ export const LoginScene = () => {
 					</div>
 				</div>
 			</div>
-			<div className="bg-muted relative hidden lg:block">
+			<div className="bg-muted relative hidden border-l lg:block">
 				<Image
 					src="/login.jpeg"
 					alt="Three rowers on the water"

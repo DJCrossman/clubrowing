@@ -58,7 +58,9 @@ export function NotificationsStep({
 	return (
 		<div className="space-y-6">
 			<div className="space-y-2">
-				<h1 className="text-2xl font-semibold">Don't miss a launch</h1>
+				<h1 className="text-2xl font-semibold tracking-[-0.4px]">
+					Don't miss a launch
+				</h1>
 				<p className="text-muted-foreground md:text-sm">
 					Practices get moved for wind. Turn on notifications to hear about
 					changes, regatta updates and messages from your groups.
@@ -87,7 +89,7 @@ export function NotificationsStep({
 			</ul>
 
 			{isOn ? (
-				<p className="flex items-center gap-2 font-medium">
+				<p className="flex items-center gap-2 font-medium md:text-sm">
 					<CheckCircle2 className="size-5 text-primary" />
 					Notifications on
 				</p>

@@ -319,7 +319,7 @@ export function ActivityForm({
 
 							<div className="space-y-1">
 								<FormLabel>Distance</FormLabel>
-								<div className="rounded-md border bg-muted/50 px-3 py-2 text-sm">
+								<div className="flex h-control items-center rounded-lg border bg-muted/50 px-3 text-[15px] md:text-sm">
 									{previewDistance > 0 ? formatMeters(previewDistance) : "—"}
 								</div>
 							</div>
@@ -358,7 +358,7 @@ export function ActivityForm({
 														event.target.value = "";
 													}}
 													disabled={isUploading}
-													className="flex-1"
+													className="flex-1 pl-1.5 text-muted-foreground file:mr-2.5 file:h-8 file:rounded-sm file:bg-muted file:px-2.5 file:font-semibold file:text-foreground md:pl-1 md:file:h-7.5"
 												/>
 												{isUploading && (
 													<span className="text-sm text-muted-foreground">

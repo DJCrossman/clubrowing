@@ -18,10 +18,17 @@ export function useBoatBulkColumns(): readonly Column<
 >[] {
 	return useMemo(
 		() => [
-			{ key: "name", name: "Name", renderEditCell: textEditor, editable: true },
+			{
+				key: "name",
+				name: "Name",
+				minWidth: 150,
+				renderEditCell: textEditor,
+				editable: true,
+			},
 			{
 				key: "manufacturer",
 				name: "Manufacturer",
+				minWidth: 150,
 				renderEditCell: selectEditor<Partial<BulkCreateBoatRow>>(
 					[...ManufacturerTypes],
 					(option) =>
@@ -64,18 +71,21 @@ export function useBoatBulkColumns(): readonly Column<
 			{
 				key: "weightMin",
 				name: "Weight Min",
+				width: 104,
 				renderEditCell: textEditor,
 				editable: true,
 			},
 			{
 				key: "weightMax",
 				name: "Weight Max",
+				width: 104,
 				renderEditCell: textEditor,
 				editable: true,
 			},
 			{
 				key: "weightUnit",
 				name: "Weight Unit",
+				width: 116,
 				renderEditCell: selectEditor<Partial<BulkCreateBoatRow>>(
 					[...WeightUnitTypes],
 					(option) => option.charAt(0).toUpperCase() + option.slice(1),

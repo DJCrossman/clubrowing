@@ -36,9 +36,7 @@ export function SyncMenu({
 				render={
 					trigger ?? (
 						<Button
-							variant="outline"
-							size="sm"
-							className="rounded-l-none border-l-0 px-2"
+							className="rounded-l-none px-2"
 							aria-label="Sync activities"
 						>
 							<IconChevronDown />

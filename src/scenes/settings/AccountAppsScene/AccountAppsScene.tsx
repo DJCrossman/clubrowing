@@ -222,7 +222,7 @@ export const AccountAppsScene = ({
 	}
 
 	return (
-		<div className="space-y-6">
+		<div className="space-y-5">
 			<div className="max-md:hidden">
 				<h2 className="text-xl font-bold tracking-tight">
 					Connected Applications
@@ -239,12 +239,12 @@ export const AccountAppsScene = ({
 						!isConnected && app.authType === "credentials";
 					return (
 						<Card key={app.id} className="max-md:gap-4 max-md:py-4">
-							<CardHeader className="max-md:px-4">
+							<CardHeader className="gap-0 max-md:px-4">
 								<div className="flex items-start justify-between">
 									<div className="flex items-center gap-4">
 										<ApplicationIcon id={app.id} />
 										<div>
-											<CardTitle className="text-lg md:text-[15px]">
+											<CardTitle className="text-lg leading-none md:text-[15px]">
 												{app.name}
 											</CardTitle>
 											<Badge
@@ -426,8 +426,13 @@ const CredentialsForm = ({
 			}}
 			className="space-y-3"
 		>
-			<div className="space-y-2">
-				<Label htmlFor={inputId}>Username or Member Number</Label>
+			<div className="space-y-1.5">
+				<Label
+					htmlFor={inputId}
+					className="text-[13px] font-semibold text-subtle-foreground"
+				>
+					Username or Member Number
+				</Label>
 				<Input
 					id={inputId}
 					type="text"
@@ -438,8 +443,13 @@ const CredentialsForm = ({
 					disabled={isConnecting}
 				/>
 			</div>
-			<div className="space-y-2">
-				<Label htmlFor={passwordId}>Password</Label>
+			<div className="space-y-1.5">
+				<Label
+					htmlFor={passwordId}
+					className="text-[13px] font-semibold text-subtle-foreground"
+				>
+					Password
+				</Label>
 				<Input
 					id={passwordId}
 					type="password"

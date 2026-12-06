@@ -92,4 +92,11 @@ export function MobileTabBar() {
 	);
 }
 
-const MORE_PATHS = ["/more", "/boats", "/members", "/groups", "/settings"];
+const MORE_PATHS = [
+	"/more",
+	"/boats",
+	"/ergs",
+	"/members",
+	"/groups",
+	"/settings",
+];

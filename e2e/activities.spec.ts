@@ -154,6 +154,7 @@ test(
 	{ tag: "@desktop" },
 	async ({ page }) => {
 		const picked = `Synced pick ${Date.now()}`;
+		const name = `Concept2 edit ${Date.now()}`;
 		await signInAs(page, "admin");
 		await scheduleErgSession({
 			page,
@@ -161,11 +162,12 @@ test(
 			startAt: new Date("2016-03-05T14:00:00.000Z"),
 		});
 		await signInAs(page, "member");
+		await syncConcept2Result({ page, name });
 		// Before the session, so the picker lists it by its date.
 		await page.clock.setFixedTime(new Date("2016-03-01T00:00:00.000Z"));
 		await page.goto("/activities");
-		await page.getByRole("link", { name: /4 x 500m/ }).click();
-		const details = page.getByRole("dialog", { name: "4 x 500m" });
+		await page.getByRole("link", { name }).click();
+		const details = page.getByRole("dialog", { name });
 		const edit = details.getByRole("button", { name: "Edit", exact: true });
 		await edit.click();
 
@@ -182,7 +184,7 @@ test(
 					data: {
 						id,
 						type: "water",
-						name: "4 x 500m",
+						name,
 						startDate: "2026-11-07T13:00:00.000Z",
 						timezone: "America/Regina",
 						workoutType: "distance",
@@ -843,4 +845,77 @@ async function scheduleErgSession({
 	});
 	expect(created.ok()).toBe(true);
 	return (await created.json()).result.data.workout.id;
+}
+
+async function syncConcept2Result({
+	page,
+	name,
+}: {
+	page: Page;
+	name: string;
+}): Promise<string> {
+	const resultId = Date.now();
+	const startDate = new Date(Date.now() - 2 * DAY);
+	const sqlDate = startDate.toISOString().replace("T", " ").slice(0, 19);
+	const synced = await page.request.post("/api/v1/concept2/webhook", {
+		data: {
+			type: "result-added",
+			result: {
+				id: resultId,
+				// The member's Concept2 user id in scripts/lib/dummy-data.ts.
+				user_id: 800_001,
+				date: sqlDate,
+				timezone: "America/Regina",
+				date_utc: sqlDate,
+				distance: 2000,
+				type: "rower",
+				time: 3840,
+				time_formatted: "6:24.0",
+				workout_type: "FixedDistanceInterval",
+				source: "ErgData",
+				weight_class: "H",
+				verified: true,
+				ranked: false,
+				stroke_rate: 30,
+				metadata: { data: { serial_number: "DUMMY-0002" } },
+			},
+		},
+	});
+	expect(synced.ok()).toBe(true);
+
+	let id = "";
+	await expect
+		.poll(async () => {
+			const response = await page.request.get(
+				`/api/v1/trpc/activities.getActivities?input=${encodeURIComponent(JSON.stringify({ type: "erg", pageSize: 200 }))}`,
+			);
+			const activities: {
+				id: string;
+				conceptTwoData: { id: number } | null;
+			}[] = (await response.json()).result.data.data;
+			id =
+				activities.find((activity) => activity.conceptTwoData?.id === resultId)
+					?.id ?? "";
+			return id;
+		})
+		.not.toBe("");
+
+	const renamed = await page.request.post(
+		"/api/v1/trpc/activities.updateActivity",
+		{
+			data: {
+				id,
+				type: "erg",
+				name,
+				startDate: startDate.toISOString(),
+				timezone: "America/Regina",
+				workoutType: "distance",
+				elapsedTime: 384_000,
+				distance: 2000,
+				athleteId: "ath_unused",
+			},
+		},
+	);
+	expect(renamed.ok()).toBe(true);
+	return id;
 }

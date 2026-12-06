@@ -79,7 +79,7 @@ const columns: ColumnDef<Boat>[] = [
 		accessorKey: "seats",
 		header: "Seats",
 		cell: ({ row }) => (
-			<div className="flex items-center gap-2">
+			<div className="flex items-center gap-2 text-subtle-foreground">
 				<span className="inline-flex h-6 min-w-7.5 items-center justify-center rounded-md bg-muted px-1.5 text-xs font-bold text-foreground">
 					{formatSeatCode(row.original)}
 				</span>
@@ -92,15 +92,22 @@ const columns: ColumnDef<Boat>[] = [
 	{
 		accessorKey: "rigging",
 		header: "Rigging",
-		cell: ({ row }) =>
-			row.original.rigging.charAt(0).toUpperCase() +
-			row.original.rigging.slice(1),
+		cell: ({ row }) => (
+			<span className="text-subtle-foreground">
+				{row.original.rigging.charAt(0).toUpperCase() +
+					row.original.rigging.slice(1)}
+			</span>
+		),
 		enableSorting: true,
 	},
 	{
 		accessorKey: "meters",
 		header: () => <div className="w-full">Meters</div>,
-		cell: ({ row }) => formatMeters(row.original.meters),
+		cell: ({ row }) => (
+			<span className="text-subtle-foreground">
+				{formatMeters(row.original.meters)}
+			</span>
+		),
 		enableSorting: false,
 	},
 	{
@@ -176,7 +183,7 @@ export function BoatTable({
 						})
 					}
 				>
-					<SelectTrigger className="flex w-fit" size="sm" id="view-selector">
+					<SelectTrigger className="flex w-fit" id="view-selector">
 						<SelectValue placeholder="Select a view" />
 					</SelectTrigger>
 					<SelectContent>
@@ -283,7 +290,7 @@ export function BoatTable({
 							)}
 						</TableBody>
 					</Table>
-					<div className="flex items-center justify-between px-4 md:border-t md:py-3">
+					<div className="flex items-center justify-between md:border-t md:px-4 md:py-3">
 						<div className="text-muted-foreground hidden flex-1 text-sm md:flex">
 							{data.totalCount} boats.
 						</div>

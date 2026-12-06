@@ -99,7 +99,6 @@ export const ActivityStrokesChart = ({
 							if (value) setMetric(value);
 						}}
 						variant="outline"
-						size="sm"
 						aria-label="Stroke metric"
 					>
 						{METRICS.filter(
@@ -132,6 +131,7 @@ export const ActivityStrokesChart = ({
 						axisLine={false}
 						tickMargin={8}
 						minTickGap={24}
+						interval="equidistantPreserveStart"
 						tickFormatter={(value: number) => formatMeters(value)}
 					/>
 					<YAxis

@@ -140,7 +140,7 @@ export function OnboardingScene({
 				};
 
 	return (
-		<div className="mx-auto flex min-h-screen w-full max-w-xl flex-col px-6 pt-8 pb-6 md:justify-center md:px-8 md:py-12">
+		<div className="mx-auto flex min-h-screen w-full max-w-[640px] flex-col px-6 pt-8 pb-6 md:justify-center md:px-8 md:py-12">
 			<div className="mb-8">
 				<OnboardingProgress steps={steps} currentStepId={currentStepId} />
 			</div>

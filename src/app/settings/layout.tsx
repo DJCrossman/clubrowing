@@ -61,7 +61,10 @@ export default function SettingsLayout({ children }: React.PropsWithChildren) {
 							<Heading as="h1">My Account</Heading>
 						</div>
 						<div className="flex flex-col gap-4 md:gap-6">
-							<Tabs value={currentTab.value} className="w-full p-4">
+							<Tabs
+								value={currentTab.value}
+								className="w-full px-4 pt-2 pb-4 md:pt-0 lg:px-6"
+							>
 								<TabsList className="grid w-full max-w-lg grid-cols-3 max-md:hidden">
 									{SETTING_TABS.map((tab) => (
 										<TabsTrigger
@@ -73,7 +76,7 @@ export default function SettingsLayout({ children }: React.PropsWithChildren) {
 										</TabsTrigger>
 									))}
 								</TabsList>
-								<div className="md:mt-6">{children}</div>
+								<div className="md:mt-3">{children}</div>
 							</Tabs>
 						</div>
 					</div>

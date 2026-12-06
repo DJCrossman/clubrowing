@@ -230,15 +230,9 @@ export const ActivityListScene = ({
 								</>
 							}
 						/>
-						{!hasAthlete && (
-							<div className="px-4 lg:px-6">
-								<AthleteProfilePrompt />
-							</div>
-						)}
-						<IntegrationAlert className="mx-4 w-auto lg:mx-6" />
 						<div className="flex items-center justify-between gap-3 p-4 max-md:hidden lg:px-6">
 							<Heading as="h1">Activities</Heading>
-							<div className="flex items-center">
+							<div className="flex items-center gap-px">
 								<Button
 									className={
 										user.stravaConnected || user.concept2Connected
@@ -261,6 +255,12 @@ export const ActivityListScene = ({
 								/>
 							</div>
 						</div>
+						{!hasAthlete && (
+							<div className="px-4 lg:px-6">
+								<AthleteProfilePrompt />
+							</div>
+						)}
+						<IntegrationAlert className="mx-4 w-auto md:mb-3 lg:mx-6" />
 						<div className="flex flex-col gap-4 md:gap-6">
 							<ActivityTable
 								data={activities}

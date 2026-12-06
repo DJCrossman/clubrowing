@@ -233,6 +233,7 @@ export function BoatForm({
 								<FormControl>
 									<ToggleGroup
 										variant="outline"
+										aria-label="Weight unit"
 										value={[field.value]}
 										onValueChange={(values) => {
 											const unit = WeightUnitTypes.find(
