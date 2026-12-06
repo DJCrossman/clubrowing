@@ -250,7 +250,7 @@ export function BulkUploadDrawer<TRow>({
 					</div>
 				) : null}
 
-				<div className="flex items-center gap-2 border-b px-6 py-3">
+				<div className="flex flex-wrap items-center gap-2 border-b px-4 py-3 md:px-6">
 					<Button variant="outline" size="sm" onClick={handleAddRow}>
 						<IconPlus />
 						Add row

@@ -1,6 +1,6 @@
 "use client";
 
-import { IconPlus } from "@tabler/icons-react";
+import { IconChevronDown, IconPlus } from "@tabler/icons-react";
 import { keepPreviousData } from "@tanstack/react-query";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -10,6 +10,12 @@ import { BulkUploadDrawer } from "@/components/bulk-upload-drawer";
 import { MobilePageHeader } from "@/components/mobile-page-header";
 import { SiteHeader } from "@/components/site-header";
 import { Button } from "@/components/ui/button";
+import {
+	DropdownMenu,
+	DropdownMenuContent,
+	DropdownMenuItem,
+	DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Heading } from "@/components/ui/heading";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { useTable } from "@/hooks/useTable";
@@ -108,8 +114,38 @@ export const BoatListScene = ({
 								</Button>
 							}
 						/>
-						<div className="flex items-center justify-between p-4 max-md:hidden lg:px-6">
+						<div className="flex items-center justify-between gap-3 p-4 max-md:hidden lg:px-6">
 							<Heading as="h1">Boats</Heading>
+							<div className="flex items-center gap-px">
+								<Button
+									className="rounded-r-none"
+									render={<Link href={routes.boats.create()} />}
+								>
+									<IconPlus />
+									Add Boat
+								</Button>
+								<DropdownMenu>
+									<DropdownMenuTrigger
+										render={
+											<Button
+												className="rounded-l-none px-2"
+												aria-label="More add options"
+											>
+												<IconChevronDown />
+											</Button>
+										}
+									/>
+									<DropdownMenuContent align="end">
+										<DropdownMenuItem
+											render={
+												<Link href={routes.boats.bulkCreate()}>
+													Bulk Add Boats
+												</Link>
+											}
+										/>
+									</DropdownMenuContent>
+								</DropdownMenu>
+							</div>
 						</div>
 						<div className="flex flex-col gap-4 md:gap-6">
 							<BoatTable data={boats} {...table} />

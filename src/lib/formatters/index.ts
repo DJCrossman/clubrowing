@@ -7,6 +7,7 @@ export * from "./formatMeters";
 export * from "./formatPercent";
 export * from "./formatPeriod";
 export * from "./formatRole";
+export * from "./formatSeatCode";
 export * from "./formatSeatSetup";
 export * from "./formatSplit";
 export * from "./formatWeightRange";

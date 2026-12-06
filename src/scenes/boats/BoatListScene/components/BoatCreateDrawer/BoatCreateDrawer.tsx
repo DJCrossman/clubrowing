@@ -41,9 +41,7 @@ export const BoatCreateDrawer = ({
 					</div>
 					<DrawerCloseButton />
 				</DrawerHeader>
-				<div className="flex-1 overflow-y-auto p-6">
-					<BoatForm onCancel={onClose} onSubmit={handleSubmit} />
-				</div>
+				<BoatForm onCancel={onClose} onSubmit={handleSubmit} />
 			</DrawerContent>
 		</Drawer>
 	);

@@ -75,29 +75,33 @@ const columns: ColumnDef<Activity>[] = [
 	// },
 	{
 		accessorKey: "isStrava",
-		header: "",
+		header: () => <span className="sr-only">Source</span>,
 		cell: ({ row }) => (row.original.isStrava ? <IconBrandStrava /> : null),
 	},
 	{
 		accessorKey: "score",
-		header: "Score",
-		cell: ({ row }) => {
-			if (row.original.workoutType === "distance") {
-				return formatDuration(row.original.elapsedTime);
-			}
-			return formatMeters(row.original.distance);
-		},
+		header: () => <div className="text-right">Score</div>,
+		cell: ({ row }) => (
+			<div className="text-right font-semibold tabular-nums">
+				{row.original.workoutType === "distance" &&
+					formatDuration(row.original.elapsedTime)}
+				{row.original.workoutType !== "distance" &&
+					formatMeters(row.original.distance)}
+			</div>
+		),
 	},
 ];
 
 interface ActivityTableProps {
 	data: Activities;
 	showColumns?: string[];
+	shouldShowHeading?: boolean;
 }
 
 export const ActivityTable = ({
 	data: activities,
 	showColumns,
+	shouldShowHeading = true,
 }: ActivityTableProps) => {
 	const table = useReactTable({
 		data: activities,
@@ -110,7 +114,9 @@ export const ActivityTable = ({
 
 	return (
 		<>
-			<h2 className="text-xl font-bold mb-4">Activities</h2>
+			{shouldShowHeading && (
+				<h2 className="text-xl font-bold mb-4">Activities</h2>
+			)}
 			<div className="overflow-auto">
 				<Table>
 					<TableHeader>
