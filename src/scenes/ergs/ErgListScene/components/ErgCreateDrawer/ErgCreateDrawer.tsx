@@ -46,13 +46,11 @@ export const ErgCreateDrawer = ({
 					</div>
 					<DrawerCloseButton />
 				</DrawerHeader>
-				<div className="flex-1 overflow-y-auto p-6">
-					<ErgForm
-						athletes={athletes}
-						onSubmit={handleSubmit}
-						onCancel={onClose}
-					/>
-				</div>
+				<ErgForm
+					athletes={athletes}
+					onSubmit={handleSubmit}
+					onCancel={onClose}
+				/>
 			</DrawerContent>
 		</Drawer>
 	);

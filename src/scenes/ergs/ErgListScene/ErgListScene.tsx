@@ -1,13 +1,18 @@
 "use client";
 
+import { IconPlus } from "@tabler/icons-react";
 import { keepPreviousData } from "@tanstack/react-query";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { default as React } from "react";
 import { toast } from "sonner";
 import { AppSidebar } from "@/components/app-sidebar";
+import { MobilePageHeader } from "@/components/mobile-page-header";
 import { SiteHeader } from "@/components/site-header";
+import { Button } from "@/components/ui/button";
 import { Heading } from "@/components/ui/heading";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import { useCurrentUser } from "@/hooks/useAuth";
 import { useTable } from "@/hooks/useTable";
 import { routes } from "@/lib/routes";
 import { toastError } from "@/lib/toast";
@@ -39,6 +44,7 @@ export const ErgListScene = ({
 }: IProps) => {
 	const router = useRouter();
 	const utils = trpcClient.useUtils();
+	const { isAdmin } = useCurrentUser();
 	const table = useTable();
 	const { data: ergs } = trpcClient.ergs.getErgs.useQuery(
 		{
@@ -95,9 +101,37 @@ export const ErgListScene = ({
 				<SiteHeader breadcrumbs={[{ label: "ERGs" }]} />
 				<div className="flex flex-1 flex-col">
 					<div className="@container/main flex flex-1 flex-col gap-2">
-						<div className="flex items-center justify-between p-4 lg:px-6">
+						<MobilePageHeader
+							title="ERGs"
+							backHref={routes.more.home()}
+							backLabel="More"
+							description={`Total ERGs: ${ergs.totalCount}`}
+							className="pb-3"
+							actions={
+								isAdmin && (
+									<Button
+										size="icon-lg"
+										className="rounded-xl"
+										aria-label="Add ERG"
+										render={<Link href={routes.ergs.create()} />}
+									>
+										<IconPlus />
+									</Button>
+								)
+							}
+						/>
+						<div className="flex items-center justify-between gap-3 px-4 pt-4 max-md:hidden lg:px-6">
 							<Heading as="h1">ERGs</Heading>
+							{isAdmin && (
+								<Button render={<Link href={routes.ergs.create()} />}>
+									<IconPlus />
+									Add ERG
+								</Button>
+							)}
 						</div>
+						<p className="px-4 pb-3 text-sm font-medium text-subtle-foreground tabular-nums max-md:hidden lg:px-6">
+							Total ERGs: {ergs.totalCount}
+						</p>
 						<div className="flex flex-col gap-4 md:gap-6">
 							<ErgTable data={ergs} {...table} />
 						</div>

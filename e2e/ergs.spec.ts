@@ -17,27 +17,21 @@ test("an admin sees every erg with its distance and who it belongs to", async ({
 }) => {
 	await signInAs(page, "admin");
 	await page.goto("/ergs");
+	// A table on desktop, a list of cards on a phone.
+	const ergs = page.getByRole("row").or(page.getByRole("listitem"));
 
 	for (const name of ["Erg 1", "Erg 2", "Erg 3", "Erg 4"]) {
 		await expect(
-			page
-				.getByRole("row")
-				.filter({ hasText: name })
-				.getByRole("cell", { name: /^[\d,.]+ (km|m)$/ }),
+			ergs.filter({ hasText: name }).getByText(/^[\d,.]+ (km|m)$/),
 		).toBeVisible();
 	}
 	await expect(
-		page
-			.getByRole("row")
-			.filter({ hasText: "Erg 1" })
-			.getByRole("cell", { name: /^[\d,.]+ (km|m)$/ }),
+		ergs.filter({ hasText: "Erg 1" }).getByText(/^[\d,.]+ (km|m)$/),
 	).toBeInViewport();
-	await expect(
-		page.getByRole("row").filter({ hasText: "Erg 1" }),
-	).toContainText("Club");
-	await expect(
-		page.getByRole("row").filter({ hasText: "Erg 3" }),
-	).toContainText("Personal · Jordan");
+	await expect(ergs.filter({ hasText: "Erg 1" })).toContainText("Club");
+	await expect(ergs.filter({ hasText: "Erg 3" })).toContainText(
+		"Personal · Jordan",
+	);
 	await expect(page.getByRole("button", { name: "Add ERG" })).toBeVisible();
 });
 

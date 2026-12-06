@@ -3,6 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { type SubmitHandler, useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
+import { DrawerFooter } from "@/components/ui/drawer";
 import {
 	Form,
 	FormControl,
@@ -58,179 +59,183 @@ export function ErgForm({
 
 	return (
 		<Form {...form}>
-			<form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-				<FormField
-					control={form.control}
-					name="name"
-					render={({ field }) => (
-						<FormItem>
-							<FormLabel>Erg Name</FormLabel>
-							<FormControl>
-								<Input placeholder="Enter erg name" {...field} />
-							</FormControl>
-							<FormMessage />
-						</FormItem>
-					)}
-				/>
-
-				<FormField
-					control={form.control}
-					name="manufacturer"
-					render={({ field }) => (
-						<FormItem>
-							<FormLabel>Manufacturer</FormLabel>
-							<Select
-								items={manufacturerItems}
-								onValueChange={field.onChange}
-								defaultValue={field.value}
-							>
-								<FormControl>
-									<SelectTrigger>
-										<SelectValue placeholder="Select manufacturer" />
-									</SelectTrigger>
-								</FormControl>
-								<SelectContent>
-									<SelectItem value="concept2">Concept2</SelectItem>
-								</SelectContent>
-							</Select>
-							<FormMessage />
-						</FormItem>
-					)}
-				/>
-
-				<FormField
-					control={form.control}
-					name="ownership"
-					render={({ field }) => (
-						<FormItem>
-							<FormLabel>Ownership</FormLabel>
-							<Select
-								items={ownershipItems}
-								onValueChange={field.onChange}
-								value={field.value}
-							>
-								<FormControl>
-									<SelectTrigger>
-										<SelectValue />
-									</SelectTrigger>
-								</FormControl>
-								<SelectContent>
-									<SelectItem value="club">Club</SelectItem>
-									<SelectItem value="personal">Personal</SelectItem>
-								</SelectContent>
-							</Select>
-							<FormMessage />
-						</FormItem>
-					)}
-				/>
-
-				{ownership === "personal" && (
+			<form
+				onSubmit={form.handleSubmit(onSubmit)}
+				className="flex min-h-0 flex-1 flex-col"
+			>
+				<div className="grid flex-1 content-start gap-5.5 overflow-y-auto px-5 pt-4 pb-5 md:grid-cols-2 md:gap-x-3 md:gap-y-5 md:px-6 md:pt-5 md:pb-6">
 					<FormField
 						control={form.control}
-						name="ownerId"
+						name="name"
+						render={({ field }) => (
+							<FormItem className="md:col-span-2">
+								<FormLabel>Erg Name</FormLabel>
+								<FormControl>
+									<Input placeholder="Enter erg name" {...field} />
+								</FormControl>
+								<FormMessage />
+							</FormItem>
+						)}
+					/>
+
+					<FormField
+						control={form.control}
+						name="manufacturer"
 						render={({ field }) => (
 							<FormItem>
-								<FormLabel>Owner</FormLabel>
+								<FormLabel>Manufacturer</FormLabel>
 								<Select
-									items={Object.fromEntries(
-										athletes.map((athlete) => [
-											athlete.id,
-											`${athlete.firstName} ${athlete.lastName}`,
-										]),
-									)}
+									items={manufacturerItems}
 									onValueChange={field.onChange}
-									value={field.value}
+									defaultValue={field.value}
 								>
 									<FormControl>
 										<SelectTrigger>
-											<SelectValue placeholder="Select owner" />
+											<SelectValue placeholder="Select manufacturer" />
 										</SelectTrigger>
 									</FormControl>
 									<SelectContent>
-										{athletes.map((athlete) => (
-											<SelectItem key={athlete.id} value={athlete.id}>
-												{athlete.firstName} {athlete.lastName}
-											</SelectItem>
-										))}
+										<SelectItem value="concept2">Concept2</SelectItem>
 									</SelectContent>
 								</Select>
 								<FormMessage />
 							</FormItem>
 						)}
 					/>
-				)}
 
-				<FormField
-					control={form.control}
-					name="serialNumber"
-					render={({ field }) => (
-						<FormItem>
-							<FormLabel>Serial Number (Optional)</FormLabel>
-							<FormControl>
-								<Input placeholder="Enter serial number" {...field} />
-							</FormControl>
-							<FormMessage />
-						</FormItem>
+					<FormField
+						control={form.control}
+						name="ownership"
+						render={({ field }) => (
+							<FormItem>
+								<FormLabel>Ownership</FormLabel>
+								<Select
+									items={ownershipItems}
+									onValueChange={field.onChange}
+									value={field.value}
+								>
+									<FormControl>
+										<SelectTrigger>
+											<SelectValue />
+										</SelectTrigger>
+									</FormControl>
+									<SelectContent>
+										<SelectItem value="club">Club</SelectItem>
+										<SelectItem value="personal">Personal</SelectItem>
+									</SelectContent>
+								</Select>
+								<FormMessage />
+							</FormItem>
+						)}
+					/>
+
+					{ownership === "personal" && (
+						<FormField
+							control={form.control}
+							name="ownerId"
+							render={({ field }) => (
+								<FormItem className="md:col-span-2">
+									<FormLabel>Owner</FormLabel>
+									<Select
+										items={Object.fromEntries(
+											athletes.map((athlete) => [
+												athlete.id,
+												`${athlete.firstName} ${athlete.lastName}`,
+											]),
+										)}
+										onValueChange={field.onChange}
+										value={field.value}
+									>
+										<FormControl>
+											<SelectTrigger>
+												<SelectValue placeholder="Select owner" />
+											</SelectTrigger>
+										</FormControl>
+										<SelectContent>
+											{athletes.map((athlete) => (
+												<SelectItem key={athlete.id} value={athlete.id}>
+													{athlete.firstName} {athlete.lastName}
+												</SelectItem>
+											))}
+										</SelectContent>
+									</Select>
+									<FormMessage />
+								</FormItem>
+							)}
+						/>
 					)}
-				/>
 
-				<FormField
-					control={form.control}
-					name="firmwareVersion"
-					render={({ field }) => (
-						<FormItem>
-							<FormLabel>Firmware Version (Optional)</FormLabel>
-							<FormControl>
-								<Input placeholder="e.g., 6.15.0" {...field} />
-							</FormControl>
-							<FormMessage />
-						</FormItem>
-					)}
-				/>
+					<FormField
+						control={form.control}
+						name="serialNumber"
+						render={({ field }) => (
+							<FormItem>
+								<FormLabel>Serial Number (Optional)</FormLabel>
+								<FormControl>
+									<Input placeholder="Enter serial number" {...field} />
+								</FormControl>
+								<FormMessage />
+							</FormItem>
+						)}
+					/>
 
-				<FormField
-					control={form.control}
-					name="hardwareVersion"
-					render={({ field }) => (
-						<FormItem>
-							<FormLabel>Hardware Version (Optional)</FormLabel>
-							<FormControl>
-								<Input placeholder="e.g., PM5" {...field} />
-							</FormControl>
-							<FormMessage />
-						</FormItem>
-					)}
-				/>
+					<FormField
+						control={form.control}
+						name="firmwareVersion"
+						render={({ field }) => (
+							<FormItem className="md:order-1">
+								<FormLabel>Firmware Version (Optional)</FormLabel>
+								<FormControl>
+									<Input placeholder="e.g., 6.15.0" {...field} />
+								</FormControl>
+								<FormMessage />
+							</FormItem>
+						)}
+					/>
 
-				<FormField
-					control={form.control}
-					name="dataCode"
-					render={({ field }) => (
-						<FormItem>
-							<FormLabel>Data Code (Optional)</FormLabel>
-							<FormControl>
-								<Input placeholder="Enter data code" {...field} />
-							</FormControl>
-							<FormMessage />
-						</FormItem>
-					)}
-				/>
+					<FormField
+						control={form.control}
+						name="hardwareVersion"
+						render={({ field }) => (
+							<FormItem className="md:order-1">
+								<FormLabel>Hardware Version (Optional)</FormLabel>
+								<FormControl>
+									<Input placeholder="e.g., PM5" {...field} />
+								</FormControl>
+								<FormMessage />
+							</FormItem>
+						)}
+					/>
 
-				<div className="flex gap-4">
-					<Button type="submit" className="flex-1">
-						Save
-					</Button>
+					<FormField
+						control={form.control}
+						name="dataCode"
+						render={({ field }) => (
+							<FormItem>
+								<FormLabel>Data Code (Optional)</FormLabel>
+								<FormControl>
+									<Input placeholder="Enter data code" {...field} />
+								</FormControl>
+								<FormMessage />
+							</FormItem>
+						)}
+					/>
+				</div>
+				<DrawerFooter className="flex-row border-t px-5 md:justify-end md:px-6">
 					{typeof cancelLinkOrAction === "function" && (
 						<Button
 							variant="outline"
-							className="flex-1"
+							className="max-md:flex-1"
 							type="button"
 							onClick={cancelLinkOrAction}
 						>
 							Cancel
 						</Button>
 					)}
-				</div>
+					<Button type="submit" className="max-md:flex-2">
+						Save
+					</Button>
+				</DrawerFooter>
 			</form>
 		</Form>
 	);
