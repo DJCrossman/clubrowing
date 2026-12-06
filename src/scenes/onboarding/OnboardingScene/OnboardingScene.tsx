@@ -140,11 +140,11 @@ export function OnboardingScene({
 				};
 
 	return (
-		<div className="mx-auto flex min-h-screen w-full max-w-xl flex-col justify-center p-6">
+		<div className="mx-auto flex min-h-screen w-full max-w-xl flex-col px-6 pt-8 pb-6 md:justify-center md:px-8 md:py-12">
 			<div className="mb-8">
 				<OnboardingProgress steps={steps} currentStepId={currentStepId} />
 			</div>
-			<div className="rounded-lg border bg-background p-6 shadow-sm">
+			<div className="rounded-xl border bg-card p-5 md:p-6">
 				<ActiveStep
 					stepId={currentStepId}
 					welcome={{ isAdmin, onNext: goNext, onSkipToApp: skipToApp }}

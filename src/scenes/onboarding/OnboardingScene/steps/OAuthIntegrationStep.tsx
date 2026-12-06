@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { ApplicationIcon } from "@/components/integrations/application-icon";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 type OAuthProvider = "strava" | "concept2";
 
@@ -67,17 +68,22 @@ export function OAuthIntegrationStep({
 
 	return (
 		<div className="space-y-6">
-			<div className="flex items-center gap-4">
-				<ApplicationIcon id={provider} />
-				<div className="space-y-1">
-					<div className="flex items-center gap-2">
-						<h2 className="text-2xl font-semibold">{config.name}</h2>
-						<Badge variant={connected ? "default" : "secondary"}>
-							{connected ? "Connected" : "Not connected"}
-						</Badge>
-					</div>
-					<p className="text-sm text-muted-foreground">{config.description}</p>
+			<div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-6 md:gap-y-1">
+				<div className="md:row-span-2">
+					<ApplicationIcon id={provider} />
 				</div>
+				<div className="flex flex-wrap items-center gap-2">
+					<h1 className="text-2xl font-semibold">{config.name}</h1>
+					<Badge
+						variant="secondary"
+						className={cn(connected && "bg-success-tint text-success")}
+					>
+						{connected ? "Connected" : "Not connected"}
+					</Badge>
+				</div>
+				<p className="col-span-2 text-sm text-muted-foreground md:col-span-1 md:col-start-2">
+					{config.description}
+				</p>
 			</div>
 
 			{connected ? (
@@ -108,7 +114,7 @@ export function OAuthIntegrationStep({
 				</p>
 			)}
 
-			<div className="flex items-center justify-between gap-2">
+			<div className="flex items-start justify-between gap-2">
 				{onBack ? (
 					<Button type="button" variant="ghost" onClick={onBack}>
 						Back
@@ -116,12 +122,13 @@ export function OAuthIntegrationStep({
 				) : (
 					<span />
 				)}
-				{connected ? (
+				{connected && (
 					<Button type="button" onClick={onContinue}>
 						Continue
 					</Button>
-				) : (
-					<div className="flex gap-2">
+				)}
+				{!connected && (
+					<div className="flex flex-wrap justify-end gap-2">
 						<Button type="button" variant="outline" onClick={onSkip}>
 							Skip for now
 						</Button>

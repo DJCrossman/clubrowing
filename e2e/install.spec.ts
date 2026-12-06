@@ -104,6 +104,46 @@ test(
 );
 
 test(
+	"the onboarding details step picks a gender with one tap",
+	{ tag: "@desktop" },
+	async ({ page }) => {
+		await signInAs(page, "member");
+		await page.goto("/onboarding?step=details");
+
+		await expect(
+			page.getByRole("button", { name: "Man", exact: true, pressed: true }),
+		).toBeVisible();
+		await page.getByRole("button", { name: "Woman", exact: true }).click();
+		await expect(
+			page.getByRole("button", { name: "Woman", exact: true, pressed: true }),
+		).toBeVisible();
+		await expect(
+			page.getByRole("button", { name: "Man", exact: true, pressed: false }),
+		).toBeVisible();
+	},
+);
+
+test(
+	"the Concept2 onboarding step fits a phone screen",
+	{ tag: "@phone" },
+	async ({ page }) => {
+		await signInAs(page, "member");
+		await page.goto("/onboarding?step=concept2");
+
+		await expect(
+			page.getByText("Connect Concept2", { exact: true }),
+		).toBeVisible();
+		expect(
+			await page.evaluate(
+				() =>
+					document.documentElement.scrollWidth <=
+					document.documentElement.clientWidth,
+			),
+		).toBe(true);
+	},
+);
+
+test(
 	"the dashboard offers to install the app until the member dismisses it",
 	{ tag: "@desktop" },
 	async ({ page }) => {

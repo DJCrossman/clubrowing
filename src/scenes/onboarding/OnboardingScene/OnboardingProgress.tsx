@@ -14,24 +14,28 @@ export function OnboardingProgress({
 	const currentIndex = steps.findIndex((step) => step.id === currentStepId);
 
 	return (
-		<ol className="flex items-start justify-between gap-1">
+		<ol
+			aria-label="Setup progress"
+			className="flex items-start justify-between gap-1"
+		>
 			{steps.map((step, index) => {
 				const isComplete = index < currentIndex;
 				const isCurrent = index === currentIndex;
 				return (
 					<li
 						key={step.id}
+						aria-current={isCurrent ? "step" : undefined}
 						className="flex flex-1 flex-col items-center gap-2 text-center"
 					>
 						<div
 							className={cn(
-								"flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-sm font-medium",
+								"flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-sm font-medium tabular-nums",
 								isCurrent &&
 									"border-primary bg-primary text-primary-foreground",
-								isComplete && "border-primary bg-primary/10 text-primary",
+								isComplete && "border-primary bg-secondary text-primary",
 								!isCurrent &&
 									!isComplete &&
-									"border-border text-muted-foreground",
+									"border-input text-muted-foreground",
 							)}
 						>
 							{isComplete ? <Check className="h-4 w-4" /> : index + 1}

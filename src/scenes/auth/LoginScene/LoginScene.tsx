@@ -11,7 +11,7 @@ export const LoginScene = () => {
 				<div className="flex justify-center gap-2 md:justify-start">
 					<a
 						href={envVars.NEXT_PUBLIC_HOME_URL}
-						className="flex items-center gap-2 font-medium"
+						className="flex min-h-11 items-center gap-2 font-medium md:min-h-0"
 					>
 						<Image
 							src="/logo.png"
@@ -25,12 +25,6 @@ export const LoginScene = () => {
 				<div className="flex flex-1 items-center justify-center">
 					<div className="w-full max-w-md">
 						<SignIn
-							appearance={{
-								elements: {
-									rootBox: "w-full",
-									card: "w-full border border-border bg-background/95 shadow-none",
-								},
-							}}
 							routing="virtual"
 							forceRedirectUrl="/"
 							signUpUrl="/signup"

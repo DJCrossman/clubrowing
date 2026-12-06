@@ -15,13 +15,7 @@ import {
 	FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import {
-	Select,
-	SelectContent,
-	SelectItem,
-	SelectTrigger,
-	SelectValue,
-} from "@/components/ui/select";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { formatGender } from "@/lib/formatters/formatGender";
 import {
 	type CompleteOnboarding,
@@ -79,18 +73,21 @@ export function DetailsStep({
 	return (
 		<div className="space-y-6">
 			<div className="space-y-2">
-				<h2 className="text-2xl font-semibold">Your details</h2>
-				<p className="text-muted-foreground">
+				<h1 className="text-2xl font-semibold">Your details</h1>
+				<p className="text-muted-foreground md:text-sm">
 					Tell us a bit about yourself to finish creating your profile.
 				</p>
 			</div>
 			<Form {...form}>
-				<form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+				<form
+					onSubmit={form.handleSubmit(onSubmit)}
+					className="grid grid-cols-2 gap-x-3 gap-y-4"
+				>
 					<FormField
 						control={form.control}
 						name="firstName"
 						render={({ field }) => (
-							<FormItem>
+							<FormItem className="min-w-0">
 								<FormLabel>First name</FormLabel>
 								<FormControl>
 									<Input autoFocus placeholder="First name" {...field} />
@@ -103,7 +100,7 @@ export function DetailsStep({
 						control={form.control}
 						name="lastName"
 						render={({ field }) => (
-							<FormItem>
+							<FormItem className="min-w-0">
 								<FormLabel>Last name</FormLabel>
 								<FormControl>
 									<Input placeholder="Last name" {...field} />
@@ -116,7 +113,7 @@ export function DetailsStep({
 						control={form.control}
 						name="nickname"
 						render={({ field }) => (
-							<FormItem>
+							<FormItem className="col-span-2">
 								<FormLabel>Preferred name (optional)</FormLabel>
 								<FormControl>
 									<Input placeholder="What should we call you?" {...field} />
@@ -129,7 +126,7 @@ export function DetailsStep({
 						control={form.control}
 						name="phone"
 						render={() => (
-							<FormItem>
+							<FormItem className="col-span-2">
 								<FormLabel>Phone</FormLabel>
 								<FormControl>
 									<PhoneInput
@@ -147,28 +144,24 @@ export function DetailsStep({
 						control={form.control}
 						name="gender"
 						render={({ field }) => (
-							<FormItem>
+							<FormItem className="col-span-2">
 								<FormLabel>Gender</FormLabel>
 								<FormControl>
-									<Select
-										items={GenderTypes.map((gender) => ({
-											value: gender,
-											label: formatGender({ ...form.getValues(), gender }),
-										}))}
-										onValueChange={field.onChange}
-										defaultValue={field.value}
+									<ToggleGroup
+										variant="outline"
+										value={field.value ? [field.value] : []}
+										onValueChange={(values) => {
+											const value = values[0];
+											if (value) field.onChange(value);
+										}}
+										className="w-full"
 									>
-										<SelectTrigger>
-											<SelectValue placeholder="Select gender" />
-										</SelectTrigger>
-										<SelectContent>
-											{GenderTypes.map((gender) => (
-												<SelectItem key={gender} value={gender}>
-													{formatGender({ ...form.getValues(), gender })}
-												</SelectItem>
-											))}
-										</SelectContent>
-									</Select>
+										{GenderTypes.map((gender) => (
+											<ToggleGroupItem key={gender} value={gender}>
+												{formatGender({ ...form.getValues(), gender })}
+											</ToggleGroupItem>
+										))}
+									</ToggleGroup>
 								</FormControl>
 								<FormMessage />
 							</FormItem>
@@ -178,7 +171,7 @@ export function DetailsStep({
 						control={form.control}
 						name="dateOfBirth"
 						render={({ field }) => (
-							<FormItem>
+							<FormItem className="col-span-2">
 								<FormLabel>Date of birth</FormLabel>
 								<FormControl>
 									<DateInput {...field} />
@@ -187,7 +180,7 @@ export function DetailsStep({
 							</FormItem>
 						)}
 					/>
-					<div className="flex items-center justify-between gap-2">
+					<div className="col-span-2 mt-2 flex items-center justify-between gap-2">
 						{onBack ? (
 							<Button
 								type="button"

@@ -58,8 +58,8 @@ export function NotificationsStep({
 	return (
 		<div className="space-y-6">
 			<div className="space-y-2">
-				<h2 className="text-2xl font-semibold">Don't miss a launch</h2>
-				<p className="text-muted-foreground">
+				<h1 className="text-2xl font-semibold">Don't miss a launch</h1>
+				<p className="text-muted-foreground md:text-sm">
 					Practices get moved for wind. Turn on notifications to hear about
 					changes, regatta updates and messages from your groups.
 				</p>
@@ -69,7 +69,7 @@ export function NotificationsStep({
 				{SAMPLE_NOTIFICATIONS.map((sample) => (
 					<li
 						key={sample.title}
-						className="flex items-start gap-3 rounded-xl border bg-muted/40 p-3"
+						className="flex items-start gap-3 rounded-xl border bg-background p-3"
 					>
 						<Image
 							src="/logo.png"
@@ -97,7 +97,7 @@ export function NotificationsStep({
 				)
 			)}
 
-			<div className="flex items-center justify-between gap-2">
+			<div className="flex items-start justify-between gap-2">
 				{onBack ? (
 					<Button type="button" variant="ghost" onClick={onBack}>
 						Back
@@ -105,12 +105,13 @@ export function NotificationsStep({
 				) : (
 					<span />
 				)}
-				{isOn ? (
+				{isOn && (
 					<Button type="button" onClick={onContinue}>
 						Continue
 					</Button>
-				) : (
-					<div className="flex gap-2">
+				)}
+				{!isOn && (
+					<div className="flex flex-wrap justify-end gap-2">
 						<Button type="button" variant="outline" onClick={onSkip}>
 							Not now
 						</Button>

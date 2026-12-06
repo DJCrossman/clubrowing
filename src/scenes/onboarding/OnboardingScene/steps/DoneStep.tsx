@@ -26,8 +26,8 @@ export function DoneStep({
 				<CheckCircle2 className="h-12 w-12 text-primary" />
 			</div>
 			<div className="space-y-2">
-				<h2 className="text-2xl font-semibold">You're all set</h2>
-				<p className="text-muted-foreground">
+				<h1 className="text-2xl font-semibold">You're all set</h1>
+				<p className="text-muted-foreground md:text-sm">
 					{isAdmin
 						? "Your profile is ready."
 						: "Your profile is ready. You can connect more apps any time from Settings → Apps."}

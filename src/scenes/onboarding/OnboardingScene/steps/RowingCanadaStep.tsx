@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { cn } from "@/lib/utils";
 
 interface RowingCanadaStepProps {
 	connected: boolean;
@@ -65,19 +66,22 @@ export function RowingCanadaStep({
 
 	return (
 		<form onSubmit={handleSubmit} className="space-y-6">
-			<div className="flex items-center gap-4">
-				<ApplicationIcon id="rca" />
-				<div className="space-y-1">
-					<div className="flex items-center gap-2">
-						<h2 className="text-2xl font-semibold">Rowing Canada</h2>
-						<Badge variant={connected ? "default" : "secondary"}>
-							{connected ? "Connected" : "Not connected"}
-						</Badge>
-					</div>
-					<p className="text-sm text-muted-foreground">
-						<RowingCanadaDescription />
-					</p>
+			<div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-6 md:gap-y-1">
+				<div className="md:row-span-2">
+					<ApplicationIcon id="rca" />
 				</div>
+				<div className="flex flex-wrap items-center gap-2">
+					<h1 className="text-2xl font-semibold">Rowing Canada</h1>
+					<Badge
+						variant="secondary"
+						className={cn(connected && "bg-success-tint text-success")}
+					>
+						{connected ? "Connected" : "Not connected"}
+					</Badge>
+				</div>
+				<p className="col-span-2 text-sm text-muted-foreground md:col-span-1 md:col-start-2">
+					<RowingCanadaDescription />
+				</p>
 			</div>
 
 			{connected ? (
@@ -119,7 +123,7 @@ export function RowingCanadaStep({
 				</div>
 			)}
 
-			<div className="flex items-center justify-between gap-2">
+			<div className="flex items-start justify-between gap-2">
 				{onBack ? (
 					<Button type="button" variant="ghost" onClick={onBack}>
 						Back
@@ -127,24 +131,24 @@ export function RowingCanadaStep({
 				) : (
 					<span />
 				)}
-				{connected ? (
+				{connected && (
 					<Button type="button" onClick={onContinue}>
 						Continue
 					</Button>
-				) : (
-					<div className="flex gap-2">
+				)}
+				{!connected && (
+					<div className="flex flex-wrap justify-end gap-2">
 						<Button type="button" variant="outline" onClick={onSkip}>
 							Skip for now
 						</Button>
 						<Button type="submit" disabled={isConnecting}>
-							{isConnecting ? (
+							{isConnecting && (
 								<>
 									<Loader2 className="mr-2 h-4 w-4 animate-spin" />
 									Connecting…
 								</>
-							) : (
-								"Connect"
 							)}
+							{!isConnecting && "Connect"}
 						</Button>
 					</div>
 				)}
