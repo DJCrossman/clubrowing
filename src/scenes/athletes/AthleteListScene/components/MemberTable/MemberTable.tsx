@@ -80,12 +80,15 @@ const columns: ColumnDef<Member>[] = [
 					<div className="flex min-w-0 flex-col gap-0.5">
 						<div className="flex items-center gap-1.5">
 							{member.athleteId && (
-								<Link href={routes.members.view(member.athleteId)}>
+								<Link
+									href={routes.members.view(member.athleteId)}
+									className="font-medium"
+								>
 									{member.name}
 								</Link>
 							)}
 							{!member.athleteId && (
-								<span className="wrap-anywhere">{member.name}</span>
+								<span className="wrap-anywhere font-medium">{member.name}</span>
 							)}
 							{member.isAdmin && (
 								<Badge variant="secondary" className="px-1.5">
@@ -117,7 +120,7 @@ const columns: ColumnDef<Member>[] = [
 		accessorKey: "email",
 		header: "Email",
 		cell: ({ row }) => (
-			<span className="block max-w-44 truncate text-muted-foreground">
+			<span className="block max-w-44 truncate xl:max-w-56 text-muted-foreground">
 				{row.original.email ?? "No email on file"}
 			</span>
 		),
@@ -127,9 +130,9 @@ const columns: ColumnDef<Member>[] = [
 		id: "active",
 		header: "Active",
 		cell: ({ row }) =>
-			row.original.athlete?.activeMembership ? (
-				<IconCircleCheck size={16} className="text-green-500" />
-			) : null,
+			row.original.athlete?.activeMembership && (
+				<IconCircleCheck size={16} className="text-success" />
+			),
 		enableSorting: false,
 	},
 	{
@@ -174,12 +177,14 @@ const columns: ColumnDef<Member>[] = [
 		header: "Date Joined",
 		cell: ({ row }) => {
 			const dateJoined = row.original.athlete?.dateJoined;
+			if (!dateJoined) return null;
 			return (
-				dateJoined &&
-				DateTime.fromISO(dateJoined).toLocaleString({
-					month: "short",
-					year: "numeric",
-				})
+				<span className="text-muted-foreground tabular-nums">
+					{DateTime.fromISO(dateJoined).toLocaleString({
+						month: "short",
+						year: "numeric",
+					})}
+				</span>
 			);
 		},
 		enableSorting: true,
@@ -340,7 +345,6 @@ export function MemberTable({
 					>
 						<SelectTrigger
 							className="flex w-fit"
-							size="sm"
 							id="active-membership-selector"
 						>
 							<SelectValue placeholder="Select a program" />
@@ -361,7 +365,7 @@ export function MemberTable({
 
 				<div className="flex items-center gap-2">
 					{isAdmin && (
-						<Button size="sm" onClick={onInvite}>
+						<Button onClick={onInvite}>
 							<IconMailPlus />
 							<span className="hidden lg:inline">Invite member</span>
 						</Button>
@@ -369,7 +373,6 @@ export function MemberTable({
 					<div className="flex items-center">
 						<Button
 							variant="outline"
-							size="sm"
 							className="rounded-r-none"
 							render={<Link href={routes.members.create()} />}
 						>
@@ -381,7 +384,6 @@ export function MemberTable({
 								render={
 									<Button
 										variant="outline"
-										size="sm"
 										className="rounded-l-none border-l-0 px-2"
 										aria-label="More add options"
 									/>

@@ -206,7 +206,7 @@ export function MessageComposer({
 				/>
 			)}
 			{editingMessage && (
-				<div className="flex items-center gap-2 rounded-t-[10px] border border-b-0 border-input bg-card px-2.5 py-1.5 text-[13px] text-muted-foreground max-md:py-0 max-md:pr-0 max-md:pl-3">
+				<div className="flex items-center gap-2 rounded-t-lg border border-b-0 border-input bg-card px-2.5 py-1.5 text-[13px] text-muted-foreground max-md:py-0 max-md:pr-0 max-md:pl-3">
 					<IconPencil className="size-3.5 shrink-0" />
 					<p className="min-w-0 flex-1 truncate">
 						<span className="font-medium text-foreground">Editing message</span>
@@ -225,7 +225,7 @@ export function MessageComposer({
 				</div>
 			)}
 			{quotedMessage && !editingMessage && (
-				<div className="flex items-center gap-2 rounded-t-[10px] border border-b-0 border-input bg-card px-2.5 py-1.5 text-[13px] text-muted-foreground max-md:py-0 max-md:pr-0 max-md:pl-3">
+				<div className="flex items-center gap-2 rounded-t-lg border border-b-0 border-input bg-card px-2.5 py-1.5 text-[13px] text-muted-foreground max-md:py-0 max-md:pr-0 max-md:pl-3">
 					<IconArrowBackUp className="size-3.5 shrink-0" />
 					<p className="min-w-0 flex-1 truncate">
 						Replying to{" "}
@@ -249,7 +249,7 @@ export function MessageComposer({
 			<form
 				onSubmit={submit}
 				className={cn(
-					"flex flex-col rounded-[10px] border border-input bg-white/[0.043] focus-within:border-ring",
+					"flex flex-col rounded-lg border border-input bg-white/[0.043] focus-within:border-ring",
 					(quotedMessage || editingMessage) && "rounded-t-none",
 					editingMessage && "border-ring",
 				)}
@@ -460,7 +460,7 @@ export function MessageComposer({
 									/>
 									<Label
 										htmlFor={alsoSendToId}
-										className="truncate text-[13px] font-normal text-muted-foreground md:text-xs"
+										className="block truncate text-[13px] font-normal text-muted-foreground md:text-xs"
 									>
 										{alsoSendToLabel}
 									</Label>

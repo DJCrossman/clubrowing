@@ -21,7 +21,7 @@ export function GroupMemberList({ members }: GroupMemberListProps) {
 			{members.map((member) => (
 				<li key={member.id} className="flex items-center gap-3 py-2">
 					<Avatar className="size-8">
-						<AvatarFallback className="text-xs">
+						<AvatarFallback className="text-xs font-semibold">
 							{member.initials}
 						</AvatarFallback>
 					</Avatar>

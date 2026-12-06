@@ -148,14 +148,13 @@ export const GroupDetailsDrawer = ({
 					)}
 				</div>
 				{canEdit && !isEditing && (
-					<DrawerFooter className="flex-row items-center justify-end border-t">
-						{isConfirmingDelete ? (
+					<DrawerFooter className="flex-row items-center justify-end border-t px-6">
+						{isConfirmingDelete && (
 							<>
 								<span className="mr-auto text-sm">Delete this group?</span>
 								<Button
 									type="button"
 									variant="outline"
-									size="sm"
 									onClick={() => setIsConfirmingDelete(false)}
 								>
 									Cancel
@@ -163,7 +162,6 @@ export const GroupDetailsDrawer = ({
 								<Button
 									type="button"
 									variant="destructive"
-									size="sm"
 									disabled={isDeleting}
 									onClick={async () => {
 										setIsDeleting(true);
@@ -177,11 +175,11 @@ export const GroupDetailsDrawer = ({
 									Delete
 								</Button>
 							</>
-						) : (
+						)}
+						{!isConfirmingDelete && (
 							<Button
 								type="button"
 								variant="outline"
-								size="sm"
 								onClick={() => setIsConfirmingDelete(true)}
 							>
 								<IconTrash />

@@ -1,6 +1,6 @@
 "use client";
 
-import { IconDots, IconMailPlus, IconMessage } from "@tabler/icons-react";
+import { IconDots, IconMailPlus, IconMessageCircle } from "@tabler/icons-react";
 import Link from "next/link";
 import { createContext, use } from "react";
 import { Button } from "@/components/ui/button";
@@ -69,7 +69,7 @@ export function MemberRowActions({ member }: MemberRowActionsProps) {
 					disabled={isMessaging(member)}
 					onClick={() => onMessage(member)}
 				>
-					<IconMessage />
+					<IconMessageCircle />
 				</Button>
 			)}
 			{canInvite && email && (

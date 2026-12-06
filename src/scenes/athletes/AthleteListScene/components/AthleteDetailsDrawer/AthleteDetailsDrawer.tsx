@@ -288,6 +288,7 @@ export const AthleteDetailsDrawer = ({
 											"isStrava",
 											"distance",
 										]}
+										shouldShowHeading={false}
 									/>
 								</div>
 							</div>
@@ -295,7 +296,7 @@ export const AthleteDetailsDrawer = ({
 					)}
 				</div>
 				{!isEditing && (canEdit || isCurrentUser) && (
-					<DrawerFooter className="flex-row border-t md:justify-end">
+					<DrawerFooter className="flex-row border-t md:justify-end md:px-6">
 						{canEdit && (
 							<Button
 								className="max-md:flex-1"

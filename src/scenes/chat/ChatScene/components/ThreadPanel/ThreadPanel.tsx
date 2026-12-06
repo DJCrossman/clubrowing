@@ -170,7 +170,7 @@ function ThreadContent({
 							/>
 							<div className="flex items-center gap-2.5 px-4 pt-1 pb-2 text-xs text-muted-foreground">
 								{replyCount} {replyCount === 1 ? "reply" : "replies"}
-								<span className="h-px flex-1 bg-white/10" />
+								<span className="h-px flex-1 bg-border" />
 							</div>
 							{thread.replies.map((reply) => (
 								<MessageRow

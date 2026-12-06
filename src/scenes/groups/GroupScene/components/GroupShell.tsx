@@ -80,7 +80,7 @@ export const GroupShell = ({
 					<div className="flex min-w-0 items-center gap-2.5">
 						<ChannelIcon
 							channel={channel}
-							className="size-[22px] text-muted-foreground"
+							className="size-5.5 text-muted-foreground"
 						/>
 						<Heading as="h1">{group.name}</Heading>
 					</div>
@@ -101,7 +101,7 @@ export const GroupShell = ({
 							preferences={notificationPreferences}
 							isLoading={isLoadingNotifications}
 							onPreferenceChange={onNotificationPreferenceChange}
-							className="size-9 border border-input"
+							className="size-control border border-input"
 						/>
 					</div>
 				</div>

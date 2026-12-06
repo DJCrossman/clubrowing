@@ -46,7 +46,7 @@ export function PeoplePickerDialog({
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
 			<DialogContent className="flex flex-col gap-0 overflow-hidden p-0 max-sm:h-[calc(100svh-2.5rem)] max-sm:overflow-hidden">
-				<DialogHeader className="gap-0.5 py-3 pr-14 pl-5 text-left sm:pt-4 sm:pl-6">
+				<DialogHeader className="gap-0.5 py-3 pr-14 pl-5 text-left max-sm:min-h-16 max-sm:justify-center sm:pt-4 sm:pl-6">
 					<DialogTitle className="text-xl leading-tight font-bold sm:text-lg">
 						{title}
 					</DialogTitle>
@@ -70,8 +70,8 @@ function PeoplePicker({
 	maxSelectable,
 	excludeUserIds = [],
 	confirmLabel,
-	onConfirm,
 	children,
+	onConfirm,
 	onCancel,
 }: Omit<
 	PeoplePickerDialogProps,
@@ -87,7 +87,7 @@ function PeoplePicker({
 	return (
 		<>
 			<div className="flex flex-col gap-2.5 border-b px-4 pb-3 sm:px-6">
-				<div className="flex h-12 items-center gap-2 rounded-xl bg-muted px-3 sm:h-10 sm:rounded-[10px]">
+				<div className="flex h-12 items-center gap-2 rounded-xl bg-muted px-3 sm:h-10 sm:rounded-lg">
 					<span className="text-[15px] font-semibold text-subtle-foreground sm:text-sm">
 						To:
 					</span>
@@ -129,7 +129,7 @@ function PeoplePicker({
 								key={person.id}
 								value={`${person.name} ${person.id}`}
 								disabled={!isSelected && isFull}
-								className="min-h-14 gap-3 rounded-[10px] px-3 py-2 text-base sm:min-h-12 sm:px-4 sm:py-1.5 sm:text-sm"
+								className="min-h-14 gap-3 rounded-lg px-3 py-2 text-base data-[selected=true]:bg-input sm:min-h-12 sm:px-4 sm:py-1.5 sm:text-sm"
 								onSelect={() =>
 									setSelected((current) =>
 										isSelected

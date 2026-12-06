@@ -230,7 +230,7 @@ export function BulkUploadDrawer<TRow>({
 			modal={false}
 		>
 			<DrawerContent className="!w-screen !max-w-none">
-				<DrawerHeader className="flex flex-row items-center justify-between border-b">
+				<DrawerHeader className="flex flex-row items-center justify-between border-b px-6">
 					<div>
 						<DrawerTitle>Bulk Upload</DrawerTitle>
 						<DrawerDescription>

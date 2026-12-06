@@ -88,7 +88,6 @@ export function NavChat() {
 					</SidebarMenuButton>
 				)}
 				<SidebarMenuAction
-					showOnHover
 					title="New message"
 					onClick={() => setIsNewMessageOpen(true)}
 				>
@@ -159,11 +158,12 @@ function ChannelSubMenu({
 								/>
 							}
 						>
-							{channel.kind === "direct_message" ? (
-								<span className="flex size-[18px] shrink-0 items-center justify-center rounded-[5px] bg-zinc-700 text-[9px] font-semibold">
+							{channel.kind === "direct_message" && (
+								<span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-muted text-[9px] font-bold">
 									{channel.initials ?? <IconUsers className="size-3" />}
 								</span>
-							) : (
+							)}
+							{channel.kind !== "direct_message" && (
 								<ChannelIcon channel={channel} />
 							)}
 							<span className="min-w-0 flex-1 truncate">{channel.name}</span>
@@ -174,7 +174,7 @@ function ChannelSubMenu({
 								/>
 							)}
 							{channel.unreadCount > 0 && !isActive && !channel.isMuted && (
-								<span className="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-md bg-sidebar-primary px-1.5 text-xs font-semibold text-sidebar-primary-foreground">
+								<span className="flex h-4.5 min-w-4.5 shrink-0 items-center justify-center rounded-full bg-sidebar-primary px-1.5 text-xs font-semibold text-sidebar-primary-foreground">
 									{channel.unreadCount > 99 ? "99+" : channel.unreadCount}
 								</span>
 							)}

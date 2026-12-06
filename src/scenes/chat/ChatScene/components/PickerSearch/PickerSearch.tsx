@@ -9,7 +9,7 @@ export function PickerSearch(props: ComponentProps<typeof Input>) {
 			<Input
 				autoFocus
 				aria-label={props.placeholder}
-				className="h-10 bg-white/[0.043] pl-[30px] text-base md:h-[34px] md:text-[13px] dark:bg-white/[0.043]"
+				className="pl-8 md:text-[13px]"
 				{...props}
 			/>
 		</div>

@@ -125,7 +125,7 @@ export const ChatScene = ({ channelId, threadMessageId }: ChatSceneProps) => {
 		>
 			<AppSidebar />
 			<SidebarInset
-				className="h-svh overflow-hidden md:h-[calc(100svh-1rem)]"
+				className="h-svh overflow-hidden"
 				style={
 					spaceAboveKeyboard && {
 						...spaceAboveKeyboard,

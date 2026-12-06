@@ -133,7 +133,6 @@ function ShareToChatForm({
 			<Input
 				placeholder="Add a message (optional)"
 				aria-label="Add a message (optional)"
-				className="h-9 bg-white/[0.043] dark:bg-white/[0.043]"
 				{...form.register("note")}
 			/>
 			{form.formState.errors.root && (
