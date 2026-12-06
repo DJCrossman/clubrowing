@@ -101,7 +101,7 @@ export const GroupShell = ({
 							preferences={notificationPreferences}
 							isLoading={isLoadingNotifications}
 							onPreferenceChange={onNotificationPreferenceChange}
-							className="size-control border border-input"
+							className="border border-input md:size-control-sm"
 						/>
 					</div>
 				</div>

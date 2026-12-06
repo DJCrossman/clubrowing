@@ -62,7 +62,7 @@ export function GroupTabs({
 					)}
 				>
 					<Icon
-						className={cn("size-3.5 max-sm:size-[18px]", isPage && "size-4")}
+						className={cn("size-3.5 max-sm:size-4.5", isPage && "size-4")}
 					/>
 					<span className={cn("hidden sm:inline", isPage && "inline")}>
 						{label}
