@@ -19,6 +19,7 @@ import { countNotifiable } from "@/lib/schedule/changes";
 import {
 	CLUB_TIMEZONE,
 	formatWeekRange,
+	parseWeekStart,
 	startOfWeek,
 } from "@/lib/schedule/week";
 import { toastError, withErrorToast } from "@/lib/toast";
@@ -91,6 +92,7 @@ export const ScheduleView = ({
 	const defaultDay =
 		schedule.days.find((day) => day.isToday)?.date ?? schedule.weekStart;
 
+	const utils = trpcClient.useUtils();
 	const rsvp = trpcClient.schedule.rsvp.useMutation();
 	const nudge = trpcClient.schedule.nudge.useMutation();
 	const createEvent = trpcClient.schedule.createEvent.useMutation();
@@ -138,7 +140,32 @@ export const ScheduleView = ({
 				);
 				if (parsed) workouts.set(description, parsed);
 			}
-			return { events, workouts };
+			const weeks = await Promise.all(
+				[
+					...new Set(
+						events
+							.filter((event) => event.type === "training" && !event.startTime)
+							.map((event) => parseWeekStart(event.date).toISODate()),
+					),
+				].map((weekStart) =>
+					utils.schedule.getWeek.fetch({ weekStart, type: "training" }),
+				),
+			);
+			const emptySessionStartTimes = new Map(
+				weeks.flatMap(({ days }) =>
+					days.map((day): [string, string[]] => [
+						day.date,
+						day.events
+							.filter((event) => !event.allDay && !event.workout)
+							.map((event) =>
+								DateTime.fromISO(event.startAt, {
+									zone: event.timezone,
+								}).toFormat("HH:mm"),
+							),
+					]),
+				),
+			);
+			return { events, workouts, emptySessionStartTimes };
 		},
 	});
 

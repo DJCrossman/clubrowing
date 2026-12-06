@@ -18,7 +18,7 @@ interface PaceTarget {
 }
 
 const FILLER_WORDS =
-	/(?:@\s*)?\bmax rate\b|\b(?:steady state|ss|easy|row|erg|time trial|tt|ut2|ut1|warm[ -]?up)\b/g;
+	/(?:@\s*)?\bmax rate\b|\b(?:erg|row|spin|bike|run|ski)(?:\s*\/\s*(?:erg|row|spin|bike|run|ski))+\b|\b(?:steady state|ss|easy|row|erg|time trial|tt|ut2|ut1|warm[ -]?up)\b/g;
 const MEASURE = String.raw`(\d+(?:\.\d+)?)\s*(minutes?|mins?|km|k|m|')`;
 const PACE = String.raw`@\s*(2k|6k)\s*([+-])\s*(\d+)\s*(?:''|")?`;
 const REST = String.raw`(?:w\/|\/|r)\s*\d+(?:\.\d+)?\s*(?:'|minutes?|mins?)(?:\s*(?:(?:active\s+)?(?:rest|recovery)|r))?`;
@@ -37,8 +37,12 @@ const TRAILING_BRACKET = /\s*\(([^()]*)\)\s*$/;
 const BURST_NOTE =
 	/\s*w\/\s*\d+\s*stroke bursts?\s+at the\s+(\d+\s*'(?:\s*(?:,|,?\s*and)\s*\d+\s*')*)\s*marks?\b/;
 const UNITLESS_REPEATS = /^(\d+)\s*x\s*(\d+)$/;
-const INTENSITY_LINE = /^\s*c[1-6]\s*$/gm;
+const INTENSITY_LINE = /^\s*c[1-6](?:\s*\/\s*c[1-6])?\s*$/gm;
 const BULLET = /^\s*[-•]/gm;
+// A coach asks for the upper end of a range of times ("70-90'"), so it is the
+// one counted.
+const TIME_RANGE =
+	/\b\d+(?:\.\d+)?[ \t]*-[ \t]*(\d+(?:\.\d+)?[ \t]*(?:minutes?|mins?|'))/g;
 const LEADING_WARM_UP = new RegExp(
 	String.raw`^\s*${MEASURE}\s*warm[ -]?up\s*[,;\n]`,
 );
@@ -56,7 +60,8 @@ export function parseWorkoutDescription(
 		.replace(/[‐‑‒–—−]/g, "-")
 		.replace(/×/g, "x")
 		.replace(INTENSITY_LINE, "")
-		.replace(BULLET, "");
+		.replace(BULLET, "")
+		.replace(TIME_RANGE, "$1");
 	// A warm-up before the work is not an interval of it; one further on stays
 	// ambiguous (see below).
 	const warmUp = normalized.match(LEADING_WARM_UP);

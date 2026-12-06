@@ -38,6 +38,7 @@ export type ReadEventsPrompt = (input: {
 }) => Promise<{
 	events: ParsedPromptEvent[];
 	workouts: Map<string, ParseDescriptionResult>;
+	emptySessionStartTimes: Map<string, string[]>;
 }>;
 
 const PLACEHOLDERS: Record<EventType, string> = {
@@ -235,18 +236,23 @@ export function EventPromptForm({
 					event.preventDefault();
 					setError(null);
 					try {
-						const { events, workouts } = await onReadEventsPrompt({
-							prompt: prompt.trim(),
-							type,
-							startDate,
-							repeatUntil: repeatUntil || undefined,
-						});
+						const { events, workouts, emptySessionStartTimes } =
+							await onReadEventsPrompt({
+								prompt: prompt.trim(),
+								type,
+								startDate,
+								repeatUntil: repeatUntil || undefined,
+							});
 						const parsed = events.flatMap((promptEvent): PromptItem[] => {
-							const values = getPromptEventFormValues(
-								promptEvent,
-								promptEvent.workout &&
+							const values = getPromptEventFormValues({
+								event: promptEvent,
+								parsedWorkout:
+									promptEvent.workout &&
 									workouts.get(promptEvent.workout.description),
-							);
+								emptySessionStartTimes: emptySessionStartTimes.get(
+									promptEvent.date,
+								),
+							});
 							const event = eventFormSchema.safeParse(values);
 							return event.success ? [{ event: event.data, values }] : [];
 						});

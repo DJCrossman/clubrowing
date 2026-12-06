@@ -814,6 +814,78 @@ test(
 );
 
 test(
+	"a coach's prompt without a time gives its workout to the day's empty training event",
+	{ tag: "@desktop" },
+	async ({ page }) => {
+		await signInAs(page, "admin");
+		// A Saturday far enough out that no other run has a session on it.
+		const saturday = DateTime.now()
+			.setZone("America/Regina")
+			.plus({ weeks: 10 + Math.floor(Math.random() * 500) })
+			.startOf("week")
+			.plus({ days: 5, hours: 7 });
+		const title = `Morning ERG ${Date.now()}`;
+		expect(
+			(
+				await page.request.post("/api/v1/trpc/schedule.createEvent", {
+					data: { type: "training", title, startAt: saturday.toISO() },
+				})
+			).status(),
+		).toBe(200);
+
+		const promptTitle = `Prompted ${title}`;
+		await page.route("**/api/v1/events/parse-prompt", (route) =>
+			route.fulfill({
+				json: {
+					events: [
+						{
+							type: "training",
+							title: promptTitle,
+							date: saturday.toISODate(),
+							allDay: false,
+							workout: {
+								description: "2x6km @ R20",
+								activityType: "erg",
+								intensityCategory: "C5",
+							},
+						},
+					],
+				},
+			}),
+		);
+		await page.goto(`/schedule?week=${saturday.toISODate()}&action=create`);
+		const drawer = page.getByRole("dialog");
+		await drawer
+			.getByRole("button", { name: "Create several events from a prompt" })
+			.click();
+		await drawer
+			.getByRole("textbox", { name: "Describe the events" })
+			.fill("Saturday 2x6km @ R20");
+		await drawer.getByRole("button", { name: "Preview events" }).click();
+		await expect(drawer.getByText(/^Sat \d+ \w+ · 7:00 AM$/)).toBeVisible();
+		await drawer.getByRole("button", { name: "Create 1 event" }).click();
+		await expect(drawer).toBeHidden();
+		await expect(
+			page.getByText("1 workout added to an existing session"),
+		).toBeVisible();
+
+		await expect(
+			page.getByRole("link", { name: promptTitle, includeHidden: true }),
+		).toHaveCount(0);
+		const event = page.getByRole("link", {
+			name: title,
+			exact: true,
+			includeHidden: true,
+		});
+		await expect(event).toHaveCount(1);
+		await page.goto((await event.getAttribute("href")) ?? "");
+		const details = page.getByRole("dialog");
+		await expect(details.getByRole("heading", { name: title })).toBeVisible();
+		await expect(details.getByText("2x6km @ R20")).toBeVisible();
+	},
+);
+
+test(
 	"an event in Up next on the dashboard opens its details",
 	{ tag: "@phone" },
 	async ({ page }) => {

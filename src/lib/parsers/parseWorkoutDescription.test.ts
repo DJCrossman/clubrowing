@@ -396,6 +396,49 @@ describe("parseWorkoutDescription", () => {
 				})),
 			},
 		],
+		[
+			"C5/C4\n\n-20’ warm-up\n\n-3x15’ @2k+14” w/5’ active recovery",
+			{
+				workoutType: "time",
+				elapsedTime: 2_700_000,
+				intervalCount: 3,
+				fragments: Array.from({ length: 3 }, () => ({
+					elapsedTime: 900_000,
+					relativeTo: "2K",
+					relativeSplitMs: 14_000,
+				})),
+			},
+		],
+		[
+			"C4 / C3\n\n-20’ warm-up\n\n-4x10’ @ 2k+8” w/5’ active recovery",
+			{
+				workoutType: "time",
+				elapsedTime: 2_400_000,
+				intervalCount: 4,
+				fragments: Array.from({ length: 4 }, () => ({
+					elapsedTime: 600_000,
+					relativeTo: "2K",
+					relativeSplitMs: 8_000,
+				})),
+			},
+		],
+		[
+			"C3\n\n-40’ warm-up\n\n-4x5’ @ 2k+3” w/5’ active recovery",
+			{
+				workoutType: "time",
+				elapsedTime: 1_200_000,
+				intervalCount: 4,
+				fragments: Array.from({ length: 4 }, () => ({
+					elapsedTime: 300_000,
+					relativeTo: "2K",
+					relativeSplitMs: 3_000,
+				})),
+			},
+		],
+		[
+			"C6\n\n-70-90’ erg/spin/run (broken up as needed)",
+			{ workoutType: "time", elapsedTime: 5_400_000, intervalCount: 1 },
+		],
 	])("parses %j without the AI", (description, expected) => {
 		expect(parseWorkoutDescription(description)).toStrictEqual(expected);
 	});
@@ -428,6 +471,7 @@ describe("parseWorkoutDescription", () => {
 		"90', 2x30' @ 6k+20\", 10'",
 		"20’ warm-up, stretching and core",
 		"25’, 25’ w/2’ rest, 20’",
+		"S&C/60’ C6 X-Train or OFF",
 	])("leaves %j to the AI", (description) => {
 		expect(parseWorkoutDescription(description)).toBeUndefined();
 	});

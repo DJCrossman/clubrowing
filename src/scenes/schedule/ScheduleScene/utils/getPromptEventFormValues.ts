@@ -3,13 +3,24 @@ import type { ParseDescriptionResult } from "@/app/api/v1/workouts/parse-descrip
 import type { EventFormInput } from "@/schemas";
 import { getNewEventFormValues } from "./getEventFormValues";
 
-export function getPromptEventFormValues(
-	event: ParsedPromptEvent,
-	parsedWorkout?: ParseDescriptionResult,
-): EventFormInput {
+export function getPromptEventFormValues({
+	event,
+	parsedWorkout,
+	emptySessionStartTimes = [],
+}: {
+	event: ParsedPromptEvent;
+	parsedWorkout?: ParseDescriptionResult;
+	emptySessionStartTimes?: string[];
+}): EventFormInput {
 	const defaults = getNewEventFormValues(event.date);
-	const allDay = event.allDay && !event.startTime;
-	const startTime = allDay ? "" : (event.startTime ?? defaults.startTime);
+	const sessionStartTime = findSessionStartTime({
+		event,
+		emptySessionStartTimes,
+	});
+	const allDay = event.allDay && !event.startTime && !sessionStartTime;
+	const startTime = allDay
+		? ""
+		: (event.startTime ?? sessionStartTime ?? defaults.startTime);
 	const endTime =
 		allDay || !event.endTime || event.endTime <= startTime ? "" : event.endTime;
 	return {
@@ -47,4 +58,18 @@ function getWorkoutType({
 	if (workoutType === "time" && !elapsedTime) return "other";
 	if (workoutType === "distance" && !distance) return "other";
 	return workoutType;
+}
+
+// A session written without a time fills the day's one empty training session.
+function findSessionStartTime({
+	event,
+	emptySessionStartTimes,
+}: {
+	event: ParsedPromptEvent;
+	emptySessionStartTimes: string[];
+}): string | undefined {
+	if (event.type !== "training" || emptySessionStartTimes.length !== 1) {
+		return undefined;
+	}
+	return emptySessionStartTimes[0];
 }

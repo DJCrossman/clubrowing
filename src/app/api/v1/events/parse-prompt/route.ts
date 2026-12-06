@@ -4,6 +4,7 @@ import { z } from "zod";
 import { generateObjectFromPrompt } from "@/lib/ai/generateObject";
 import { PARSE_EVENTS_PROMPT } from "@/lib/ai/prompts/parse-events-prompt.prompt";
 import { requireAuth } from "@/lib/auth";
+import { parseTrainingWeek } from "@/lib/parsers/parseTrainingWeek";
 import {
 	findPromptRange,
 	isRepeatPrompt,
@@ -44,6 +45,8 @@ const aiEventSchema = z.object({
 		.optional()
 		.catch(undefined),
 });
+
+export type PromptEvent = z.infer<typeof aiEventSchema>;
 
 export type ParsedPromptEvent = Omit<
 	z.infer<typeof aiEventSchema>,
@@ -94,18 +97,20 @@ export async function POST(request: Request) {
 			? promptRange
 			: undefined;
 
-	let aiEvents: z.infer<typeof aiEventSchema>[];
-	try {
-		({ events: aiEvents } = await generateObjectFromPrompt({
-			prompt: `${PARSE_EVENTS_PROMPT}\nSTART DATE: ${startDate} (${DateTime.fromISO(startDate).toFormat("cccc")})\nTYPE: every event is "${type}".\n\nREQUEST:\n${prompt}`,
-			schema: z.object({ events: z.array(aiEventSchema) }),
-		}));
-	} catch (error) {
-		const message = error instanceof Error ? error.message : String(error);
-		return NextResponse.json(
-			{ error: `AI generation failed: ${message}` },
-			{ status: 502 },
-		);
+	let aiEvents = parseTrainingWeek(prompt, startDate);
+	if (!aiEvents) {
+		try {
+			({ events: aiEvents } = await generateObjectFromPrompt({
+				prompt: `${PARSE_EVENTS_PROMPT}\nSTART DATE: ${startDate} (${DateTime.fromISO(startDate).toFormat("cccc")})\nTYPE: every event is "${type}".\n\nREQUEST:\n${prompt}`,
+				schema: z.object({ events: z.array(aiEventSchema) }),
+			}));
+		} catch (error) {
+			const message = error instanceof Error ? error.message : String(error);
+			return NextResponse.json(
+				{ error: `AI generation failed: ${message}` },
+				{ status: 502 },
+			);
+		}
 	}
 
 	const events = aiEvents.flatMap((item): ParsedPromptEvent[] => {
