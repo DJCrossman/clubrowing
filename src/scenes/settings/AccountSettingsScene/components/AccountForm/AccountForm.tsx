@@ -56,7 +56,10 @@ export function AccountForm({
 
 	return (
 		<Form {...form}>
-			<form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-6">
+			<form
+				onSubmit={form.handleSubmit(handleSubmit)}
+				className="grid grid-cols-2 gap-x-3 gap-y-4 md:grid-cols-[repeat(auto-fit,minmax(min(17.5rem,100%),1fr))] md:gap-4"
+			>
 				<FormField
 					control={form.control}
 					name="firstName"
@@ -87,7 +90,7 @@ export function AccountForm({
 					control={form.control}
 					name="nickname"
 					render={({ field }) => (
-						<FormItem>
+						<FormItem className="max-md:col-span-2">
 							<FormLabel>Preferred Name</FormLabel>
 							<FormControl>
 								<Input placeholder="Johnny" {...field} />
@@ -100,7 +103,7 @@ export function AccountForm({
 					control={form.control}
 					name="phone"
 					render={() => (
-						<FormItem>
+						<FormItem className="max-md:col-span-2">
 							<FormLabel>Phone</FormLabel>
 							<FormControl>
 								<PhoneInput
@@ -118,7 +121,7 @@ export function AccountForm({
 					control={form.control}
 					name="gender"
 					render={({ field }) => (
-						<FormItem>
+						<FormItem className="max-md:col-span-2">
 							<FormLabel>Gender</FormLabel>
 							<FormControl>
 								<Select
@@ -155,7 +158,7 @@ export function AccountForm({
 					control={form.control}
 					name="dateOfBirth"
 					render={({ field }) => (
-						<FormItem>
+						<FormItem className="max-md:col-span-2">
 							<FormLabel>Date of Birth</FormLabel>
 							<FormControl>
 								<DateInput {...field} />
@@ -210,7 +213,7 @@ export function AccountForm({
 						</FormItem>
 					)}
 				/>
-				<div className="flex justify-end">
+				<div className="col-span-full flex justify-end">
 					<Button type="submit" className="w-full md:w-auto">
 						Save Changes
 					</Button>

@@ -50,26 +50,26 @@ export const AccountSettingsScene = () => {
 		});
 
 	return (
-		<>
-			<div className="mb-4 flex items-center gap-4 md:hidden">
+		<div className="flex w-full max-w-180 flex-col gap-4 md:gap-5">
+			<div className="flex items-center gap-3.5 md:gap-4">
 				<span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-input text-2xl font-bold text-foreground">
 					{initials}
 				</span>
 				<div className="min-w-0">
-					<p className="truncate text-xl font-bold tracking-tight">
+					<p className="truncate text-xl font-bold tracking-tight md:text-lg md:font-semibold">
 						{[user.firstName, user.lastName].filter(Boolean).join(" ")}
 					</p>
 					{memberSince && (
-						<p className="text-[15px] text-muted-foreground">
+						<p className="text-[15px] text-muted-foreground md:text-[13px]">
 							Member since {memberSince}
 						</p>
 					)}
 				</div>
 			</div>
-			<Card>
+			<Card className="md:gap-5">
 				<CardHeader className="max-md:hidden">
-					<CardTitle>My Account</CardTitle>
-					<CardDescription>
+					<CardTitle className="text-[15px]">My Account</CardTitle>
+					<CardDescription className="text-[13px]">
 						Manage your personal information and preferences
 					</CardDescription>
 				</CardHeader>
@@ -95,6 +95,6 @@ export const AccountSettingsScene = () => {
 					/>
 				</CardContent>
 			</Card>
-		</>
+		</div>
 	);
 };

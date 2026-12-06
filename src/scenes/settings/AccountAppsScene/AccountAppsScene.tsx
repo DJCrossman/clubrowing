@@ -209,10 +209,10 @@ export const AccountAppsScene = ({
 		return (
 			<div className="space-y-6">
 				<div className="max-md:hidden">
-					<h2 className="text-2xl font-bold tracking-tight">
+					<h2 className="text-xl font-bold tracking-tight">
 						Connected Applications
 					</h2>
-					<p className="text-muted-foreground">
+					<p className="text-sm text-muted-foreground">
 						Connect your training apps to sync activities automatically.
 					</p>
 				</div>
@@ -224,15 +224,15 @@ export const AccountAppsScene = ({
 	return (
 		<div className="space-y-6">
 			<div className="max-md:hidden">
-				<h2 className="text-2xl font-bold tracking-tight">
+				<h2 className="text-xl font-bold tracking-tight">
 					Connected Applications
 				</h2>
-				<p className="text-muted-foreground">
+				<p className="text-sm text-muted-foreground">
 					Manage your third-party app integrations
 				</p>
 			</div>
 
-			<div className="grid gap-4 md:grid-cols-2 md:gap-6">
+			<div className="grid w-full max-w-240 gap-4 md:grid-cols-[repeat(auto-fit,minmax(min(21.25rem,100%),1fr))] md:gap-5">
 				{integrations.map((app) => {
 					const isConnected = checkIfConnected({ user, app });
 					const showCredentialForm =
@@ -244,12 +244,15 @@ export const AccountAppsScene = ({
 									<div className="flex items-center gap-4">
 										<ApplicationIcon id={app.id} />
 										<div>
-											<CardTitle className="max-md:text-lg">
+											<CardTitle className="text-lg md:text-[15px]">
 												{app.name}
 											</CardTitle>
 											<Badge
-												variant={isConnected ? "default" : "secondary"}
-												className="mt-2 max-md:hidden"
+												variant="secondary"
+												className={cn(
+													"mt-1.5 max-md:hidden",
+													isConnected && "bg-success-tint text-success",
+												)}
 											>
 												{isConnected ? "Connected" : "Not Connected"}
 											</Badge>
@@ -257,7 +260,7 @@ export const AccountAppsScene = ({
 												className={cn(
 													"mt-1 text-sm font-medium md:hidden",
 													isConnected
-														? "text-emerald-600 dark:text-emerald-400"
+														? "text-success"
 														: "text-muted-foreground",
 												)}
 											>
@@ -285,7 +288,7 @@ export const AccountAppsScene = ({
 									/>
 								)}
 							</CardContent>
-							<CardFooter className="gap-2 max-md:px-4">
+							<CardFooter className="mt-auto gap-2 empty:hidden max-md:px-4">
 								{!isConnected && app.authType === "oauth" && (
 									<Button
 										className="w-full"

@@ -6,7 +6,6 @@ import {
 	IconChevronRight,
 	IconLogout,
 	IconMessage,
-	type IconProps,
 	IconSailboat2,
 	IconTreadmill,
 	IconUserCircle,
@@ -15,7 +14,7 @@ import {
 } from "@tabler/icons-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { type ComponentType, type ReactNode, useEffect } from "react";
+import { useEffect } from "react";
 import { AppSidebar } from "@/components/app-sidebar";
 import { SiteHeader } from "@/components/site-header";
 import { Heading } from "@/components/ui/heading";
@@ -24,7 +23,7 @@ import { useCurrentUser } from "@/hooks/useAuth";
 import { MOBILE_BREAKPOINT } from "@/hooks/useIsMobile";
 import { openFeedback } from "@/lib/feedback";
 import { routes } from "@/lib/routes";
-import { cn } from "@/lib/utils";
+import { MoreGroup, MoreRow } from "./components";
 
 export const MoreScene = () => {
 	const router = useRouter();
@@ -59,7 +58,7 @@ export const MoreScene = () => {
 			<AppSidebar />
 			<SidebarInset>
 				<SiteHeader breadcrumbs={[{ label: "More" }]} />
-				<div className="flex w-full max-w-xl flex-col gap-5 p-4 lg:px-6">
+				<div className="flex w-full max-w-xl flex-col gap-5 px-4 pt-5 pb-6 lg:px-6">
 					<Heading as="h1">More</Heading>
 					<Link
 						href={routes.settings.account()}
@@ -76,7 +75,7 @@ export const MoreScene = () => {
 									.join(" · ")}
 							</span>
 						</span>
-						<IconChevronRight className="size-5 shrink-0 text-muted-foreground" />
+						<IconChevronRight className="size-5 shrink-0 text-faint-foreground" />
 					</Link>
 					<MoreGroup title="Club">
 						<MoreRow
@@ -140,87 +139,5 @@ export const MoreScene = () => {
 				</div>
 			</SidebarInset>
 		</SidebarProvider>
-	);
-};
-
-const MoreGroup = ({
-	title,
-	children,
-}: {
-	title?: string;
-	children: ReactNode;
-}) => (
-	<section className="flex flex-col gap-1.5">
-		{title && (
-			<h2 className="px-1 text-[13px] font-semibold tracking-wide text-muted-foreground uppercase">
-				{title}
-			</h2>
-		)}
-		<div className="divide-y overflow-hidden rounded-xl border bg-card text-card-foreground">
-			{children}
-		</div>
-	</section>
-);
-
-const TINTS = {
-	neutral: "bg-muted text-foreground/80",
-	green:
-		"bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400",
-	purple:
-		"bg-violet-500/10 text-violet-600 dark:bg-violet-500/20 dark:text-violet-400",
-	red: "bg-destructive/10 text-destructive dark:bg-destructive/20",
-};
-
-const MoreRow = ({
-	href,
-	onClick,
-	icon: Icon,
-	tint = "neutral",
-	prefetch,
-	children,
-}: {
-	icon: ComponentType<IconProps>;
-	tint?: keyof typeof TINTS;
-	prefetch?: boolean;
-	children: ReactNode;
-} & (
-	| { href: string; onClick?: never }
-	| { href?: never; onClick: () => void }
-)) => {
-	const content = (
-		<>
-			<span
-				className={cn(
-					"flex size-8 shrink-0 items-center justify-center rounded-[9px]",
-					TINTS[tint],
-				)}
-			>
-				<Icon className="size-[18px]" />
-			</span>
-			<span className="flex-1 truncate text-base">{children}</span>
-			{!onClick && (
-				<IconChevronRight className="size-5 shrink-0 text-muted-foreground" />
-			)}
-		</>
-	);
-	const className = cn(
-		"flex min-h-13 items-center gap-3 px-3.5 hover:bg-muted",
-		tint === "red" && "text-destructive",
-	);
-	if (onClick) {
-		return (
-			<button
-				type="button"
-				onClick={onClick}
-				className={cn(className, "w-full text-left")}
-			>
-				{content}
-			</button>
-		);
-	}
-	return (
-		<Link href={href} prefetch={prefetch} className={className}>
-			{content}
-		</Link>
 	);
 };
