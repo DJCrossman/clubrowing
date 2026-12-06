@@ -3,14 +3,7 @@
 import { IconSparkles } from "@tabler/icons-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import {
-	Drawer,
-	DrawerCloseButton,
-	DrawerContent,
-	DrawerDescription,
-	DrawerHeader,
-	DrawerTitle,
-} from "@/components/ui/drawer";
+import { Drawer, DrawerContent } from "@/components/ui/drawer";
 import type { CreateEvent, EventFormInput } from "@/schemas";
 import { getNewEventFormValues } from "../../utils/getEventFormValues";
 import { EventCreateForm } from "../EventCreateForm/EventCreateForm";
@@ -50,37 +43,24 @@ export const EventCreateDrawer = ({
 		onOpenChange={(open) => !open && onClose()}
 		direction="right"
 	>
-		<DrawerContent className="data-[vaul-drawer-direction=right]:sm:max-w-md">
-			<DrawerHeader className="flex flex-row items-center justify-between border-b">
-				<div>
-					<DrawerTitle>New event</DrawerTitle>
-					<DrawerDescription>
-						Add a training, regatta, volunteer shift or social
-					</DrawerDescription>
-				</div>
-				<DrawerCloseButton />
-			</DrawerHeader>
-			<div className="flex-1 overflow-y-auto p-6">
-				{isOpen && (
-					<EventCreateBody
-						defaultDate={defaultDate}
-						defaultValues={defaultValues}
-						isReadingEventsPrompt={isReadingEventsPrompt}
-						isReadingWorkoutDescription={isReadingWorkoutDescription}
-						onReadEventsPrompt={onReadEventsPrompt}
-						onReadWorkoutDescription={onReadWorkoutDescription}
-						onClose={onClose}
-						onSubmit={onSubmit}
-						onSubmitMany={onSubmitMany}
-					/>
-				)}
-			</div>
+		<DrawerContent className="data-[vaul-drawer-direction=right]:sm:max-w-140">
+			<EventCreateBody
+				defaultDate={defaultDate}
+				defaultValues={defaultValues}
+				isReadingEventsPrompt={isReadingEventsPrompt}
+				isReadingWorkoutDescription={isReadingWorkoutDescription}
+				onReadEventsPrompt={onReadEventsPrompt}
+				onReadWorkoutDescription={onReadWorkoutDescription}
+				onClose={onClose}
+				onSubmit={onSubmit}
+				onSubmitMany={onSubmitMany}
+			/>
 		</DrawerContent>
 	</Drawer>
 );
 
-// Mounted only while the drawer is open, so each opening starts on the
-// single-event form.
+// DrawerContent unmounts once its closing animation ends, so each opening
+// starts on the single-event form.
 const EventCreateBody = ({
 	defaultDate,
 	defaultValues,

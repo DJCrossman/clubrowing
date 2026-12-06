@@ -6,6 +6,7 @@ import { useFormContext } from "react-hook-form";
 import type { ParseDescriptionResult } from "@/app/api/v1/workouts/parse-description/route";
 import {
 	FormControl,
+	FormDescription,
 	FormField,
 	FormItem,
 	FormLabel,
@@ -134,6 +135,10 @@ export const WorkoutFields = ({
 								}}
 							/>
 						</FormControl>
+						<FormDescription className="text-xs">
+							Describe it in plain words. The intervals and fields below fill
+							in.
+						</FormDescription>
 						<FormMessage />
 					</FormItem>
 				)}
@@ -159,7 +164,7 @@ export const WorkoutFields = ({
 									const value = values[0];
 									if (value) field.onChange(value);
 								}}
-								className="w-full"
+								className="grid w-full grid-cols-6 gap-1.5"
 							>
 								{INTENSITY_VALUES.map((category) => (
 									<ToggleGroupItem
@@ -167,9 +172,9 @@ export const WorkoutFields = ({
 										value={category}
 										aria-label={`Intensity ${category}`}
 										className={cn(
+											"rounded-lg font-semibold tabular-nums first:rounded-lg last:rounded-lg",
 											intensityColorMap[category],
 											intensityActiveSelectorMap[category],
-											"data-pressed:ring-2 data-pressed:ring-primary",
 										)}
 									>
 										{category}
@@ -206,66 +211,76 @@ export const WorkoutFields = ({
 					</FormItem>
 				)}
 			/>
-			<FormField
-				control={control}
-				name="workout.distance"
-				render={({ field }) => (
-					<FormItem hidden={workoutType !== "distance"}>
-						<FormLabel isRequired>Distance (m)</FormLabel>
-						<FormControl>
-							<Input
-								type="number"
-								min={0}
-								step={1}
-								placeholder="e.g. 5000"
-								value={field.value ?? ""}
-								onChange={(event) =>
-									field.onChange(
-										event.target.value === ""
-											? null
-											: Number(event.target.value),
-									)
-								}
-								onBlur={field.onBlur}
-								name={field.name}
-								ref={field.ref}
-							/>
-						</FormControl>
-						<FormMessage />
-					</FormItem>
-				)}
-			/>
-			<FormField
-				control={control}
-				name="workout.elapsedTime"
-				render={({ field }) => (
-					<FormItem hidden={workoutType !== "time"}>
-						<FormLabel isRequired>Elapsed time (min)</FormLabel>
-						<FormControl>
-							<Input
-								type="number"
-								min={0}
-								step={1}
-								placeholder="e.g. 60"
-								value={
-									field.value === null ? "" : Math.round(field.value / 60_000)
-								}
-								onChange={(event) =>
-									field.onChange(
-										event.target.value === ""
-											? null
-											: Number(event.target.value) * 60_000,
-									)
-								}
-								onBlur={field.onBlur}
-								name={field.name}
-								ref={field.ref}
-							/>
-						</FormControl>
-						<FormMessage />
-					</FormItem>
-				)}
-			/>
+			<div
+				hidden={workoutType !== "distance"}
+				className="grid gap-3 md:grid-cols-2"
+			>
+				<FormField
+					control={control}
+					name="workout.distance"
+					render={({ field }) => (
+						<FormItem>
+							<FormLabel isRequired>Distance (m)</FormLabel>
+							<FormControl>
+								<Input
+									type="number"
+									min={0}
+									step={1}
+									placeholder="e.g. 5000"
+									value={field.value ?? ""}
+									onChange={(event) =>
+										field.onChange(
+											event.target.value === ""
+												? null
+												: Number(event.target.value),
+										)
+									}
+									onBlur={field.onBlur}
+									name={field.name}
+									ref={field.ref}
+								/>
+							</FormControl>
+							<FormMessage />
+						</FormItem>
+					)}
+				/>
+			</div>
+			<div
+				hidden={workoutType !== "time"}
+				className="grid gap-3 md:grid-cols-2"
+			>
+				<FormField
+					control={control}
+					name="workout.elapsedTime"
+					render={({ field }) => (
+						<FormItem>
+							<FormLabel isRequired>Elapsed time (min)</FormLabel>
+							<FormControl>
+								<Input
+									type="number"
+									min={0}
+									step={1}
+									placeholder="e.g. 60"
+									value={
+										field.value === null ? "" : Math.round(field.value / 60_000)
+									}
+									onChange={(event) =>
+										field.onChange(
+											event.target.value === ""
+												? null
+												: Number(event.target.value) * 60_000,
+										)
+									}
+									onBlur={field.onBlur}
+									name={field.name}
+									ref={field.ref}
+								/>
+							</FormControl>
+							<FormMessage />
+						</FormItem>
+					)}
+				/>
+			</div>
 		</>
 	);
 };

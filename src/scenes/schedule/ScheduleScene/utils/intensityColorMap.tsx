@@ -11,10 +11,10 @@ export const intensityColorMap = {
 } satisfies Record<IntensityCategory, string>;
 
 export const intensityActiveSelectorMap = {
-	C1: "data-pressed:bg-intensity-100 data-pressed:text-white",
-	C2: "data-pressed:bg-intensity-200 data-pressed:text-white",
-	C3: "data-pressed:bg-intensity-300 data-pressed:text-foreground",
-	C4: "data-pressed:bg-intensity-400 data-pressed:text-foreground",
-	C5: "data-pressed:bg-intensity-500 data-pressed:text-foreground",
-	C6: "data-pressed:bg-intensity-600 data-pressed:text-foreground",
+	C1: "data-pressed:bg-intensity-100/20 data-pressed:text-white data-pressed:inset-ring-2 data-pressed:inset-ring-primary",
+	C2: "data-pressed:bg-intensity-200/20 data-pressed:text-white data-pressed:inset-ring-2 data-pressed:inset-ring-primary",
+	C3: "data-pressed:bg-intensity-300/20 data-pressed:text-foreground data-pressed:inset-ring-2 data-pressed:inset-ring-primary",
+	C4: "data-pressed:bg-intensity-400/20 data-pressed:text-foreground data-pressed:inset-ring-2 data-pressed:inset-ring-primary",
+	C5: "data-pressed:bg-intensity-500/20 data-pressed:text-foreground data-pressed:inset-ring-2 data-pressed:inset-ring-primary",
+	C6: "data-pressed:bg-intensity-600/20 data-pressed:text-foreground data-pressed:inset-ring-2 data-pressed:inset-ring-primary",
 } satisfies Record<IntensityCategory, string>;
