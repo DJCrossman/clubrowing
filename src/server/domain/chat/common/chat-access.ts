@@ -161,11 +161,13 @@ export function ensureEveryoneChannel(db: Db) {
 	});
 }
 
-export function ensureGroupChannel(db: Db, groupId: string) {
-	return db.channel.upsert({
+export async function ensureGroupChannel(db: Db, groupId: string) {
+	await db.channel.createMany({
+		data: [{ kind: "group", groupId }],
+		skipDuplicates: true,
+	});
+	return db.channel.findUniqueOrThrow({
 		where: { groupId },
-		create: { kind: "group", groupId },
-		update: {},
 		select: { id: true },
 	});
 }
