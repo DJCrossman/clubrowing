@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 import { signInAs } from "./sign-in";
 
 test("the ERGs page is in the sidebar on desktop and in More on a phone", async ({
@@ -131,3 +131,138 @@ test(
 		await expect(drawer.getByRole("button", { name: "My erg" })).toHaveCount(0);
 	},
 );
+
+// Each test logs on an erg of its own: the seeded ergs' distances are asserted above.
+test(
+	"an admin logs an erg's meters and a service, and the reading corrects its total distance",
+	{ tag: "@phone" },
+	async ({ page }) => {
+		await signInAs(page, "admin");
+		const id = await createClubErg({ page, name: `Logbook ${Date.now()}` });
+		try {
+			await page.goto(`/ergs?ergId=${id}`);
+			const drawer = page.getByRole("dialog");
+			const totalDistance = drawer
+				.getByText("Total distance", { exact: true })
+				.locator("..");
+			await expect(
+				totalDistance.getByText("0 m", { exact: true }),
+			).toBeVisible();
+			await expect(drawer.getByText("No log entries yet")).toBeVisible();
+
+			await drawer.getByRole("button", { name: "Log meters" }).click();
+			await drawer.getByLabel("Lifetime meters").fill("4812300");
+			await drawer.getByRole("button", { name: "Save reading" }).click();
+			const entries = drawer.getByRole("list", { name: "Log entries" });
+			await expect(entries).toContainText("4,812,300 m");
+			await expect(entries).toContainText("Avery Coxwell");
+			await expect(
+				drawer.getByText("Last reading", { exact: true }).locator(".."),
+			).toContainText("4,812,300 m");
+			await expect(totalDistance).toContainText("4.8K km");
+
+			await drawer.getByRole("button", { name: "Log service" }).click();
+			await drawer.getByRole("button", { name: "Save service" }).click();
+			await expect(
+				drawer.getByText("Choose what was done", { exact: true }),
+			).toBeVisible();
+			await drawer.getByRole("button", { name: "Chain oiled" }).click();
+			await drawer.getByLabel("Notes").fill("Monitor batteries replaced");
+			await drawer.getByLabel("Cost (optional)").fill("64");
+			await drawer.getByRole("button", { name: "Save service" }).click();
+			const service = entries
+				.getByRole("listitem")
+				.filter({ hasText: "Chain oiled" });
+			await expect(service).toContainText("Service");
+			await expect(service).toContainText("$64.00");
+			await expect(service).toContainText("Monitor batteries replaced");
+			await expect(
+				drawer
+					.getByText("Since last service", { exact: true })
+					.locator("..")
+					.getByText("0 m", { exact: true }),
+			).toBeVisible();
+
+			await drawer.getByRole("button", { name: "Log meters" }).click();
+			await drawer.getByLabel("Lifetime meters").fill("4000000");
+			await drawer.getByRole("button", { name: "Save reading" }).click();
+			await expect(
+				drawer.getByText("Enter a reading of at least 4,812,300 m.", {
+					exact: true,
+				}),
+			).toBeVisible();
+		} finally {
+			// Ergs list by id, so a leftover erg could push the seeded ones off the first page.
+			await page.request.post("/api/v1/trpc/ergs.deleteErg", { data: { id } });
+		}
+	},
+);
+
+test(
+	"a member sees an erg's log without the buttons to log",
+	{ tag: "@desktop" },
+	async ({ page }) => {
+		await signInAs(page, "admin");
+		const id = await createClubErg({
+			page,
+			name: `Service log ${Date.now()}`,
+		});
+		try {
+			expect(
+				(
+					await page.request.post("/api/v1/trpc/ergs.logErgService", {
+						data: {
+							ergId: id,
+							date: "2026-09-12",
+							serviceType: "chainOiled",
+							meters: 4_499_900,
+						},
+					})
+				).ok(),
+			).toBe(true);
+			expect(
+				(
+					await page.request.post("/api/v1/trpc/ergs.logErgMeters", {
+						data: { ergId: id, date: "2026-10-20", meters: 4_812_300 },
+					})
+				).ok(),
+			).toBe(true);
+
+			await signInAs(page, "member");
+			await page.goto(`/ergs?ergId=${id}`);
+			const drawer = page.getByRole("dialog");
+			const entries = drawer
+				.getByRole("list", { name: "Log entries" })
+				.getByRole("listitem");
+			await expect(entries).toHaveCount(2);
+			await expect(entries.first()).toContainText("4,812,300 m");
+			await expect(entries.last()).toContainText("Chain oiled");
+			await expect(
+				drawer.getByText("Since last service", { exact: true }).locator(".."),
+			).toContainText("312,400 m");
+			await expect(
+				drawer.getByRole("button", { name: "Log meters" }),
+			).toHaveCount(0);
+			await expect(
+				drawer.getByRole("button", { name: "Log service" }),
+			).toHaveCount(0);
+		} finally {
+			await signInAs(page, "admin");
+			await page.request.post("/api/v1/trpc/ergs.deleteErg", { data: { id } });
+		}
+	},
+);
+
+async function createClubErg({
+	page,
+	name,
+}: {
+	page: Page;
+	name: string;
+}): Promise<string> {
+	const created = await page.request.post("/api/v1/trpc/ergs.createErg", {
+		data: { name, manufacturer: "concept2", ownership: "club", ownerId: null },
+	});
+	expect(created.ok()).toBe(true);
+	return (await created.json()).result.data.id;
+}

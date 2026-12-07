@@ -87,6 +87,25 @@ export const ErgListScene = ({
 				router.refresh();
 			},
 		});
+	const logErgMeters = trpcClient.ergs.logErgMeters.useMutation({
+		onSuccess: async () => {
+			await utils.ergs.getErgs.invalidate();
+			await utils.ergs.getErgById.invalidate();
+			router.refresh();
+		},
+		onError: (error) => {
+			if (error.data?.code === "BAD_REQUEST") return;
+			toastError(error);
+		},
+	});
+	const logErgService = trpcClient.ergs.logErgService.useMutation({
+		onSuccess: async () => {
+			await utils.ergs.getErgs.invalidate();
+			await utils.ergs.getErgById.invalidate();
+			router.refresh();
+		},
+		onError: toastError,
+	});
 
 	return (
 		<SidebarProvider
@@ -154,12 +173,23 @@ export const ErgListScene = ({
 				erg={selectedErg}
 				activities={activities}
 				athletes={athletes}
+				readingError={
+					logErgMeters.error?.data?.code === "BAD_REQUEST"
+						? logErgMeters.error.message
+						: undefined
+				}
 				onSubmit={async (data) => {
 					await updateErg.mutateAsync(data);
 				}}
 				onMark={() => {
 					if (!selectedErg) return;
 					markErg({ id: selectedErg.id });
+				}}
+				onLogMeters={async (data) => {
+					await logErgMeters.mutateAsync(data);
+				}}
+				onLogService={async (data) => {
+					await logErgService.mutateAsync(data);
 				}}
 				isMarking={isMarking}
 				onClose={() => router.push(routes.ergs.list())}

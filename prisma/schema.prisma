@@ -56,6 +56,7 @@ model athlete {
   pushSubscriptions       push_subscription[]
   notificationPreferences notification_preference[]
   ergs            erg[]
+  ergLogEntries   erg_log_entry[]
   createdAt       DateTime         @default(now())
   updatedAt       DateTime         @updatedAt
 }
@@ -124,6 +125,38 @@ model erg {
   ownerId         String?
   owner           athlete?      @relation(fields: [ownerId], references: [id], onDelete: SetNull)
   activities      activity[]
+  logEntries      erg_log_entry[]
+}
+
+enum ErgLogEntryKind {
+  meters
+  service
+}
+
+enum ErgServiceType {
+  cleaned
+  chainOiled
+  partsReplaced
+  repaired
+  inspected
+  other
+}
+
+model erg_log_entry {
+  id          String          @id @default(dbgenerated("generate_id('erg_log_'::text)"))
+  ergId       String
+  kind        ErgLogEntryKind
+  date        DateTime        @db.Date
+  meters      Int?
+  serviceType ErgServiceType?
+  note        String?
+  costCents   Int?
+  loggedById  String?
+  erg         erg             @relation(fields: [ergId], references: [id], onDelete: Cascade)
+  loggedBy    athlete?        @relation(fields: [loggedById], references: [id], onDelete: SetNull)
+  createdAt   DateTime        @default(now())
+
+  @@index([ergId, date])
 }
 
 // ── Workout ───────────────────────────────────────────────────────────────────

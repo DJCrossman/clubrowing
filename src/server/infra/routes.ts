@@ -58,6 +58,8 @@ import { getMessagesProcedure } from "@/trpc/chat/queries/get-messages.procedure
 import { getThreadProcedure } from "@/trpc/chat/queries/get-thread.procedure";
 import { createErgProcedure } from "@/trpc/ergs/commands/create-erg.procedure";
 import { deleteErgProcedure } from "@/trpc/ergs/commands/delete-erg.procedure";
+import { logErgMetersProcedure } from "@/trpc/ergs/commands/log-erg-meters.procedure";
+import { logErgServiceProcedure } from "@/trpc/ergs/commands/log-erg-service.procedure";
 import { markErgProcedure } from "@/trpc/ergs/commands/mark-erg.procedure";
 import { updateErgProcedure } from "@/trpc/ergs/commands/update-erg.procedure";
 import { getErgByIdProcedure } from "@/trpc/ergs/queries/get-erg-by-id.procedure";
@@ -172,6 +174,8 @@ export const appRouter = router({
 		updateErg: updateErgProcedure,
 		deleteErg: deleteErgProcedure,
 		markErg: markErgProcedure,
+		logErgMeters: logErgMetersProcedure,
+		logErgService: logErgServiceProcedure,
 	}),
 	programs: router({
 		getPrograms: getProgramsProcedure,

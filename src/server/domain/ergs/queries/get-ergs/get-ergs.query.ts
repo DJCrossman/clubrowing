@@ -1,5 +1,6 @@
 import type { z } from "zod";
 import type { ViewerContext } from "@/domain/common/context";
+import { ergTotalDistances } from "@/domain/ergs/common/erg-total-distances";
 import { ergsVisibleTo } from "@/domain/ergs/common/ergs-visible-to";
 import { ergInclude, mapToErgDto } from "@/domain/ergs/common/map-to-erg-dto";
 import { paginate } from "@/lib/pagination";
@@ -27,20 +28,13 @@ export async function getErgsQuery(
 		db.erg.count({ where: ergsVisibleTo({ user, athlete }) }),
 	]);
 
-	const metersAgg = await db.activity.groupBy({
-		by: ["ergId"],
-		where: { type: "erg", ergId: { in: ergs.map((erg) => erg.id) } },
-		_sum: { distance: true },
+	const totalDistances = await ergTotalDistances({
+		db,
+		ergIds: ergs.map((erg) => erg.id),
 	});
 
-	const metersMap = new Map(
-		metersAgg
-			.filter((r): r is typeof r & { ergId: string } => r.ergId != null)
-			.map((r) => [r.ergId, r._sum.distance ?? 0]),
-	);
-
 	const data = ergs.map((erg) =>
-		mapToErgDto({ erg, meters: metersMap.get(erg.id) ?? 0 }),
+		mapToErgDto({ erg, meters: totalDistances.get(erg.id) ?? 0 }),
 	);
 
 	return paginate({ data, totalCount, page, pageSize });

@@ -21,17 +21,28 @@ import {
 import { useCurrentUser } from "@/hooks/useAuth";
 import { formatDistance } from "@/lib/formatters";
 import type { Activities, Athletes, Erg } from "@/lib/trpc/types";
-import type { CreateErg, UpdateErg } from "@/schemas";
+import type {
+	CreateErg,
+	LogErgMeters,
+	LogErgService,
+	UpdateErg,
+} from "@/schemas";
 import { ErgForm } from "../ErgForm/ErgForm";
+import { ErgLogMetersForm } from "../ErgLogMetersForm/ErgLogMetersForm";
+import { ErgLogServiceForm } from "../ErgLogServiceForm/ErgLogServiceForm";
+import { ErgLog } from "./ErgLog";
 
 interface ErgDetailsDrawerProps {
 	isOpen: boolean;
 	erg: Erg | null;
 	activities: Activities;
 	athletes?: Athletes;
+	readingError?: string;
 	onClose: () => void;
 	onSubmit: (data: UpdateErg) => Promise<void> | void;
 	onMark: () => void;
+	onLogMeters: (data: LogErgMeters) => Promise<void>;
+	onLogService: (data: LogErgService) => Promise<void>;
 	isMarking: boolean;
 }
 
@@ -40,16 +51,21 @@ export const ErgDetailsDrawer = ({
 	erg,
 	activities,
 	athletes,
+	readingError,
 	onClose,
 	onSubmit,
 	onMark,
+	onLogMeters,
+	onLogService,
 	isMarking,
 }: ErgDetailsDrawerProps) => {
 	const [isEditing, setIsEditing] = useState(false);
+	const [logForm, setLogForm] = useState<"meters" | "service" | null>(null);
 	const { isAdmin } = useCurrentUser();
 
 	const handleClose = () => {
 		setIsEditing(false);
+		setLogForm(null);
 		onClose();
 	};
 
@@ -74,25 +90,51 @@ export const ErgDetailsDrawer = ({
 			direction="right"
 		>
 			<DrawerContent>
-				<DrawerHeader className="flex flex-row flex-wrap items-center gap-3 max-md:border-b max-md:px-5 md:gap-x-4 md:gap-y-2 md:px-6 md:pb-0">
-					<span className="flex-1 text-[13px] font-semibold tracking-wide text-muted-foreground uppercase max-md:hidden">
-						ERG
-					</span>
-					<div className="flex min-w-0 items-center gap-3 max-md:flex-1 md:order-last md:basis-full md:gap-4">
-						<span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-muted text-foreground md:size-13">
-							<IconTreadmill className="size-6 md:size-6.5" />
+				{logForm === "meters" && (
+					<ErgLogMetersForm
+						ergId={erg.id}
+						ergName={erg.name}
+						lastReading={erg.lastReading}
+						readingError={readingError}
+						onSubmit={async (data) => {
+							await onLogMeters(data);
+							setLogForm(null);
+						}}
+						onCancel={() => setLogForm(null)}
+					/>
+				)}
+				{logForm === "service" && (
+					<ErgLogServiceForm
+						ergId={erg.id}
+						ergName={erg.name}
+						onSubmit={async (data) => {
+							await onLogService(data);
+							setLogForm(null);
+						}}
+						onCancel={() => setLogForm(null)}
+					/>
+				)}
+				{!logForm && (
+					<DrawerHeader className="flex flex-row flex-wrap items-center gap-3 max-md:border-b max-md:px-5 md:gap-x-4 md:gap-y-2 md:px-6 md:pb-0">
+						<span className="flex-1 text-[13px] font-semibold tracking-wide text-muted-foreground uppercase max-md:hidden">
+							ERG
 						</span>
-						<div className="min-w-0">
-							<DrawerTitle className="truncate text-xl font-bold tracking-tight md:text-[22px]">
-								{erg.name}
-							</DrawerTitle>
-							<DrawerDescription>
-								ERG details and activity history
-							</DrawerDescription>
+						<div className="flex min-w-0 items-center gap-3 max-md:flex-1 md:order-last md:basis-full md:gap-4">
+							<span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-muted text-foreground md:size-13">
+								<IconTreadmill className="size-6 md:size-6.5" />
+							</span>
+							<div className="min-w-0">
+								<DrawerTitle className="truncate text-xl font-bold tracking-tight md:text-[22px]">
+									{erg.name}
+								</DrawerTitle>
+								<DrawerDescription>
+									ERG details and activity history
+								</DrawerDescription>
+							</div>
 						</div>
-					</div>
-					<DrawerCloseButton />
-				</DrawerHeader>
+						<DrawerCloseButton />
+					</DrawerHeader>
+				)}
 				{isEditing && (
 					<ErgForm
 						athletes={athletes}
@@ -110,7 +152,7 @@ export const ErgDetailsDrawer = ({
 						onSubmit={handleSubmit}
 					/>
 				)}
-				{!isEditing && (
+				{!isEditing && !logForm && (
 					<>
 						<div className="flex flex-1 flex-col gap-5.5 overflow-y-auto px-5 pt-4 pb-5 md:gap-5 md:px-6 md:pt-5 md:pb-6">
 							<div className="space-y-3">
@@ -157,6 +199,14 @@ export const ErgDetailsDrawer = ({
 									</DetailTile>
 								</DetailTiles>
 							</div>
+							<ErgLog
+								log={erg.log}
+								lastReading={erg.lastReading}
+								sinceLastService={erg.sinceLastService}
+								canLog={isAdmin}
+								onOpenMetersForm={() => setLogForm("meters")}
+								onOpenServiceForm={() => setLogForm("service")}
+							/>
 							<div className="space-y-3">
 								<SectionLabel>Activities</SectionLabel>
 								<div className="overflow-x-auto **:data-[slot=table-head]:h-8 **:data-[slot=table-cell]:h-11 **:data-[slot=table-head]:px-1 **:data-[slot=table-cell]:px-1 **:data-[slot=table-head]:first:pl-0 **:data-[slot=table-cell]:first:pl-0 **:data-[slot=table-head]:last:pr-0 **:data-[slot=table-cell]:last:pr-0">

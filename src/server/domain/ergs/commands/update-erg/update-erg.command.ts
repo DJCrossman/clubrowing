@@ -1,4 +1,5 @@
 import type { Context } from "@/domain/common/context";
+import { ergTotalDistances } from "@/domain/ergs/common/erg-total-distances";
 import { ergInclude, mapToErgDto } from "@/domain/ergs/common/map-to-erg-dto";
 import type { UpdateErg } from "@/schemas";
 
@@ -18,10 +19,7 @@ export async function updateErgCommand(input: UpdateErg, { db }: Context) {
 		include: ergInclude,
 	});
 
-	const agg = await db.activity.aggregate({
-		where: { ergId: input.id, type: "erg" },
-		_sum: { distance: true },
-	});
+	const totalDistances = await ergTotalDistances({ db, ergIds: [erg.id] });
 
-	return mapToErgDto({ erg, meters: agg._sum.distance ?? 0 });
+	return mapToErgDto({ erg, meters: totalDistances.get(erg.id) ?? 0 });
 }
