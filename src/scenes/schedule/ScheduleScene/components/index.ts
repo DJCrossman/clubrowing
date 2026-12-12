@@ -7,3 +7,4 @@ export * from "./NotifyToggle/NotifyToggle";
 export * from "./NudgeDialog/NudgeDialog";
 export * from "./SubscribeDialog/SubscribeDialog";
 export * from "./WeekNavigation/WeekNavigation";
+export * from "./WeekSkeleton/WeekSkeleton";

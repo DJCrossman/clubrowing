@@ -1,8 +1,6 @@
 import { notFound } from "next/navigation";
-import {
-	loadSchedulePage,
-	scheduleQuerySchema,
-} from "@/app/schedule/load-schedule-page";
+import { scheduleQuerySchema } from "@/app/schedule/schedule-query";
+import { parseWeekStart } from "@/lib/schedule/week";
 import { GroupScheduleScene } from "@/scenes/groups";
 import { createServerCaller } from "@/trpc/caller";
 
@@ -14,11 +12,19 @@ export default async function GroupSchedulePage({
 	searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
 	const { groupId } = await params;
-	const query = scheduleQuerySchema.parse(await searchParams);
+	const { week, type, eventId, action } = scheduleQuerySchema.parse(
+		await searchParams,
+	);
 	const caller = await createServerCaller();
-	const [group, props] = await Promise.all([
+	const [group, initialWeek] = await Promise.all([
 		caller.groups.getGroupById({ id: groupId }),
-		loadSchedulePage(caller, { ...query, group: groupId }),
+		eventId
+			? undefined
+			: caller.schedule.getWeek({
+					weekStart: parseWeekStart(week).toISODate(),
+					type: type === "all" ? undefined : type,
+					groupId,
+				}),
 	]);
 	if (!group) {
 		notFound();
@@ -26,9 +32,12 @@ export default async function GroupSchedulePage({
 
 	return (
 		<GroupScheduleScene
-			{...props}
+			week={week}
+			eventId={eventId}
 			// The route already scopes to the group, so links leave it out.
-			filters={{ ...props.filters, group: undefined }}
+			filters={{ type }}
+			initialWeek={initialWeek}
+			isCreateDrawerOpen={action === "create"}
 			group={group}
 		/>
 	);

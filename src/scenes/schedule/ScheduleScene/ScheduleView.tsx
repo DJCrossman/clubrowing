@@ -2,7 +2,11 @@
 
 import { IconCalendarShare, IconPlus, IconTable } from "@tabler/icons-react";
 
-import { useMutation } from "@tanstack/react-query";
+import {
+	keepPreviousData,
+	skipToken,
+	useMutation,
+} from "@tanstack/react-query";
 import { DateTime } from "luxon";
 import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
@@ -11,6 +15,7 @@ import { toast } from "sonner";
 import type { ParseEventsPromptResult } from "@/app/api/v1/events/parse-prompt/route";
 import type { ParseDescriptionResult } from "@/app/api/v1/workouts/parse-description/route";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useCurrentUser } from "@/hooks/useAuth";
 import { useReadWorkoutDescription } from "@/hooks/useReadWorkoutDescription";
 import { useShareToChat } from "@/hooks/useShareToChat";
@@ -19,17 +24,13 @@ import { countNotifiable } from "@/lib/schedule/changes";
 import {
 	CLUB_TIMEZONE,
 	formatWeekRange,
+	getClubToday,
 	parseWeekStart,
 	startOfWeek,
 } from "@/lib/schedule/week";
 import { toastError, withErrorToast } from "@/lib/toast";
 import { trpcClient } from "@/lib/trpc/client";
-import type {
-	AnalyticMetrics,
-	EventResponses,
-	ScheduleEvent,
-	ScheduleWeek,
-} from "@/lib/trpc/types";
+import type { ScheduleEvent, ScheduleWeek } from "@/lib/trpc/types";
 import { cn } from "@/lib/utils";
 import type { EventType, ScheduleTypeFilter } from "@/schemas";
 import {
@@ -41,6 +42,7 @@ import {
 	NudgeDialog,
 	SubscribeDialog,
 	WeekNavigation,
+	WeekSkeleton,
 } from "./components";
 import { formatNudgeResult } from "./utils/formatNudgeResult";
 
@@ -53,11 +55,11 @@ const TYPE_FILTERS = [
 ] satisfies { value: ScheduleTypeFilter; label: string }[];
 
 export interface ScheduleViewProps {
-	schedule: ScheduleWeek;
+	week?: string;
+	eventId?: string;
 	filters: { type: ScheduleTypeFilter; group?: string };
-	selectedEvent: ScheduleEvent | null;
-	responses: EventResponses | null;
-	analytics: Pick<AnalyticMetrics, "lastTwoKm" | "lastSixKm"> | null;
+	/** The week the server loaded; left out when an event is selected. */
+	initialWeek?: ScheduleWeek;
 	isCreateDrawerOpen: boolean;
 }
 
@@ -66,18 +68,20 @@ interface IProps extends ScheduleViewProps {
 	scheduleRoutes: ScheduleRoutes;
 	/** Groups to filter by; leave out to lock the view to one group. */
 	groups?: { id: string; name: string }[];
+	/** The group the route is scoped to; the week lists only its events. */
+	scopedGroupId?: string;
 }
 
 export const ScheduleView = ({
-	schedule,
+	week,
+	eventId,
 	filters,
-	selectedEvent,
-	responses,
-	analytics,
+	initialWeek,
 	isCreateDrawerOpen,
 	title,
 	scheduleRoutes,
 	groups,
+	scopedGroupId,
 }: IProps) => {
 	const router = useRouter();
 	const { isAdmin, hasAthlete } = useCurrentUser();
@@ -85,12 +89,40 @@ export const ScheduleView = ({
 	const [isSubscribeOpen, setIsSubscribeOpen] = useState(false);
 	const [nudgeEvent, setNudgeEvent] = useState<ScheduleEvent | null>(null);
 	const [sharingEventId, setSharingEventId] = useState<string | null>(null);
-	const isSharingEvent = !!selectedEvent && sharingEventId === selectedEvent.id;
+	const selectedEvent = trpcClient.schedule.getEventById.useQuery(
+		eventId ? { id: eventId } : skipToken,
+		{ trpc: { context: { skipBatch: true } } },
+	);
+	const responses = trpcClient.schedule.getResponses.useQuery(
+		eventId ? { eventId } : skipToken,
+	);
+	const analytics = trpcClient.analytics.getAnalytics.useQuery(undefined, {
+		enabled: !!selectedEvent.data?.workout?.fragments.length,
+	});
+	const weekStart = getWeekToShow({
+		week,
+		eventId,
+		event: selectedEvent.data,
+		isEventPending: selectedEvent.isPending,
+	});
+	const schedule = trpcClient.schedule.getWeek.useQuery(
+		weekStart
+			? {
+					weekStart: weekStart.toISODate(),
+					type: filters.type === "all" ? undefined : filters.type,
+					groupId: filters.group ?? scopedGroupId,
+				}
+			: skipToken,
+		{ initialData: initialWeek, placeholderData: keepPreviousData },
+	);
+	const isSharingEvent =
+		!!selectedEvent.data && sharingEventId === selectedEvent.data.id;
 	const shareToChat = useShareToChat({ isEnabled: isSharingEvent });
 	const { readWorkoutDescription, isReadingWorkoutDescription } =
 		useReadWorkoutDescription();
+	const isCurrentWeek = weekStart?.toISODate() === parseWeekStart().toISODate();
 	const defaultDay =
-		schedule.days.find((day) => day.isToday)?.date ?? schedule.weekStart;
+		isCurrentWeek || !weekStart ? getClubToday() : weekStart.toISODate();
 
 	const utils = trpcClient.useUtils();
 	const rsvp = trpcClient.schedule.rsvp.useMutation();
@@ -169,11 +201,8 @@ export const ScheduleView = ({
 		},
 	});
 
-	const weekStart = DateTime.fromISO(schedule.weekStart, {
-		zone: CLUB_TIMEZONE,
-	}) as DateTime<true>;
 	const routeParams = {
-		week: weekStart,
+		week: weekStart ?? undefined,
 		type: filters.type,
 		group: filters.group,
 	};
@@ -210,7 +239,7 @@ export const ScheduleView = ({
 									render={
 										<a
 											href={routes.schedule.bulkEditTraining({
-												week: weekStart,
+												week: weekStart ?? undefined,
 											})}
 										>
 											<IconTable className="size-4 max-md:size-5" />
@@ -233,31 +262,36 @@ export const ScheduleView = ({
 					</div>
 					<div className="flex flex-col gap-3">
 						<div className="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center md:justify-between">
-							<WeekNavigation
-								label={formatWeekRange(weekStart)}
-								isCurrentWeek={schedule.days.some((day) => day.isToday)}
-								onPrevious={() =>
-									navigate(
-										scheduleRoutes.list({
-											...routeParams,
-											week: weekStart.minus({ weeks: 1 }),
-										}),
-									)
-								}
-								onNext={() =>
-									navigate(
-										scheduleRoutes.list({
-											...routeParams,
-											week: weekStart.plus({ weeks: 1 }),
-										}),
-									)
-								}
-								onThisWeek={() =>
-									navigate(
-										scheduleRoutes.list({ ...routeParams, week: undefined }),
-									)
-								}
-							/>
+							{!weekStart && (
+								<Skeleton className="h-control w-full md:h-control-sm md:w-72" />
+							)}
+							{weekStart && (
+								<WeekNavigation
+									label={formatWeekRange(weekStart)}
+									isCurrentWeek={isCurrentWeek}
+									onPrevious={() =>
+										navigate(
+											scheduleRoutes.list({
+												...routeParams,
+												week: weekStart.minus({ weeks: 1 }),
+											}),
+										)
+									}
+									onNext={() =>
+										navigate(
+											scheduleRoutes.list({
+												...routeParams,
+												week: weekStart.plus({ weeks: 1 }),
+											}),
+										)
+									}
+									onThisWeek={() =>
+										navigate(
+											scheduleRoutes.list({ ...routeParams, week: undefined }),
+										)
+									}
+								/>
+							)}
 							<fieldset
 								aria-label="Event type"
 								className="flex min-w-0 flex-wrap gap-1.5 md:gap-2"
@@ -318,34 +352,37 @@ export const ScheduleView = ({
 					<div
 						className={cn(
 							"flex flex-col gap-2 transition-opacity",
-							isNavigating && "opacity-60",
+							(isNavigating || schedule.isPlaceholderData) && "opacity-60",
 						)}
 					>
-						<div className="flex flex-col">
-							{schedule.days.map((day) => (
-								<DayRow key={day.date} day={day}>
-									{day.events.map((event) => (
-										<EventCard
-											key={event.id}
-											event={event}
-											isAdmin={isAdmin}
-											viewHref={scheduleRoutes.view({
-												...routeParams,
-												id: event.id,
-											})}
-											onRsvp={async (eventId, status) => {
-												const result = await withErrorToast(
-													rsvp.mutateAsync({ eventId, status }),
-												);
-												router.refresh();
-												return result.status;
-											}}
-											onNudge={setNudgeEvent}
-										/>
-									))}
-								</DayRow>
-							))}
-						</div>
+						{!schedule.data && <WeekSkeleton />}
+						{schedule.data && (
+							<div className="flex flex-col">
+								{schedule.data.days.map((day) => (
+									<DayRow key={day.date} day={day}>
+										{day.events.map((event) => (
+											<EventCard
+												key={event.id}
+												event={event}
+												isAdmin={isAdmin}
+												viewHref={scheduleRoutes.view({
+													...routeParams,
+													id: event.id,
+												})}
+												onRsvp={async (eventId, status) => {
+													const result = await withErrorToast(
+														rsvp.mutateAsync({ eventId, status }),
+													);
+													utils.schedule.invalidate();
+													return result.status;
+												}}
+												onNudge={setNudgeEvent}
+											/>
+										))}
+									</DayRow>
+								))}
+							</div>
+						)}
 					</div>
 				</div>
 			</div>
@@ -370,7 +407,7 @@ export const ScheduleView = ({
 							),
 						}),
 					);
-					router.refresh();
+					utils.schedule.invalidate();
 				}}
 				onSubmitMany={async (events) => {
 					const { created, filled, failed, firstStartAt } =
@@ -405,33 +442,40 @@ export const ScheduleView = ({
 							),
 						}),
 					);
-					router.refresh();
+					utils.schedule.invalidate();
 				}}
 			/>
 			<EventDetailsDrawer
-				key={selectedEvent?.id}
-				event={selectedEvent}
-				responses={responses}
-				analytics={analytics}
+				key={eventId}
+				event={selectedEvent.data ?? null}
+				responses={responses.data ?? null}
+				analytics={analytics.data?.analyticMetrics ?? null}
 				isAdmin={isAdmin}
-				notifyCount={selectedEvent ? countNotifiable(selectedEvent) : 0}
+				isLoading={!!eventId && selectedEvent.isPending}
+				notifyCount={
+					selectedEvent.data ? countNotifiable(selectedEvent.data) : 0
+				}
 				isSharing={isSharingEvent}
 				shareTargets={shareToChat.targets}
 				isLoadingShareTargets={shareToChat.isLoadingTargets}
 				isReadingWorkoutDescription={isReadingWorkoutDescription}
 				onReadWorkoutDescription={readWorkoutDescription}
 				onSharingChange={(isSharing) =>
-					setSharingEventId(isSharing ? (selectedEvent?.id ?? null) : null)
+					setSharingEventId(isSharing ? (selectedEvent.data?.id ?? null) : null)
 				}
 				onShare={shareToChat.share}
 				onClose={closeOverlay}
 				onSubmit={async (input, { notify }) => {
-					if (!selectedEvent) return;
+					if (!selectedEvent.data) return;
 					await withErrorToast(
-						updateEvent.mutateAsync({ ...input, id: selectedEvent.id, notify }),
+						updateEvent.mutateAsync({
+							...input,
+							id: selectedEvent.data.id,
+							notify,
+						}),
 					);
 					toast.success("Event updated");
-					router.refresh();
+					utils.schedule.invalidate();
 				}}
 				onDelete={async (eventId, { notify }) => {
 					await withErrorToast(
@@ -439,7 +483,7 @@ export const ScheduleView = ({
 					);
 					toast.success("Event deleted");
 					closeOverlay();
-					router.refresh();
+					utils.schedule.invalidate();
 				}}
 			/>
 			<NudgeDialog
@@ -465,3 +509,32 @@ export const ScheduleView = ({
 		</>
 	);
 };
+
+function getWeekToShow({
+	week,
+	eventId,
+	event,
+	isEventPending,
+}: {
+	week?: string;
+	eventId?: string;
+	event: ScheduleEvent | null | undefined;
+	isEventPending: boolean;
+}): DateTime<true> | null {
+	if (week) {
+		return parseWeekStart(week);
+	}
+	if (!eventId) {
+		return parseWeekStart();
+	}
+	if (isEventPending) {
+		return null;
+	}
+	if (event) {
+		const startAt = DateTime.fromISO(event.startAt, { zone: event.timezone });
+		if (startAt.isValid) {
+			return startOfWeek(startAt);
+		}
+	}
+	return parseWeekStart();
+}

@@ -20,6 +20,7 @@ export type MembersResult = RouterOutputs["members"]["getMembers"];
 
 export type Group = NonNullable<RouterOutputs["groups"]["getGroupById"]>;
 export type Groups = RouterOutputs["groups"]["getGroups"]["data"];
+export type GroupsResult = RouterOutputs["groups"]["getGroups"];
 export type GroupMember = Group["members"][number];
 
 export type Programs = RouterOutputs["programs"]["getPrograms"]["data"];

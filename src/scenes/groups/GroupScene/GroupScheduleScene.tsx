@@ -43,6 +43,7 @@ export const GroupScheduleScene = ({
 		>
 			<ScheduleView
 				{...props}
+				scopedGroupId={group.id}
 				scheduleRoutes={routes.groups.schedule(group.id)}
 			/>
 		</GroupShell>

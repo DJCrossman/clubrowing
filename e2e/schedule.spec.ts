@@ -16,6 +16,7 @@ test("a week lists all seven days and their events, and a training event's detai
 		includeHidden: true,
 	});
 	await expect(page.getByRole("button", { name: "Next week" })).toBeVisible();
+	await expect(page.getByRole("region", { name: /day, / })).toHaveCount(7);
 	if ((await event.count()) === 0) {
 		await page.goto("/schedule");
 	}
@@ -899,11 +900,34 @@ test(
 		await expect(event).toBeVisible();
 		const href = (await event.getAttribute("href")) ?? "";
 		const text = (await event.textContent()) ?? "";
+		const week = Promise.withResolvers<void>();
+		await page.route(
+			(url) => url.pathname.includes("schedule.getWeek"),
+			async (route) => {
+				await week.promise;
+				await route.continue();
+			},
+		);
 
 		await event.click();
 		await expect(page).toHaveURL(href);
+		await expect(
+			page.getByRole("dialog").getByText("When", { exact: true }),
+		).toBeVisible();
 		const title = page.getByRole("dialog").getByRole("heading").first();
 		await expect(title).toBeVisible();
 		expect(text).toContain(await title.textContent());
+
+		week.resolve();
+		await page
+			.getByRole("dialog")
+			.getByRole("button", { name: "Close", exact: true })
+			.click();
+		await expect(page.getByRole("region", { name: /day, / })).toHaveCount(7);
+		await expect(
+			page.locator(
+				`a[href*="eventId=${new URL(href, page.url()).searchParams.get("eventId")}"]`,
+			),
+		).toBeVisible();
 	},
 );
