@@ -2,6 +2,8 @@
 
 Club Rowing application for managing athletes, workouts, activities, and equipment.
 
+https://github.com/user-attachments/assets/c83e2264-4437-4f22-b6f6-c71c5b665a42
+
 ## Quick Start
 
 ```bash
