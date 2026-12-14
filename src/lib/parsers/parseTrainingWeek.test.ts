@@ -29,6 +29,39 @@ describe("parseTrainingWeek", () => {
 		).toEqual(["2027-01-04"]);
 	});
 
+	it("reads a warm-up practice and an erg test as each day's workout", () => {
+		expect(
+			parseTrainingWeek(
+				"Friday, Dec. 18\n\nC6\n\n6k/20’ warm-up practice followed by 20’ C6 SS w/10 stroke burst at 15’, 10’ and 5’\n\n\nSaturday, Dec. 19\n\nC3\n\n40’ warm-up\n\n6k/20 erg test (SRA erg series #3)\n\n\nSunday, Dec. 20\n\nOFF",
+				"2026-12-13",
+			),
+		).toStrictEqual([
+			{
+				type: "training",
+				title: "Morning ERG",
+				days: ["2026-12-18"],
+				allDay: false,
+				workout: {
+					description:
+						"6k/20’ warm-up practice followed by 20’ C6 SS w/10 stroke burst at 15’, 10’ and 5’",
+					activityType: "erg",
+					intensityCategory: "C6",
+				},
+			},
+			{
+				type: "training",
+				title: "Morning ERG",
+				days: ["2026-12-19"],
+				allDay: false,
+				workout: {
+					description: "40’ warm-up\n6k/20 erg test (SRA erg series #3)",
+					activityType: "erg",
+					intensityCategory: "C3",
+				},
+			},
+		]);
+	});
+
 	it("leaves the week to the AI when an earlier day has a line it cannot read", () => {
 		expect(
 			parseTrainingWeek(

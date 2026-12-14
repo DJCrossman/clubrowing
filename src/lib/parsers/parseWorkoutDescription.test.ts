@@ -439,6 +439,40 @@ describe("parseWorkoutDescription", () => {
 			"C6\n\n-70-90’ erg/spin/run (broken up as needed)",
 			{ workoutType: "time", elapsedTime: 5_400_000, intervalCount: 1 },
 		],
+		[
+			"20’ warm-up\n2x20’@2k+20 w/3’ rest",
+			{
+				workoutType: "time",
+				elapsedTime: 2_400_000,
+				intervalCount: 2,
+				fragments: Array.from({ length: 2 }, () => ({
+					elapsedTime: 1_200_000,
+					relativeTo: "2K",
+					relativeSplitMs: 20_000,
+				})),
+			},
+		],
+		[
+			"30’ warm-up\n2x10’@ 2k+10” w/5’ active recovery",
+			{
+				workoutType: "time",
+				elapsedTime: 1_200_000,
+				intervalCount: 2,
+				fragments: Array.from({ length: 2 }, () => ({
+					elapsedTime: 600_000,
+					relativeTo: "2K",
+					relativeSplitMs: 10_000,
+				})),
+			},
+		],
+		[
+			"6k/20’ warm-up practice followed by 20’ C6 SS w/10 stroke burst at 15’, 10’ and 5’",
+			{ workoutType: "time", elapsedTime: 1_200_000, intervalCount: 1 },
+		],
+		[
+			"40’ warm-up\n6k/20 erg test (SRA erg series #3)",
+			{ workoutType: "distance", distance: 6000, intervalCount: 1 },
+		],
 	])("parses %j without the AI", (description, expected) => {
 		expect(parseWorkoutDescription(description)).toStrictEqual(expected);
 	});
@@ -472,6 +506,7 @@ describe("parseWorkoutDescription", () => {
 		"20’ warm-up, stretching and core",
 		"25’, 25’ w/2’ rest, 20’",
 		"S&C/60’ C6 X-Train or OFF",
+		"6k/20’",
 	])("leaves %j to the AI", (description) => {
 		expect(parseWorkoutDescription(description)).toBeUndefined();
 	});

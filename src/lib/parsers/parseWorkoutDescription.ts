@@ -18,7 +18,7 @@ interface PaceTarget {
 }
 
 const FILLER_WORDS =
-	/(?:@\s*)?\bmax rate\b|\b(?:erg|row|spin|bike|run|ski)(?:\s*\/\s*(?:erg|row|spin|bike|run|ski))+\b|\b(?:steady state|ss|easy|row|erg|time trial|tt|ut2|ut1|warm[ -]?up)\b/g;
+	/(?:@\s*)?\bmax rate\b|\b(?:erg|row|spin|bike|run|ski)(?:\s*\/\s*(?:erg|row|spin|bike|run|ski))+\b|\b(?:steady state|ss|easy|row|erg|time trial|tt|test|ut2|ut1|warm[ -]?up|c[1-6])\b/g;
 const MEASURE = String.raw`(\d+(?:\.\d+)?)\s*(minutes?|mins?|km|k|m|')`;
 const PACE = String.raw`@\s*(2k|6k)\s*([+-])\s*(\d+)\s*(?:''|")?`;
 const REST = String.raw`(?:w\/|\/|r)\s*\d+(?:\.\d+)?\s*(?:'|minutes?|mins?)(?:\s*(?:(?:active\s+)?(?:rest|recovery)|r))?`;
@@ -35,7 +35,7 @@ const PACE_TARGET =
 	/^(?:r\s*(\d+)|open)\s*@?\s*(2k|6k)\s*([+-])\s*(\d+)\s*(?:''|")?$/;
 const TRAILING_BRACKET = /\s*\(([^()]*)\)\s*$/;
 const BURST_NOTE =
-	/\s*w\/\s*\d+\s*stroke bursts?\s+at the\s+(\d+\s*'(?:\s*(?:,|,?\s*and)\s*\d+\s*')*)\s*marks?\b/;
+	/\s*w\/\s*\d+\s*stroke bursts?\s+at\s+(?:the\s+)?(\d+\s*'(?:\s*(?:,|,?\s*and)\s*\d+\s*')*)(?:\s*marks?\b)?/;
 const UNITLESS_REPEATS = /^(\d+)\s*x\s*(\d+)$/;
 const INTENSITY_LINE = /^\s*c[1-6](?:\s*\/\s*c[1-6])?\s*$/gm;
 const BULLET = /^\s*[-•]/gm;
@@ -43,8 +43,13 @@ const BULLET = /^\s*[-•]/gm;
 // one counted.
 const TIME_RANGE =
 	/\b\d+(?:\.\d+)?[ \t]*-[ \t]*(\d+(?:\.\d+)?[ \t]*(?:minutes?|mins?|'))/g;
+// An erg test or warm-up set as a distance or a time ("6k/20 erg test",
+// "6k/20' warm-up") counts the distance; written with a unit, "/20'" alone
+// would read as rest.
+const DISTANCE_OR_TIME =
+	/(\d+(?:\.\d+)?\s*(?:km|k|m))\s*\/\s*\d+(?:\.\d+)?(?:\s*(?:minutes?|mins?|'))?(?=\s*(?:erg\s+)?(?:test|warm[ -]?up)\b)/g;
 const LEADING_WARM_UP = new RegExp(
-	String.raw`^\s*${MEASURE}\s*warm[ -]?up\s*[,;\n]`,
+	String.raw`^\s*${MEASURE}\s*warm[ -]?up(?:\s+practice)?\s*(?:[,;\n]|followed by\b)`,
 );
 const LISTED_INTERVAL = new RegExp(String.raw`^${MEASURE}(\s*${REST})?$`);
 
@@ -61,7 +66,8 @@ export function parseWorkoutDescription(
 		.replace(/×/g, "x")
 		.replace(INTENSITY_LINE, "")
 		.replace(BULLET, "")
-		.replace(TIME_RANGE, "$1");
+		.replace(TIME_RANGE, "$1")
+		.replace(DISTANCE_OR_TIME, "$1");
 	// A warm-up before the work is not an interval of it; one further on stays
 	// ambiguous (see below).
 	const warmUp = normalized.match(LEADING_WARM_UP);
@@ -74,8 +80,9 @@ export function parseWorkoutDescription(
 	const targets = bracket ? getPaceTargets(bracket[1]) : undefined;
 	// A trailing bracket without numbers is coaching prose, not part of the
 	// workout; one with numbers that are not pace targets stays to be judged.
+	// A "#3" only names something, like an event of a series.
 	const workoutText =
-		bracket && (targets || !/\d/.test(bracket[1]))
+		bracket && (targets || !/(?<![#\d])\d/.test(bracket[1]))
 			? normalized.slice(0, bracket.index)
 			: normalized;
 	const burstMarks = workoutText.match(BURST_NOTE)?.[1];

@@ -72,6 +72,81 @@ Kate Morstad
 Club Coach
 Regina Rowing Club`;
 
+const TAPER_WEEK = `Hi all,
+
+The program for the week is below. You'll notice a reduction in volume and intensity as we head into Saturday's 6k. This is a good opportunity to revisit your race plan and reflect on what you learned from your previous 6k, as well as update goals. Make any adjustments you feel are needed and carry those intentions into your sessions this week.
+
+A reminder that scores must be submitted by Saturday, December 19, to be considered for the erg series. Athletes are responsible for submitting their own scores. If you're unavailable on Saturday, please check in with me to arrange an alternate time to complete your 6k.
+
+Following this week, we'll transition to our Christmas schedule. There will still be a program to follow, though with a little less structure. I'd encourage everyone to stay engaged with it where possible to maintain the progress you've made over the last few months.
+
+Link to submit erg series scores<https://example.com/erg-series-scores>
+
+
+Monday, Dec. 14
+
+C6
+
+20’ warm-up
+
+2x20’@2k+20 w/3’ rest
+
+
+Tuesday, Dec. 15
+
+S&C/60’ C6 X-Train or OFF
+
+
+Wednesday, Dec. 16
+
+C4
+
+30’ warm-up
+
+2x10’@ 2k+10” w/5’ active recovery
+
+
+Thursday, Dec. 17
+
+S&C/60’ C6 X-Train or OFF
+
+
+Friday, Dec. 18
+
+C6
+
+6k/20’ warm-up practice followed by 20’ C6 SS w/10 stroke burst at 15’, 10’ and 5’
+
+
+Saturday, Dec. 19
+
+C3
+
+40’ warm-up
+
+6k/20 erg test (SRA erg series #3)
+
+
+Sunday, Dec. 20
+
+OFF
+
+
+
+Upcoming Events:
+SRA Erg Series Event #3: December 19, 2026
+SRA Erg Series Event #4: January 23, 2027
+Erg Series Event #5: February 27, 2027
+SIRC’s: March 13, 2027
+
+See you Monday!
+
+Jordan Example
+
+Club Coach
+Example Rowing Club
+[cid:00000000-0000-0000-0000-000000000000]`;
+
 const generateObjectFromPrompt = vi.fn();
 
 vi.mock("@/lib/ai/generateObject", () => ({ generateObjectFromPrompt }));
@@ -189,6 +264,72 @@ describe("POST /api/v1/events/parse-prompt", () => {
 						intensityCategory: "C3",
 					},
 					date: "2026-12-12",
+				},
+			],
+		});
+	});
+
+	it("reads a taper week with a warm-up practice and an erg test without the model", async () => {
+		generateObjectFromPrompt.mockClear();
+		const response = await POST(
+			new Request("http://localhost/api/v1/events/parse-prompt", {
+				method: "POST",
+				body: JSON.stringify({
+					prompt: TAPER_WEEK,
+					type: "training",
+					startDate: "2026-12-13",
+				}),
+			}),
+		);
+
+		expect(generateObjectFromPrompt).not.toHaveBeenCalled();
+		expect(response.status).toBe(200);
+		expect(await response.json()).toEqual({
+			events: [
+				{
+					type: "training",
+					title: "Morning ERG",
+					allDay: false,
+					workout: {
+						description: "20’ warm-up\n2x20’@2k+20 w/3’ rest",
+						activityType: "erg",
+						intensityCategory: "C6",
+					},
+					date: "2026-12-14",
+				},
+				{
+					type: "training",
+					title: "Morning ERG",
+					allDay: false,
+					workout: {
+						description: "30’ warm-up\n2x10’@ 2k+10” w/5’ active recovery",
+						activityType: "erg",
+						intensityCategory: "C4",
+					},
+					date: "2026-12-16",
+				},
+				{
+					type: "training",
+					title: "Morning ERG",
+					allDay: false,
+					workout: {
+						description:
+							"6k/20’ warm-up practice followed by 20’ C6 SS w/10 stroke burst at 15’, 10’ and 5’",
+						activityType: "erg",
+						intensityCategory: "C6",
+					},
+					date: "2026-12-18",
+				},
+				{
+					type: "training",
+					title: "Morning ERG",
+					allDay: false,
+					workout: {
+						description: "40’ warm-up\n6k/20 erg test (SRA erg series #3)",
+						activityType: "erg",
+						intensityCategory: "C3",
+					},
+					date: "2026-12-19",
 				},
 			],
 		});
