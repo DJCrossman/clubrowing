@@ -1,4 +1,4 @@
-import { generateObject } from "ai";
+import { generateText, Output } from "ai";
 import { createOllama } from "ollama-ai-provider-v2";
 import type { z } from "zod";
 import { envVars } from "../env";
@@ -24,9 +24,9 @@ export async function generateObjectFromPrompt<T>({
 		},
 	});
 
-	const result = await generateObject({
+	const { output } = await generateText({
 		model: envVars.AI_GATEWAY_MODEL ?? ollama(envVars.OLLAMA_MODEL),
-		schema,
+		output: Output.object({ schema }),
 		messages: [
 			{
 				role: "user",
@@ -37,5 +37,5 @@ export async function generateObjectFromPrompt<T>({
 		abortSignal: AbortSignal.timeout(30000),
 	});
 
-	return result.object;
+	return output;
 }

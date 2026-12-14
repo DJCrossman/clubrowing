@@ -1,4 +1,4 @@
-import { generateObject } from "ai";
+import { generateText, Output } from "ai";
 import { createOllama } from "ollama-ai-provider-v2";
 import type { z } from "zod";
 import { envVars } from "../env";
@@ -27,17 +27,18 @@ export async function parseImage<T>({
 		},
 	});
 
-	const result = await generateObject({
+	const { output } = await generateText({
 		model: envVars.AI_GATEWAY_MODEL ?? ollama(envVars.OLLAMA_MODEL),
-		schema,
+		output: Output.object({ schema }),
 		messages: [
 			{
 				role: "user",
 				content: [
 					{ type: "text", text: prompt },
 					{
-						type: "image",
-						image: imageBase64,
+						type: "file",
+						mediaType: "image/*",
+						data: imageBase64,
 					},
 				],
 			},
@@ -46,5 +47,5 @@ export async function parseImage<T>({
 		abortSignal: AbortSignal.timeout(120000), // 2 minute timeout (first load can be slow)
 	});
 
-	return result.object;
+	return output;
 }
