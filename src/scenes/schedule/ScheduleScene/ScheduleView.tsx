@@ -96,6 +96,9 @@ export const ScheduleView = ({
 	const responses = trpcClient.schedule.getResponses.useQuery(
 		eventId ? { eventId } : skipToken,
 	);
+	const selectedEventWeather = trpcClient.schedule.getSessionWeather.useQuery(
+		eventId ? { eventIds: [eventId] } : skipToken,
+	);
 	const analytics = trpcClient.analytics.getAnalytics.useQuery(undefined, {
 		enabled: !!selectedEvent.data?.workout?.fragments.length,
 	});
@@ -114,6 +117,17 @@ export const ScheduleView = ({
 				}
 			: skipToken,
 		{ initialData: initialWeek, placeholderData: keepPreviousData },
+	);
+	const waterEventIds = (schedule.data?.days ?? []).flatMap(({ events }) =>
+		events
+			.filter(
+				(event) =>
+					event.type === "training" && event.workout?.activityType === "water",
+			)
+			.map(({ id }) => id),
+	);
+	const weekWeather = trpcClient.schedule.getSessionWeather.useQuery(
+		waterEventIds.length > 0 ? { eventIds: waterEventIds } : skipToken,
 	);
 	const isSharingEvent =
 		!!selectedEvent.data && sharingEventId === selectedEvent.data.id;
@@ -364,6 +378,7 @@ export const ScheduleView = ({
 											<EventCard
 												key={event.id}
 												event={event}
+												weather={weekWeather.data?.[event.id] ?? null}
 												isAdmin={isAdmin}
 												viewHref={scheduleRoutes.view({
 													...routeParams,
@@ -382,6 +397,19 @@ export const ScheduleView = ({
 									</DayRow>
 								))}
 							</div>
+						)}
+						{weekWeather.data && Object.keys(weekWeather.data).length > 0 && (
+							<p className="text-xs text-muted-foreground">
+								Weather for Wascana Lake from{" "}
+								<a
+									href="https://open-meteo.com/"
+									target="_blank"
+									rel="noreferrer"
+									className="text-subtle-foreground underline underline-offset-3"
+								>
+									Open-Meteo.com
+								</a>
+							</p>
 						)}
 					</div>
 				</div>
@@ -448,6 +476,9 @@ export const ScheduleView = ({
 			<EventDetailsDrawer
 				key={eventId}
 				event={selectedEvent.data ?? null}
+				weather={
+					eventId ? (selectedEventWeather.data?.[eventId] ?? null) : null
+				}
 				responses={responses.data ?? null}
 				analytics={analytics.data?.analyticMetrics ?? null}
 				isAdmin={isAdmin}

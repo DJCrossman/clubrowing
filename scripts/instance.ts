@@ -282,6 +282,8 @@ async function generateEnvFile(
 		base.set("MEMBER_DAILY_UPLOAD_LIMIT", "100000");
 		// The e2e tests answer GIPHY's addresses in the browser. The placeholder replaces any real key, so a dummy instance never reaches GIPHY.
 		base.set("NEXT_PUBLIC_GIPHY_API_KEY", "dummy_giphy_key_not_real");
+		// Served the same way (scripts/weather-emulator.ts), so a dummy instance never reaches Open-Meteo.
+		base.set("OPEN_METEO_URL", "http://127.0.0.1:4012");
 	}
 	base.set(
 		"STRAVA_CALLBACK_URL",

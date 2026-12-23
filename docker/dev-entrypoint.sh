@@ -36,6 +36,12 @@ if [[ "${OLLAMA_HOST:-}" == http://127.0.0.1:* ]]; then
 	bun scripts/ollama-emulator.ts &
 fi
 
+# And Open-Meteo, so the weather is the same every time and never fetched
+# (see scripts/weather-emulator.ts).
+if [[ "${OPEN_METEO_URL:-}" == http://127.0.0.1:* ]]; then
+	bun scripts/weather-emulator.ts &
+fi
+
 # 3. Apply migrations to this instance's Neon branch, or a dummy instance's
 #    Postgres container. prisma.config.ts reads
 #    DATABASE_URL, so we override it with the UNPOOLED endpoint for this command

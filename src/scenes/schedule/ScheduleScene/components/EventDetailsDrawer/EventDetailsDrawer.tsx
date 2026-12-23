@@ -35,6 +35,7 @@ import type {
 	AnalyticMetrics,
 	EventResponses,
 	ScheduleEvent,
+	SessionWeather,
 } from "@/lib/trpc/types";
 import { cn } from "@/lib/utils";
 import type { CreateEvent } from "@/schemas";
@@ -50,9 +51,12 @@ import {
 } from "../NotifyToggle/NotifyToggle";
 import type { ReadWorkoutDescription } from "../WorkoutFields/WorkoutFields";
 import { EventDetailsDrawerSkeleton } from "./EventDetailsDrawerSkeleton";
+import { SessionWeatherAlerts } from "./SessionWeatherAlerts";
+import { SessionWeatherSection } from "./SessionWeatherSection";
 
 interface EventDetailsDrawerProps {
 	event: ScheduleEvent | null;
+	weather: SessionWeather | null;
 	responses: EventResponses | null;
 	analytics: Pick<AnalyticMetrics, "lastTwoKm" | "lastSixKm"> | null;
 	isAdmin: boolean;
@@ -73,6 +77,7 @@ interface EventDetailsDrawerProps {
 
 export const EventDetailsDrawer = ({
 	event,
+	weather,
 	responses,
 	analytics,
 	isAdmin,
@@ -135,6 +140,12 @@ export const EventDetailsDrawer = ({
 							onShare={onShare}
 						/>
 						<div className="flex-1 space-y-6 overflow-y-auto px-5 pt-4 pb-5 md:space-y-7 md:px-6 md:pt-5 md:pb-6">
+							{weather && (
+								<SessionWeatherAlerts
+									weather={weather}
+									timezone={event.timezone}
+								/>
+							)}
 							{isAdmin && !editing && !isConfirmingDelete && (
 								<div className="flex justify-end">
 									<Button
@@ -266,6 +277,13 @@ export const EventDetailsDrawer = ({
 									</dl>
 								)}
 							</section>
+							{weather && !editing && (
+								<SessionWeatherSection
+									weather={weather}
+									timezone={event.timezone}
+									timeLabel={event.timeLabel}
+								/>
+							)}
 							{(workout || (event.type === "training" && isAdmin)) && (
 								<section className="space-y-2">
 									<SectionLabel

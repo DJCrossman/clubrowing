@@ -50,6 +50,8 @@ export type ScheduleEvent = ScheduleDay["events"][number];
 export type EventResponses = RouterOutputs["schedule"]["getResponses"];
 export type EventResponsePerson = EventResponses["going"][number];
 export type UpcomingSchedule = RouterOutputs["schedule"]["getUpcoming"];
+export type SessionWeather =
+	RouterOutputs["schedule"]["getSessionWeather"][string];
 
 export type ChatChannels = RouterOutputs["chat"]["getChannels"]["data"];
 export type ChatChannel = ChatChannels[number];

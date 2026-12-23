@@ -11,6 +11,7 @@ import { createRcaService } from "@/server/services/rca-service";
 import { createStravaService } from "@/server/services/strava-service";
 import { createTaskManager } from "@/server/services/task-manager";
 import { createUserService } from "@/server/services/user-service";
+import { createWeatherService } from "@/server/services/weather-service";
 
 export async function createRequestContext(_opts?: {
 	req?: Request;
@@ -26,6 +27,7 @@ export async function createRequestContext(_opts?: {
 		taskManager: createTaskManager(),
 		userService: createUserService(),
 		fileStorage: createFileStorage(),
+		weather: createWeatherService(),
 	};
 
 	if (!session.userId) {

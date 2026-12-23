@@ -931,3 +931,79 @@ test(
 		).toBeVisible();
 	},
 );
+
+test(
+	"on-water sessions show the lake's forecast, and a thunderstorm or high wind is flagged",
+	{ tag: "@phone" },
+	async ({ page }) => {
+		await signInAs(page, "admin");
+		const today = DateTime.now().setZone("America/Regina").startOf("day");
+		const [calm, storm, wind, later] = [
+			{ title: "Calm", days: 1, start: { hours: 7 }, end: { hours: 8.5 } },
+			{ title: "Storm", days: 2, start: { hours: 6 }, end: { hours: 7.5 } },
+			{ title: "Wind", days: 3, start: { hours: 6 }, end: { hours: 7.5 } },
+			{ title: "Later", days: 10, start: { hours: 6 }, end: { hours: 7.5 } },
+		].map((session) => ({
+			title: `${session.title} on the lake ${Date.now()}`,
+			start: today.plus({ days: session.days, ...session.start }),
+			end: today.plus({ days: session.days, ...session.end }),
+		}));
+		for (const { title, start, end } of [calm, storm, wind, later]) {
+			const created = await page.request.post(
+				"/api/v1/trpc/schedule.createEvent",
+				{
+					data: {
+						type: "training",
+						title,
+						startAt: start.toISO(),
+						endAt: end.toISO(),
+						timezone: "America/Regina",
+						location: "Wascana Lake",
+						workout: {
+							description: "10000m steady state",
+							activityType: "water",
+							workoutType: "distance",
+							distance: 10000,
+							intensityCategory: "C6",
+						},
+					},
+				},
+			);
+			expect(created.ok()).toBe(true);
+		}
+		const card = (title: string) =>
+			page
+				.locator("div")
+				.filter({ has: page.getByRole("link", { name: title, exact: true }) })
+				.filter({ has: page.getByRole("button", { name: "Event actions" }) })
+				.last();
+
+		await page.goto(`/schedule?week=${calm.start.toISODate()}`);
+		await expect(card(calm.title).getByText(/^\d+°$/)).toBeVisible();
+		await expect(card(calm.title).getByText("Thunderstorms")).toHaveCount(0);
+		await expect(card(calm.title).getByText("High wind")).toHaveCount(0);
+
+		await page.goto(`/schedule?week=${wind.start.toISODate()}`);
+		await expect(
+			card(wind.title).getByText("High wind", { exact: true }),
+		).toBeVisible();
+
+		await page.goto(`/schedule?week=${later.start.toISODate()}`);
+		await expect(
+			card(later.title).getByText(/^Forecast from \w{3}, \w{3} \d+$/),
+		).toBeVisible();
+
+		await page.goto(`/schedule?week=${storm.start.toISODate()}`);
+		await expect(
+			card(storm.title).getByText("Thunderstorms", { exact: true }),
+		).toBeVisible();
+		await page.getByRole("link", { name: storm.title, exact: true }).click();
+		await expect(
+			page
+				.getByRole("dialog", { name: storm.title })
+				.getByText(
+					"Club rule: stay off the water until 30 minutes after the last thunder or lightning.",
+				),
+		).toBeVisible();
+	},
+);

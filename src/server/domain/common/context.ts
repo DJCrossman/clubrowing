@@ -8,6 +8,7 @@ import type { createRcaService } from "@/server/services/rca-service";
 import type { createStravaService } from "@/server/services/strava-service";
 import type { createTaskManager } from "@/server/services/task-manager";
 import type { createUserService } from "@/server/services/user-service";
+import type { createWeatherService } from "@/server/services/weather-service";
 
 type BaseContext = {
 	db: typeof db;
@@ -20,6 +21,7 @@ type BaseContext = {
 		taskManager: ReturnType<typeof createTaskManager>;
 		userService: ReturnType<typeof createUserService>;
 		fileStorage: ReturnType<typeof createFileStorage>;
+		weather: ReturnType<typeof createWeatherService>;
 	};
 	origin: string;
 };

@@ -14,6 +14,7 @@ import { createRcaService } from "@/server/services/rca-service";
 import { createStravaService } from "@/server/services/strava-service";
 import { createTaskManager } from "@/server/services/task-manager";
 import { createUserService } from "@/server/services/user-service";
+import { createWeatherService } from "@/server/services/weather-service";
 
 const logger = createLogger("strava.webhook.route");
 
@@ -116,6 +117,7 @@ export async function POST(request: Request) {
 				taskManager: createTaskManager(),
 				userService: createUserService(),
 				fileStorage: createFileStorage(),
+				weather: createWeatherService(),
 			};
 			await processStravaWebhookEventCommand(event, { db, services });
 		} catch (err) {

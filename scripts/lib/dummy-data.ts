@@ -1,5 +1,6 @@
 import { PrismaPg } from "@prisma/adapter-pg";
 import {
+	type ActivityType,
 	type ErgOwnership,
 	type EventType,
 	type Gender,
@@ -277,6 +278,7 @@ const WORKOUTS: {
 	description: string;
 	daysFromToday: number;
 	workoutType: WorkoutType;
+	activityType?: ActivityType;
 	elapsedTime?: number;
 	distance?: number;
 	intervalCount: number;
@@ -330,6 +332,17 @@ const WORKOUTS: {
 				relativeSplitMs: 14 * 1000,
 			},
 		],
+	},
+	{
+		description: "4 x 1500m on the water",
+		daysFromToday: 1,
+		workoutType: "distance",
+		activityType: "water",
+		distance: 6000,
+		intervalCount: 4,
+		intensityCategory: "C4",
+		zoneMinutes: [{ intensityCategory: "C4", minutes: 28 }],
+		fragments: [],
 	},
 	{
 		description: "60' steady state",
@@ -392,6 +405,20 @@ const EVENTS: {
 	volunteerSpots?: number;
 	rsvps: [athlete: number, status: RsvpStatus][];
 }[] = [
+	{
+		type: "training",
+		title: "Eights on the lake",
+		description: "Out from the dock, weather permitting.",
+		daysFromToday: 1,
+		hours: 1.5,
+		location: "Dummy Lake dock",
+		workout: "4 x 1500m on the water",
+		rsvps: [
+			[0, "yes"],
+			[1, "yes"],
+			[4, "maybe"],
+		],
+	},
 	{
 		type: "training",
 		title: "Saturday steady state",

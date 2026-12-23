@@ -39,6 +39,13 @@ export type GetWeekInput = z.infer<typeof getWeekInputSchema>;
 export const getEventByIdInputSchema = z.object({ id: z.string() });
 export type GetEventByIdInput = z.infer<typeof getEventByIdInputSchema>;
 
+export const getSessionWeatherInputSchema = z.object({
+	eventIds: z.array(z.string()).max(100),
+});
+export type GetSessionWeatherInput = z.infer<
+	typeof getSessionWeatherInputSchema
+>;
+
 export const eventIdInputSchema = z.object({ eventId: z.string() });
 export type EventIdInput = z.infer<typeof eventIdInputSchema>;
 

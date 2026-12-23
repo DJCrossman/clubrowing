@@ -1,12 +1,15 @@
 import {
 	IconBarbell,
 	IconBell,
+	IconBolt,
 	IconDotsVertical,
 	IconEye,
 	IconMapPin,
 	IconUsersGroup,
+	IconWind,
 } from "@tabler/icons-react";
 import Link from "next/link";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
 	DropdownMenu,
@@ -15,14 +18,17 @@ import {
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { getMapsSearchUrl } from "@/lib/maps";
-import type { ScheduleEvent } from "@/lib/trpc/types";
+import type { ScheduleEvent, SessionWeather } from "@/lib/trpc/types";
+import { cn } from "@/lib/utils";
 import type { RsvpStatus } from "@/schemas";
 import { EventTypeBadge } from "../EventTypeBadge/EventTypeBadge";
 import { RsvpButtons } from "../RsvpButtons/RsvpButtons";
 import { VolunteerSignup } from "../VolunteerSignup/VolunteerSignup";
+import { EventCardWeather } from "./EventCardWeather";
 
 interface EventCardProps {
 	event: ScheduleEvent;
+	weather: SessionWeather | null;
 	isAdmin: boolean;
 	viewHref: string;
 	onRsvp: (eventId: string, status: RsvpStatus) => Promise<RsvpStatus | null>;
@@ -31,12 +37,23 @@ interface EventCardProps {
 
 export const EventCard = ({
 	event,
+	weather,
 	isAdmin,
 	viewHref,
 	onRsvp,
 	onNudge,
 }: EventCardProps) => (
-	<div className="flex flex-col gap-2.5 rounded-xl border bg-card p-3.5 md:flex-row md:items-center md:gap-4 md:py-3">
+	<div
+		className={cn(
+			"flex flex-col gap-2.5 rounded-xl border bg-card p-3.5 md:flex-row md:items-center md:gap-4 md:py-3",
+			weather?.status === "forecast" &&
+				weather.isHighWind &&
+				"border-warning-border",
+			weather?.status === "forecast" &&
+				weather.isThunderstorm &&
+				"border-destructive-border",
+		)}
+	>
 		<div className="flex min-w-0 flex-1 flex-col gap-1 md:flex-row md:gap-4">
 			<span className="shrink-0 text-sm font-medium text-muted-foreground tabular-nums md:w-32 md:pt-0.5">
 				{event.timeLabel}
@@ -51,6 +68,18 @@ export const EventCard = ({
 						{event.title}
 					</Link>
 					<EventTypeBadge type={event.type} label={event.typeLabel} />
+					{weather?.status === "forecast" && weather.isThunderstorm && (
+						<Badge className="border-destructive-border bg-destructive-tint text-destructive">
+							<IconBolt />
+							Thunderstorms
+						</Badge>
+					)}
+					{weather?.status === "forecast" && weather.isHighWind && (
+						<Badge className="border-warning-border bg-warning-tint text-warning">
+							<IconWind />
+							High wind
+						</Badge>
+					)}
 				</div>
 				<div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground md:text-[13px]">
 					{event.workout && (
@@ -81,6 +110,9 @@ export const EventCard = ({
 				</div>
 			</div>
 		</div>
+		{weather && (
+			<EventCardWeather weather={weather} timezone={event.timezone} />
+		)}
 		<div className="flex items-center gap-4">
 			{event.volunteer ? (
 				<VolunteerSignup

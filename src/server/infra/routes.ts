@@ -95,6 +95,7 @@ import { saveTrainingWeekProcedure } from "@/trpc/schedule/commands/save-trainin
 import { updateEventProcedure } from "@/trpc/schedule/commands/update-event.procedure";
 import { getEventByIdProcedure } from "@/trpc/schedule/queries/get-event-by-id.procedure";
 import { getResponsesProcedure } from "@/trpc/schedule/queries/get-responses.procedure";
+import { getSessionWeatherProcedure } from "@/trpc/schedule/queries/get-session-weather.procedure";
 import { getUpcomingProcedure } from "@/trpc/schedule/queries/get-upcoming.procedure";
 import { getWeekProcedure } from "@/trpc/schedule/queries/get-week.procedure";
 import { completeOnboardingProcedure } from "@/trpc/users/commands/complete-onboarding.procedure";
@@ -207,6 +208,7 @@ export const appRouter = router({
 	}),
 	schedule: router({
 		getWeek: getWeekProcedure,
+		getSessionWeather: getSessionWeatherProcedure,
 		getEventById: getEventByIdProcedure,
 		getResponses: getResponsesProcedure,
 		getUpcoming: getUpcomingProcedure,

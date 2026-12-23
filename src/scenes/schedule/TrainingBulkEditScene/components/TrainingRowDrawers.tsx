@@ -83,6 +83,7 @@ export const TrainingRowDrawers = ({
 		<>
 			<EventDetailsDrawer
 				event={event}
+				weather={null}
 				responses={null}
 				analytics={null}
 				isAdmin

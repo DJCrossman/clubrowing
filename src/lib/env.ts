@@ -29,6 +29,7 @@ export const envVars = z
 		BLOB_READ_WRITE_TOKEN: z.string().optional(),
 		NEXT_PUBLIC_GIPHY_API_KEY: z.string().optional(),
 		MEMBER_DAILY_UPLOAD_LIMIT: z.coerce.number().default(30),
+		OPEN_METEO_URL: z.url().default("https://api.open-meteo.com"),
 	})
 	/**
 	 * You can't destruct `process.env` as a regular object in the Next.js edge runtimes (e.g.
@@ -56,4 +57,5 @@ export const envVars = z
 		BLOB_READ_WRITE_TOKEN: process.env.BLOB_READ_WRITE_TOKEN,
 		NEXT_PUBLIC_GIPHY_API_KEY: process.env.NEXT_PUBLIC_GIPHY_API_KEY,
 		MEMBER_DAILY_UPLOAD_LIMIT: process.env.MEMBER_DAILY_UPLOAD_LIMIT,
+		OPEN_METEO_URL: process.env.OPEN_METEO_URL,
 	});
