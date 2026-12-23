@@ -86,6 +86,8 @@ export const TrainingRowDrawers = ({
 				weather={null}
 				responses={null}
 				analytics={null}
+				myCrew={null}
+				crewsHref={null}
 				isAdmin
 				isSharing={isSharing}
 				shareTargets={shareTargets}

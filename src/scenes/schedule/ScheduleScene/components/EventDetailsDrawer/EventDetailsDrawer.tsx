@@ -5,6 +5,7 @@ import {
 	IconMapPin,
 	IconPencil,
 	IconPlus,
+	IconSailboat2,
 	IconShare3,
 	IconTrash,
 	IconUsersGroup,
@@ -34,6 +35,7 @@ import { formatEventDate } from "@/lib/schedule/event-labels";
 import type {
 	AnalyticMetrics,
 	EventResponses,
+	MyCrew,
 	ScheduleEvent,
 	SessionWeather,
 } from "@/lib/trpc/types";
@@ -45,6 +47,7 @@ import { EventResponsesList } from "../EventResponsesList/EventResponsesList";
 import { EventTypeBadge } from "../EventTypeBadge/EventTypeBadge";
 import { EventWorkoutForm } from "../EventWorkoutForm/EventWorkoutForm";
 import { FragmentList } from "../FragmentList/FragmentList";
+import { MyCrewCard } from "../MyCrewCard/MyCrewCard";
 import {
 	NotifyToggle,
 	notifyAthletesLabel,
@@ -59,6 +62,10 @@ interface EventDetailsDrawerProps {
 	weather: SessionWeather | null;
 	responses: EventResponses | null;
 	analytics: Pick<AnalyticMetrics, "lastTwoKm" | "lastSixKm"> | null;
+	/** The viewer's boat, once the session's crews are published. */
+	myCrew: MyCrew | null;
+	/** The crew builder, for an on-water session an admin can build crews for. */
+	crewsHref: string | null;
 	isAdmin: boolean;
 	isLoading?: boolean;
 	/** Athletes a change would reach; the notify checkbox shows only when set. */
@@ -80,6 +87,8 @@ export const EventDetailsDrawer = ({
 	weather,
 	responses,
 	analytics,
+	myCrew,
+	crewsHref,
 	isAdmin,
 	isLoading = false,
 	notifyCount = 0,
@@ -284,6 +293,12 @@ export const EventDetailsDrawer = ({
 									timeLabel={event.timeLabel}
 								/>
 							)}
+							{myCrew && !editing && (
+								<section className="space-y-3">
+									<SectionLabel>Your boat</SectionLabel>
+									<MyCrewCard myCrew={myCrew} />
+								</section>
+							)}
 							{(workout || (event.type === "training" && isAdmin)) && (
 								<section className="space-y-2">
 									<SectionLabel
@@ -372,6 +387,27 @@ export const EventDetailsDrawer = ({
 											No workout planned yet.
 										</p>
 									)}
+								</section>
+							)}
+							{isAdmin && crewsHref && !editing && (
+								<section className="space-y-3">
+									<SectionLabel>Crews</SectionLabel>
+									<div className="flex flex-col gap-3 rounded-xl border px-3.5 py-3 md:flex-row md:items-center">
+										<p className="flex-1 text-[15px] text-muted-foreground md:text-sm">
+											Pick boats and auto-fill crews from everyone going.
+											Members see their boat once you publish.
+										</p>
+										<Button
+											variant="outline"
+											className="md:h-control-sm md:gap-1.5 md:has-[>svg]:px-2.5"
+											render={
+												<a href={crewsHref}>
+													<IconSailboat2 />
+													Build crews
+												</a>
+											}
+										/>
+									</div>
 								</section>
 							)}
 							{responses && !editing && (

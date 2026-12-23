@@ -4,6 +4,7 @@ import {
 	IconApps,
 	IconBell,
 	IconChevronRight,
+	IconKayak,
 	IconLogout,
 	IconMessage,
 	IconSailboat2,
@@ -27,7 +28,7 @@ import { MoreGroup, MoreRow } from "./components";
 
 export const MoreScene = () => {
 	const router = useRouter();
-	const { user, isAdmin } = useCurrentUser();
+	const { user, isAdmin, hasAthlete } = useCurrentUser();
 
 	// The page only exists for the mobile tab bar; wider screens use the sidebar.
 	useEffect(() => {
@@ -113,6 +114,14 @@ export const MoreScene = () => {
 						<MoreRow href={routes.settings.account()} icon={IconUserCircle}>
 							My Account
 						</MoreRow>
+						{hasAthlete && (
+							<MoreRow
+								href={routes.settings.rowingPreferences()}
+								icon={IconKayak}
+							>
+								Rowing preferences
+							</MoreRow>
+						)}
 						<MoreRow href={routes.settings.notifications()} icon={IconBell}>
 							Notifications
 						</MoreRow>

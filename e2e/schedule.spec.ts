@@ -1007,3 +1007,148 @@ test(
 		).toBeVisible();
 	},
 );
+
+test(
+	"an admin builds crews from an on-water session's details, swaps two rowers in the seat sheet and publishes, and the member sees their boat",
+	{ tag: "@phone" },
+	async ({ page, browser }) => {
+		await signInAs(page, "admin");
+		const title = `Crew row ${Date.now()}`;
+		const created = await page.request.post(
+			"/api/v1/trpc/schedule.createEvent",
+			{
+				data: {
+					type: "training",
+					title,
+					startAt: DateTime.now()
+						.plus({ days: 30 })
+						.set({ hour: 6, minute: 0 })
+						.toISO(),
+					workout: {
+						description: title,
+						activityType: "water",
+						workoutType: "distance",
+						intensityCategory: "C3",
+					},
+				},
+			},
+		);
+		expect(created.ok()).toBe(true);
+		const eventId: string = (await created.json()).result.data.id;
+		const memberContext = await browser.newContext();
+		const memberPage = await memberContext.newPage();
+		await signInAs(memberPage, "member");
+		for (const request of [page.request, memberContext.request]) {
+			const rsvp = await request.post("/api/v1/trpc/schedule.rsvp", {
+				data: { eventId, status: "yes" },
+			});
+			expect(rsvp.ok()).toBe(true);
+		}
+
+		await page.goto(`/schedule?eventId=${eventId}`);
+		await page
+			.getByRole("dialog")
+			.getByRole("button", { name: "Build crews" })
+			.click();
+		await expect(
+			page.getByRole("heading", { name: "Build crews" }),
+		).toBeVisible();
+		await page.getByRole("checkbox", { name: /Catch Me If You Can/ }).click();
+		await expect(page.getByText("Seats 2 · Going 2")).toBeVisible();
+		await page.getByRole("button", { name: "Auto-fill crews" }).click();
+
+		const crew = page.getByRole("list", {
+			name: "Catch Me If You Can seats, stroke to bow",
+		});
+		await expect(
+			crew.getByRole("button", {
+				name: /^Stroke: (Avery Coxwell|Morgan Oarsby)$/,
+			}),
+		).toBeVisible();
+		const stroke = (
+			(await crew
+				.getByRole("button", { name: /^Stroke: / })
+				.getAttribute("aria-label")) ?? ""
+		).replace("Stroke: ", "");
+		const bow = (
+			(await crew
+				.getByRole("button", { name: /^Bow: / })
+				.getAttribute("aria-label")) ?? ""
+		).replace("Bow: ", "");
+		expect([stroke, bow].sort()).toEqual(["Avery Coxwell", "Morgan Oarsby"]);
+
+		await crew.getByRole("button", { name: /^Stroke: / }).click();
+		const sheet = page.getByRole("dialog");
+		await sheet.getByRole("button", { name: new RegExp(bow) }).click();
+		await expect(sheet.getByText(`${stroke} goes to`)).toBeVisible();
+		await sheet.getByRole("button", { name: "Done" }).click();
+		await expect(
+			crew.getByRole("button", { name: `Stroke: ${bow}` }),
+		).toBeVisible();
+		await expect(
+			crew.getByRole("button", { name: `Bow: ${stroke}` }),
+		).toBeVisible();
+
+		await page.getByRole("button", { name: "Publish crews" }).click();
+		await expect(
+			page
+				.getByText("Published · members see their boat")
+				.filter({ visible: true }),
+		).toBeVisible();
+
+		await memberPage.goto(`/schedule?eventId=${eventId}`);
+		const details = memberPage.getByRole("dialog");
+		await expect(details.getByText("Your boat")).toBeVisible();
+		await expect(details.getByText("Catch Me If You Can")).toBeVisible();
+		await expect(
+			details.getByRole("list", { name: /Catch Me If You Can crew/ }),
+		).toContainText("Avery Coxwell");
+		await memberContext.close();
+	},
+);
+
+test(
+	"a member's rowing preferences are kept after a reload and nobody else sees them",
+	{ tag: "@desktop" },
+	async ({ page, browser }) => {
+		await signInAs(page, "member");
+		const reset = await page.request.post(
+			"/api/v1/trpc/users.setRowingPreferences",
+			{ data: {} },
+		);
+		expect(reset.ok()).toBe(true);
+		await page.goto("/settings/rowing-preferences");
+		await page.getByRole("button", { name: "Port", exact: true }).click();
+		await page.getByRole("button", { name: "Sweep", exact: true }).click();
+		await page.getByRole("switch", { name: "Happy to cox" }).click();
+		await page.getByRole("button", { name: "Add someone to Row with" }).click();
+		await page.getByPlaceholder("Search members").fill("Avery");
+		await page.getByRole("option", { name: "Avery Coxwell" }).click();
+		await page.getByRole("button", { name: "Save preferences" }).click();
+		await expect(page.getByText("Rowing preferences saved")).toBeVisible();
+
+		await page.reload();
+		await expect(
+			page.getByRole("button", { name: "Port", exact: true }),
+		).toHaveAttribute("aria-pressed", "true");
+		await expect(
+			page.getByRole("button", { name: "Sweep", exact: true }),
+		).toHaveAttribute("aria-pressed", "true");
+		await expect(
+			page.getByRole("switch", { name: "Happy to cox" }),
+		).toBeChecked();
+		await expect(
+			page.getByRole("list", { name: "Row with", exact: true }),
+		).toContainText("Avery Coxwell");
+
+		const adminContext = await browser.newContext();
+		const adminPage = await adminContext.newPage();
+		await signInAs(adminPage, "admin");
+		await adminPage.goto("/settings/rowing-preferences");
+		await expect(
+			adminPage.getByRole("button", { name: "Save preferences" }),
+		).toBeVisible();
+		await expect(adminPage.getByText("Morgan Oarsby")).toHaveCount(0);
+		await adminContext.close();
+	},
+);

@@ -8,7 +8,9 @@ import { SiteHeader } from "@/components/site-header";
 import { Heading } from "@/components/ui/heading";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useCurrentUser } from "@/hooks/useAuth";
 import { routes } from "@/lib/routes";
+import { cn } from "@/lib/utils";
 
 const SETTING_TABS = [
 	{
@@ -24,6 +26,12 @@ const SETTING_TABS = [
 		href: routes.settings.apps(),
 	},
 	{
+		label: "Rowing preferences",
+		mobileTitle: "Rowing preferences",
+		value: "rowing-preferences",
+		href: routes.settings.rowingPreferences(),
+	},
+	{
 		label: "Notifications",
 		mobileTitle: "Notifications",
 		value: "notifications",
@@ -34,6 +42,10 @@ const SETTING_TABS = [
 export default function SettingsLayout({ children }: React.PropsWithChildren) {
 	const pathname = usePathname();
 	const router = useRouter();
+	const { hasAthlete } = useCurrentUser();
+	const tabs = SETTING_TABS.filter(
+		({ value }) => hasAthlete || value !== "rowing-preferences",
+	);
 
 	const currentTab =
 		SETTING_TABS.find((tab) => pathname === tab.href) || SETTING_TABS[0];
@@ -65,8 +77,14 @@ export default function SettingsLayout({ children }: React.PropsWithChildren) {
 								value={currentTab.value}
 								className="w-full px-4 pt-2 pb-4 md:pt-0 lg:px-6"
 							>
-								<TabsList className="grid w-full max-w-lg grid-cols-3 max-md:hidden">
-									{SETTING_TABS.map((tab) => (
+								<TabsList
+									className={cn(
+										"grid w-full max-md:hidden",
+										tabs.length === 3 && "max-w-lg grid-cols-3",
+										tabs.length === 4 && "max-w-2xl grid-cols-4",
+									)}
+								>
+									{tabs.map((tab) => (
 										<TabsTrigger
 											key={tab.value}
 											value={tab.value}

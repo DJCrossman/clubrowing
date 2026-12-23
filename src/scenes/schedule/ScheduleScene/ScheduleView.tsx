@@ -99,6 +99,12 @@ export const ScheduleView = ({
 	const selectedEventWeather = trpcClient.schedule.getSessionWeather.useQuery(
 		eventId ? { eventIds: [eventId] } : skipToken,
 	);
+	const isOnWaterSession =
+		selectedEvent.data?.type === "training" &&
+		selectedEvent.data.workout?.activityType === "water";
+	const myCrew = trpcClient.crews.getMyCrew.useQuery(
+		eventId && hasAthlete && isOnWaterSession ? { eventId } : skipToken,
+	);
 	const analytics = trpcClient.analytics.getAnalytics.useQuery(undefined, {
 		enabled: !!selectedEvent.data?.workout?.fragments.length,
 	});
@@ -481,6 +487,10 @@ export const ScheduleView = ({
 				}
 				responses={responses.data ?? null}
 				analytics={analytics.data?.analyticMetrics ?? null}
+				myCrew={myCrew.data ?? null}
+				crewsHref={
+					eventId && isOnWaterSession ? routes.schedule.crews(eventId) : null
+				}
 				isAdmin={isAdmin}
 				isLoading={!!eventId && selectedEvent.isPending}
 				notifyCount={

@@ -58,6 +58,10 @@ model athlete {
   ergs            erg[]
   ergLogEntries   erg_log_entry[]
   groupMembers    group_member[]
+  crewSeats       crew_seat[]
+  rowingPreference         rowing_preference?
+  rowingPreferencePeople   rowing_preference_person[] @relation("rowingPreferenceOwner")
+  rowingPreferencePickedBy rowing_preference_person[] @relation("rowingPreferenceOther")
   createdAt       DateTime         @default(now())
   updatedAt       DateTime         @updatedAt
 }
@@ -105,6 +109,7 @@ model boat {
   weightMaxKg         Float
   preferredWeightUnit WeightUnit
   activities          activity[]
+  crewBoats           crew_boat[]
 }
 
 // ── Erg ───────────────────────────────────────────────────────────────────────
@@ -343,6 +348,8 @@ model event {
   createdBy      athlete?      @relation("eventCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
   groups         event_group[]
   rsvps          event_rsvp[]
+  crewBoats      crew_boat[]
+  crew           event_crew?
   createdAt      DateTime      @default(now())
   updatedAt      DateTime      @updatedAt
 
@@ -375,6 +382,85 @@ model calendar_token {
   userId    String   @unique
   token     String   @unique
   createdAt DateTime @default(now())
+}
+
+// ── Crew ──────────────────────────────────────────────────────────────────────
+
+// A boat taken out on an on-water session, in the order the coach listed them.
+model crew_boat {
+  id        String      @id @default(dbgenerated("generate_id('crew_boat_'::text)"))
+  eventId   String
+  boatId    String
+  position  Int
+  createdAt DateTime    @default(now())
+  event     event       @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  boat      boat        @relation(fields: [boatId], references: [id])
+  seats     crew_seat[]
+
+  @@unique([eventId, boatId])
+}
+
+// Seat 1 is bow and the highest seat is stroke; seat 0 is the cox. An empty
+// seat only has a row while it is locked.
+model crew_seat {
+  id         String    @id @default(dbgenerated("generate_id('crew_seat_'::text)"))
+  crewBoatId String
+  eventId    String
+  seat       Int
+  athleteId  String?
+  isLocked   Boolean   @default(false)
+  crewBoat   crew_boat @relation(fields: [crewBoatId], references: [id], onDelete: Cascade)
+  athlete    athlete?  @relation(fields: [athleteId], references: [id], onDelete: Cascade)
+
+  @@unique([crewBoatId, seat])
+  @@unique([eventId, athleteId])
+}
+
+// Present once the session's crews are published to its members.
+model event_crew {
+  id          String   @id @default(dbgenerated("generate_id('evt_crew_'::text)"))
+  eventId     String   @unique
+  publishedAt DateTime
+  event       event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+}
+
+enum RowingSide {
+  port
+  starboard
+  either
+}
+
+enum RowingRigging {
+  sculling
+  sweep
+  either
+}
+
+enum RowingPreferencePersonKind {
+  with
+  avoid
+}
+
+// Read and written by its owner only, and by auto-fill on the server.
+model rowing_preference {
+  id           String        @id @default(dbgenerated("generate_id('row_pref_'::text)"))
+  athleteId    String        @unique
+  side         RowingSide    @default(either)
+  rigging      RowingRigging @default(either)
+  willingToCox Boolean       @default(false)
+  updatedAt    DateTime      @updatedAt
+  athlete      athlete       @relation(fields: [athleteId], references: [id], onDelete: Cascade)
+}
+
+model rowing_preference_person {
+  id             String                     @id @default(dbgenerated("generate_id('row_pref_person_'::text)"))
+  athleteId      String
+  otherAthleteId String
+  kind           RowingPreferencePersonKind
+  athlete        athlete                    @relation("rowingPreferenceOwner", fields: [athleteId], references: [id], onDelete: Cascade)
+  otherAthlete   athlete                    @relation("rowingPreferenceOther", fields: [otherAthleteId], references: [id], onDelete: Cascade)
+
+  @@unique([athleteId, otherAthleteId])
 }
 
 // ── Notification ──────────────────────────────────────────────────────────────

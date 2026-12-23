@@ -42,9 +42,11 @@ const PROGRAMS = [
 	},
 ];
 
-// The first athlete is the e2e admin, the second the e2e member and the last
-// the e2e junior, who stays 11 so the under-13 rules always apply. Every
-// athlete is also a Clerk emulator user. `splitSeconds` is their 2K pace per 500 m.
+// The first athlete is the e2e admin, the second the e2e member and the
+// thirteenth the e2e junior, who stays 11 so the under-13 rules always apply.
+// Every athlete is also a Clerk emulator user. `splitSeconds` is their 2K pace
+// per 500 m. `joinedDaysAgo` dates their club join, null leaves it empty, and
+// without it the athlete joined 400 days ago plus 30 for each place in the list.
 export const ATHLETES: {
 	userId: string;
 	email: string;
@@ -56,6 +58,7 @@ export const ATHLETES: {
 	weightInKg: number;
 	program: string;
 	splitSeconds: number;
+	joinedDaysAgo?: number | null;
 }[] = [
 	{
 		userId: E2E_ADMIN_USER_ID,
@@ -217,6 +220,214 @@ export const ATHLETES: {
 		program: "dummy-learn-to-row",
 		splitSeconds: 140,
 	},
+	{
+		userId: "user_dummy_14",
+		email: "logan.thwart@example.com",
+		firstName: "Logan",
+		lastName: "Thwart",
+		gender: "male",
+		dateOfBirth: "1996-02-11",
+		heightInCm: 191,
+		weightInKg: 88,
+		program: "dummy-competitive",
+		splitSeconds: 99,
+		joinedDaysAgo: 2_400,
+	},
+	{
+		userId: "user_dummy_15",
+		email: "peyton.slide@example.com",
+		firstName: "Peyton",
+		lastName: "Slide",
+		gender: "female",
+		dateOfBirth: "1981-06-25",
+		heightInCm: 172,
+		weightInKg: 66,
+		program: "dummy-masters",
+		splitSeconds: 113,
+		joinedDaysAgo: 1_500,
+	},
+	{
+		userId: "user_dummy_16",
+		email: "reese.oarlock@example.com",
+		firstName: "Reese",
+		lastName: "Oarlock",
+		gender: "female",
+		dateOfBirth: "1997-10-03",
+		heightInCm: 178,
+		weightInKg: 72,
+		program: "dummy-competitive",
+		splitSeconds: 103,
+		joinedDaysAgo: 1_200,
+	},
+	{
+		userId: "user_dummy_17",
+		email: "skyler.rowlands@example.com",
+		firstName: "Skyler",
+		lastName: "Rowlands",
+		gender: "male",
+		dateOfBirth: "1975-01-19",
+		heightInCm: 184,
+		weightInKg: 86,
+		program: "dummy-masters",
+		splitSeconds: 109,
+		joinedDaysAgo: 3_000,
+	},
+	{
+		userId: "user_dummy_18",
+		email: "emerson.hull@example.com",
+		firstName: "Emerson",
+		lastName: "Hull",
+		gender: "female",
+		dateOfBirth: "1993-08-14",
+		heightInCm: 169,
+		weightInKg: 63,
+		program: "dummy-learn-to-row",
+		splitSeconds: 126,
+		joinedDaysAgo: 200,
+	},
+	{
+		userId: "user_dummy_19",
+		email: "finley.drive@example.com",
+		firstName: "Finley",
+		lastName: "Drive",
+		gender: "male",
+		dateOfBirth: "2002-03-27",
+		heightInCm: 186,
+		weightInKg: 80,
+		program: "dummy-learn-to-row",
+		splitSeconds: 119,
+		joinedDaysAgo: 120,
+	},
+	{
+		userId: "user_dummy_20",
+		email: "hayden.catchwell@example.com",
+		firstName: "Hayden",
+		lastName: "Catchwell",
+		gender: "nonbinary",
+		dateOfBirth: "1999-12-12",
+		heightInCm: 175,
+		weightInKg: 69,
+		program: "dummy-competitive",
+		splitSeconds: 107,
+		joinedDaysAgo: null,
+	},
+	{
+		userId: "user_dummy_21",
+		email: "parker.bowline@example.com",
+		firstName: "Parker",
+		lastName: "Bowline",
+		gender: "male",
+		dateOfBirth: "2000-07-07",
+		heightInCm: 189,
+		weightInKg: 85,
+		program: "dummy-competitive",
+		splitSeconds: 101,
+		joinedDaysAgo: 300,
+	},
+	{
+		userId: "user_dummy_22",
+		email: "sage.fairwater@example.com",
+		firstName: "Sage",
+		lastName: "Fairwater",
+		gender: "female",
+		dateOfBirth: "1988-04-04",
+		heightInCm: 166,
+		weightInKg: 60,
+		program: "dummy-learn-to-row",
+		splitSeconds: 130,
+		joinedDaysAgo: 60,
+	},
+	{
+		userId: "user_dummy_23",
+		email: "blake.stretcher@example.com",
+		firstName: "Blake",
+		lastName: "Stretcher",
+		gender: "male",
+		dateOfBirth: "1970-09-30",
+		heightInCm: 180,
+		weightInKg: 83,
+		program: "dummy-masters",
+		splitSeconds: 116,
+		joinedDaysAgo: 1_800,
+	},
+	{
+		userId: "user_dummy_24",
+		email: "charlie.wake@example.com",
+		firstName: "Charlie",
+		lastName: "Wake",
+		gender: "female",
+		dateOfBirth: "2003-05-05",
+		heightInCm: 173,
+		weightInKg: 64,
+		program: "dummy-competitive",
+		splitSeconds: 108,
+		joinedDaysAgo: null,
+	},
+	{
+		userId: "user_dummy_25",
+		email: "dakota.strokes@example.com",
+		firstName: "Dakota",
+		lastName: "Strokes",
+		gender: "male",
+		dateOfBirth: "1994-11-11",
+		heightInCm: 187,
+		weightInKg: 82,
+		program: "dummy-competitive",
+		splitSeconds: 100,
+		joinedDaysAgo: 1_000,
+	},
+	{
+		userId: "user_dummy_26",
+		email: "ellis.coxley@example.com",
+		firstName: "Ellis",
+		lastName: "Coxley",
+		gender: "nonbinary",
+		dateOfBirth: "2001-02-02",
+		heightInCm: 160,
+		weightInKg: 52,
+		program: "dummy-learn-to-row",
+		splitSeconds: 135,
+		joinedDaysAgo: 250,
+	},
+	{
+		userId: "user_dummy_27",
+		email: "frankie.spoon@example.com",
+		firstName: "Frankie",
+		lastName: "Spoon",
+		gender: "female",
+		dateOfBirth: "1983-12-24",
+		heightInCm: 170,
+		weightInKg: 65,
+		program: "dummy-masters",
+		splitSeconds: 114,
+		joinedDaysAgo: 2_000,
+	},
+	{
+		userId: "user_dummy_28",
+		email: "lennon.ripple@example.com",
+		firstName: "Lennon",
+		lastName: "Ripple",
+		gender: "male",
+		dateOfBirth: "1991-06-06",
+		heightInCm: 181,
+		weightInKg: 78,
+		program: "dummy-learn-to-row",
+		splitSeconds: 123,
+		joinedDaysAgo: null,
+	},
+	{
+		userId: "user_dummy_29",
+		email: "marlow.bankside@example.com",
+		firstName: "Marlow",
+		lastName: "Bankside",
+		gender: "nonbinary",
+		dateOfBirth: "1977-03-03",
+		heightInCm: 177,
+		weightInKg: 74,
+		program: "dummy-masters",
+		splitSeconds: 117,
+		joinedDaysAgo: 800,
+	},
 ];
 
 const GROUPS = [
@@ -261,6 +472,15 @@ const BOATS = [
 		rigging: "sweep",
 		weightMinKg: 75,
 		weightMaxKg: 95,
+		preferredWeightUnit: "kilogram",
+	},
+	{
+		name: "Quad Erat Demonstrandum",
+		manufacturer: "empacher",
+		seats: "4",
+		rigging: "sculling",
+		weightMinKg: 70,
+		weightMaxKg: 90,
 		preferredWeightUnit: "kilogram",
 	},
 ] as const;
@@ -390,6 +610,50 @@ const WORKOUTS: {
 			},
 		],
 	},
+	{
+		description: "Steady 10 km on the water",
+		daysFromToday: -9,
+		workoutType: "distance",
+		activityType: "water",
+		distance: 10_000,
+		intervalCount: 1,
+		intensityCategory: "C6",
+		zoneMinutes: [{ intensityCategory: "C6", minutes: 75 }],
+		fragments: [],
+	},
+	{
+		description: "Pause drills at the catch, 8 km",
+		daysFromToday: -6,
+		workoutType: "distance",
+		activityType: "water",
+		distance: 8_000,
+		intervalCount: 1,
+		intensityCategory: "C6",
+		zoneMinutes: [{ intensityCategory: "C6", minutes: 75 }],
+		fragments: [],
+	},
+	{
+		description: "Steady 14 km on the water",
+		daysFromToday: -2,
+		workoutType: "distance",
+		activityType: "water",
+		distance: 14_000,
+		intervalCount: 1,
+		intensityCategory: "C6",
+		zoneMinutes: [{ intensityCategory: "C6", minutes: 75 }],
+		fragments: [],
+	},
+	{
+		description: "Steady 12 km on the water",
+		daysFromToday: 1,
+		workoutType: "distance",
+		activityType: "water",
+		distance: 12_000,
+		intervalCount: 1,
+		intensityCategory: "C6",
+		zoneMinutes: [{ intensityCategory: "C6", minutes: 75 }],
+		fragments: [],
+	},
 ];
 
 const EVENTS: {
@@ -397,6 +661,7 @@ const EVENTS: {
 	title: string;
 	description: string;
 	daysFromToday: number;
+	startsAtHour?: number;
 	hours: number;
 	allDay?: boolean;
 	location: string;
@@ -404,6 +669,7 @@ const EVENTS: {
 	groups?: string[];
 	volunteerSpots?: number;
 	rsvps: [athlete: number, status: RsvpStatus][];
+	crews?: { boat: string; athletes: number[] }[];
 }[] = [
 	{
 		type: "training",
@@ -490,6 +756,121 @@ const EVENTS: {
 			[1, "yes"],
 			[5, "yes"],
 			[10, "maybe"],
+		],
+	},
+	{
+		type: "training",
+		title: "Sunrise row",
+		description: "On the water before work.",
+		daysFromToday: -9,
+		startsAtHour: 6,
+		hours: 1.5,
+		location: "Wascana Lake",
+		workout: "Steady 10 km on the water",
+		rsvps: [
+			[1, "yes"],
+			[2, "yes"],
+			[3, "yes"],
+			[5, "yes"],
+			[13, "yes"],
+			[15, "yes"],
+			[20, "yes"],
+			[24, "yes"],
+			[4, "yes"],
+			[9, "yes"],
+			[14, "yes"],
+			[16, "yes"],
+		],
+		crews: [
+			{ boat: "Eight Expectations", athletes: [1, 2, 3, 5, 13, 15, 20, 24] },
+			{ boat: "Quad Erat Demonstrandum", athletes: [4, 9, 14, 16] },
+		],
+	},
+	{
+		type: "training",
+		title: "Technique row",
+		description: "On the water before work.",
+		daysFromToday: -6,
+		startsAtHour: 6,
+		hours: 1.5,
+		location: "Wascana Lake",
+		workout: "Pause drills at the catch, 8 km",
+		rsvps: [
+			[1, "yes"],
+			[2, "yes"],
+			[3, "yes"],
+			[5, "yes"],
+			[13, "yes"],
+			[15, "yes"],
+			[19, "yes"],
+			[24, "yes"],
+			[14, "yes"],
+			[16, "yes"],
+			[4, "yes"],
+		],
+		crews: [
+			{ boat: "Eight Expectations", athletes: [1, 2, 3, 5, 13, 15, 19, 24] },
+			{ boat: "Catch Me If You Can", athletes: [14, 16] },
+			{ boat: "Pun Intended", athletes: [4] },
+		],
+	},
+	{
+		type: "training",
+		title: "Long row",
+		description: "On the water before work.",
+		daysFromToday: -2,
+		startsAtHour: 6,
+		hours: 1.5,
+		location: "Wascana Lake",
+		workout: "Steady 14 km on the water",
+		rsvps: [
+			[1, "yes"],
+			[13, "yes"],
+			[15, "yes"],
+			[24, "yes"],
+			[2, "yes"],
+			[3, "yes"],
+			[5, "yes"],
+			[9, "yes"],
+			[17, "yes"],
+			[18, "yes"],
+		],
+		crews: [
+			{ boat: "Quad Erat Demonstrandum", athletes: [1, 13, 15, 24] },
+			{ boat: "Feathered Friends", athletes: [2, 3, 5, 9] },
+			{ boat: "Catch Me If You Can", athletes: [17, 18] },
+		],
+	},
+	{
+		type: "training",
+		title: "Morning row",
+		description: "Crews go up the night before. Dress for the wind.",
+		daysFromToday: 1,
+		startsAtHour: 6,
+		hours: 1.5,
+		location: "Wascana Lake",
+		workout: "Steady 12 km on the water",
+		rsvps: [
+			[0, "yes"],
+			[1, "yes"],
+			[2, "yes"],
+			[3, "yes"],
+			[4, "yes"],
+			[5, "yes"],
+			[9, "yes"],
+			[13, "yes"],
+			[14, "yes"],
+			[15, "yes"],
+			[16, "yes"],
+			[17, "yes"],
+			[18, "yes"],
+			[24, "yes"],
+			[19, "maybe"],
+			[25, "maybe"],
+			[6, "no"],
+			[7, "no"],
+			[20, "no"],
+			[22, "no"],
 		],
 	},
 ];
@@ -581,17 +962,24 @@ export async function replaceWithDummyData(url: string) {
 		);
 
 		const athletes = await Promise.all(
-			ATHLETES.map(({ program, splitSeconds, ...athlete }, index) =>
-				db.athlete.create({
-					data: {
-						...athlete,
-						phone: `+1 306 555 01${String(index + 1).padStart(2, "0")}`,
-						role: index === 0 ? "admin" : "member",
-						concept2UserId: 800_000 + index,
-						dateOfBirth: new Date(athlete.dateOfBirth),
-						dateJoined: new Date(today.getTime() - (400 + index * 30) * DAY),
-					},
-				}),
+			ATHLETES.map(
+				({ program, splitSeconds, joinedDaysAgo, ...athlete }, index) =>
+					db.athlete.create({
+						data: {
+							...athlete,
+							phone: `+1 306 555 01${String(index + 1).padStart(2, "0")}`,
+							role: index === 0 ? "admin" : "member",
+							concept2UserId: 800_000 + index,
+							dateOfBirth: new Date(athlete.dateOfBirth),
+							dateJoined:
+								joinedDaysAgo === null
+									? undefined
+									: new Date(
+											today.getTime() -
+												(joinedDaysAgo ?? 400 + index * 30) * DAY,
+										),
+						},
+					}),
 			),
 		);
 		await db.membership.createMany({
@@ -661,6 +1049,10 @@ export async function replaceWithDummyData(url: string) {
 
 		for (const event of EVENTS) {
 			const startAt = new Date(today.getTime() + event.daysFromToday * DAY);
+			if (event.startsAtHour !== undefined) {
+				// Regina keeps UTC−6 all year.
+				startAt.setUTCHours(event.startsAtHour + 6);
+			}
 			await db.event.create({
 				data: {
 					type: event.type,
@@ -688,6 +1080,27 @@ export async function replaceWithDummyData(url: string) {
 						})),
 					},
 				},
+			});
+			await db.activity.createMany({
+				data: (event.crews ?? []).flatMap((crew) =>
+					crew.athletes.map(
+						(athlete): Prisma.activityCreateManyInput => ({
+							name: event.title,
+							startDate: startAt,
+							timezone: "America/Regina",
+							workoutType: "distance",
+							elapsedTime: (event.hours * 60 - 10) * 60 * 1000,
+							distance:
+								WORKOUTS.find(
+									({ description }) => description === event.workout,
+								)?.distance ?? 0,
+							type: "water",
+							athleteId: athletes[athlete].id,
+							boatId: boats.find((boat) => boat.name === crew.boat)?.id,
+							workoutId: event.workout && workoutIds[event.workout],
+						}),
+					),
+				),
 			});
 		}
 

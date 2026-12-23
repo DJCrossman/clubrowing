@@ -18,6 +18,7 @@ export const routes = {
 			week
 				? `/schedule/bulk-edit-training?week=${week.toISODate()}`
 				: "/schedule/bulk-edit-training",
+		crews: (eventId: string) => `/schedule/crews?eventId=${eventId}`,
 	},
 	boats: {
 		list: () => "/boats",
@@ -66,6 +67,7 @@ export const routes = {
 		account: () => "/settings/account",
 		apps: () => "/settings/apps",
 		notifications: () => "/settings/notifications",
+		rowingPreferences: () => "/settings/rowing-preferences",
 	},
 };
 

@@ -53,6 +53,14 @@ export type UpcomingSchedule = RouterOutputs["schedule"]["getUpcoming"];
 export type SessionWeather =
 	RouterOutputs["schedule"]["getSessionWeather"][string];
 
+export type Crews = RouterOutputs["crews"]["getCrews"];
+export type CrewBoat = Crews["boats"][number];
+export type CrewSeat = CrewBoat["seats"][number];
+export type CrewRower = Crews["notInBoat"][number];
+export type CrewAvailableBoat = Crews["availableBoats"][number];
+export type MyCrew = NonNullable<RouterOutputs["crews"]["getMyCrew"]>;
+export type RowingPreferences = RouterOutputs["users"]["getRowingPreferences"];
+
 export type ChatChannels = RouterOutputs["chat"]["getChannels"]["data"];
 export type ChatChannel = ChatChannels[number];
 export type ChatMessage = RouterOutputs["chat"]["getMessages"]["data"][number];

@@ -56,6 +56,13 @@ import { getChannelsProcedure } from "@/trpc/chat/queries/get-channels.procedure
 import { getMembersProcedure as getChatMembersProcedure } from "@/trpc/chat/queries/get-members.procedure";
 import { getMessagesProcedure } from "@/trpc/chat/queries/get-messages.procedure";
 import { getThreadProcedure } from "@/trpc/chat/queries/get-thread.procedure";
+import { clearCrewsProcedure } from "@/trpc/crews/commands/clear-crews.procedure";
+import { fillCrewsProcedure } from "@/trpc/crews/commands/fill-crews.procedure";
+import { publishCrewsProcedure } from "@/trpc/crews/commands/publish-crews.procedure";
+import { setBoatsProcedure } from "@/trpc/crews/commands/set-boats.procedure";
+import { updateSeatsProcedure } from "@/trpc/crews/commands/update-seats.procedure";
+import { getCrewsProcedure } from "@/trpc/crews/queries/get-crews.procedure";
+import { getMyCrewProcedure } from "@/trpc/crews/queries/get-my-crew.procedure";
 import { createErgProcedure } from "@/trpc/ergs/commands/create-erg.procedure";
 import { deleteErgProcedure } from "@/trpc/ergs/commands/delete-erg.procedure";
 import { logErgMetersProcedure } from "@/trpc/ergs/commands/log-erg-meters.procedure";
@@ -99,8 +106,10 @@ import { getSessionWeatherProcedure } from "@/trpc/schedule/queries/get-session-
 import { getUpcomingProcedure } from "@/trpc/schedule/queries/get-upcoming.procedure";
 import { getWeekProcedure } from "@/trpc/schedule/queries/get-week.procedure";
 import { completeOnboardingProcedure } from "@/trpc/users/commands/complete-onboarding.procedure";
+import { setRowingPreferencesProcedure } from "@/trpc/users/commands/set-rowing-preferences.procedure";
 import { updateUserProfileProcedure } from "@/trpc/users/commands/update-user-profile.procedure";
 import { getCurrentUserProcedure } from "@/trpc/users/queries/get-current-user.procedure";
+import { getRowingPreferencesProcedure } from "@/trpc/users/queries/get-rowing-preferences.procedure";
 import { getUserByIdProcedure } from "@/trpc/users/queries/get-user-by-id.procedure";
 import { getUserByUserIdProcedure } from "@/trpc/users/queries/get-user-by-user-id.procedure";
 import { createWorkoutProcedure } from "@/trpc/workouts/commands/create-workout.procedure";
@@ -191,6 +200,8 @@ export const appRouter = router({
 		getUserByUserId: getUserByUserIdProcedure,
 		updateUserProfile: updateUserProfileProcedure,
 		completeOnboarding: completeOnboardingProcedure,
+		getRowingPreferences: getRowingPreferencesProcedure,
+		setRowingPreferences: setRowingPreferencesProcedure,
 	}),
 	analytics: router({
 		getAnalytics: getAnalyticsProcedure,
@@ -221,6 +232,15 @@ export const appRouter = router({
 		saveTrainingWeek: saveTrainingWeekProcedure,
 		getCalendarToken: getCalendarTokenProcedure,
 		rotateCalendarToken: rotateCalendarTokenProcedure,
+	}),
+	crews: router({
+		getCrews: getCrewsProcedure,
+		getMyCrew: getMyCrewProcedure,
+		setBoats: setBoatsProcedure,
+		fillCrews: fillCrewsProcedure,
+		updateSeats: updateSeatsProcedure,
+		clearCrews: clearCrewsProcedure,
+		publishCrews: publishCrewsProcedure,
 	}),
 	notifications: router({
 		getStatus: getStatusProcedure,
